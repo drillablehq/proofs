@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "organization": "Drillable",
+  "website": "https://drillable.com/proofs",
+  "github_repo": "https://github.com/drillablehq/proofs",
+  "verification_command": "python3 verify_all.py",
+  "gems": [
+    {
+      "id": "DRILL-001",
+      "slug": "001_fnp_staircase",
+      "title": "Exact Finite-Grid Efficiency Limit for Deterministic Fake-Account-Proof Auctions",
+      "short_result": "r*(V) = (2k+1)/(3k+1) for all V >= 3 (k = floor((V-1)/2)), tight via ceil(ab/2)-ARP",
+      "domain": "Algorithmic Mechanism Design",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-17",
+      "path": "gems/001_fnp_staircase",
+      "readme": "gems/001_fnp_staircase/README.md",
+      "audit_summary": "gems/001_fnp_staircase/AUDIT.md",
+      "lean_file": "gems/001_fnp_staircase/fnp_staircase.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 85,
+      "verify_script": "gems/001_fnp_staircase/verify.py",
+      "tags": ["lean4", "mechanism-design", "false-name-proof", "combinatorial-auctions", "impossibility"]
+    },
+    {
+      "id": "DRILL-002",
+      "slug": "002_fnp_randomized_12_13",
+      "title": "Exact Asymptotic 12/13 Efficiency Limit for Randomized Fake-Account-Proof Auctions (m=2, V=3)",
+      "short_result": "lim_{N->inf} r*_rand(2, 3, N) = 12/13 (92.31%) with all-k FNP 64-state D=26 lottery & geometric Farkas ceiling U(N)",
+      "domain": "Algorithmic Mechanism Design",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-17",
+      "path": "gems/002_fnp_randomized_12_13",
+      "readme": "gems/002_fnp_randomized_12_13/README.md",
+      "audit_summary": "gems/002_fnp_randomized_12_13/AUDIT.md",
+      "lean_file": "gems/002_fnp_randomized_12_13/randomized_fnp_12_13.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 92,
+      "verify_script": "gems/002_fnp_randomized_12_13/verify.py",
+      "tags": ["lean4", "mechanism-design", "false-name-proof", "randomized-auctions", "farkas-duality"]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+gems/*/verifier_receipt.json
+gems/*/evaluator_receipt.json

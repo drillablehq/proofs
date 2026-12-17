@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Zero-Trust One-Command Verifier (`verify_all.py`) for `github.com/drillablehq/proofs`.
+
+Reads `registry.json` and verifies EVERY published gem from scratch:
+  1. Single-pass Lean 4 compilation + `#print axioms` audit on every theorem:
+     - 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 custom `axiom`, 0 warnings
+     - Strictly standard kernel axioms only (`propext`, `Classical.choice`, `Quot.sound`)
+  2. Standalone exact Python verifier script execution (`rc == 0`)
+  3. Cryptographic SHA-256 locking into `VERIFICATION_RECEIPT.json`.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List
+
+ROOT = Path(__file__).resolve().parent
+REGISTRY_PATH = ROOT / "registry.json"
+RECEIPT_PATH = ROOT / "VERIFICATION_RECEIPT.json"
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def find_lean_bin() -> str:
+    found = shutil.which("lean")
+    if found:
+        return found
+    elan = Path.home() / ".elan" / "bin" / "lean"
+    if elan.is_file():
+        return str(elan)
+    raise SystemExit("ERROR: `lean` binary not found in PATH or ~/.elan/bin/lean")
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def extract_theorem_names(text: str) -> List[str]:
+    ns_stack: List[str] = []
+    out: List[str] = []
+    for raw in text.splitlines():
+        s = raw.strip()
+        m_ns = re.match(r"^namespace\s+([A-Za-z0-9_.']+)", s)
+        if m_ns:
+            ns_stack.append(m_ns.group(1))
+            continue
+        m_end = re.match(r"^end\s+([A-Za-z0-9_.']+)", s)
+        if m_end and ns_stack and ns_stack[-1] == m_end.group(1):
+            ns_stack.pop()
+            continue
+        m_thm = re.match(r"^(?:private\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", s)
+        if m_thm:
+            name = m_thm.group(1)
+            out.append(".".join(ns_stack + [name]) if ns_stack else name)
+    return out
+
+
+def verify_lean(lean_bin: str, lean_path: Path) -> Dict[str, Any]:
+    t0 = time.time()
+    text = lean_path.read_text(encoding="utf-8")
+    digest = sha256_file(lean_path)
+    thms = extract_theorem_names(text)
+
+    no_block = re.sub(r"/-.*?-/", "", text, flags=re.S)
+    no_comm = re.sub(r"--.*", "", no_block)
+    banned = {
+        "sorry": len(re.findall(r"\bsorry\b", no_comm)),
+        "admit": len(re.findall(r"\badmit\b", no_comm)),
+        "native_decide": len(re.findall(r"\bnative_decide\b", no_comm)),
+        "axiom": len(re.findall(r"^\s*axiom\b", no_comm, flags=re.M)),
+    }
+
+    trailer = "\n-- [AUTO AXIOM AUDIT]\n" + "\n".join(f"#print axioms {t}" for t in thms) + "\n"
+    with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False, encoding="utf-8") as tf:
+        tf.write(text + trailer)
+        tmp = Path(tf.name)
+    try:
+        p = subprocess.run([lean_bin, str(tmp)], text=True, capture_output=True, timeout=480)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+    combined = (p.stdout or "") + "\n" + (p.stderr or "")
+    warnings = [ln for ln in combined.splitlines() if "warning:" in ln.lower()]
+    axioms_used: set[str] = set()
+    disallowed: Dict[str, List[str]] = {}
+    if p.returncode == 0:
+        for ln in combined.splitlines():
+            m_dep = re.match(r"^'([^']+)' depends on axioms: \[([^\]]*)\]", ln.strip())
+            if m_dep:
+                tn = m_dep.group(1)
+                axs = [a.strip() for a in m_dep.group(2).split(",") if a.strip()]
+                axioms_used.update(axs)
+                bad = [a for a in axs if a not in ALLOWED_AXIOMS]
+                if bad:
+                    disallowed[tn] = bad
+
+    passed = (
+        p.returncode == 0
+        and len(warnings) == 0
+        and all(v == 0 for v in banned.values())
+        and len(disallowed) == 0
+    )
+    return {
+        "file": str(lean_path.relative_to(ROOT)),
+        "sha256": digest,
+        "passed": passed,
+        "theorem_count": len(thms),
+        "warnings_count": len(warnings),
+        "banned": banned,
+        "axioms_used": sorted(axioms_used),
+        "disallowed_axioms": disallowed,
+        "elapsed_s": round(time.time() - t0, 2),
+    }
+
+
+def verify_script(script_path: Path) -> Dict[str, Any]:
+    t0 = time.time()
+    p = subprocess.run([sys.executable, str(script_path)], text=True, capture_output=True, timeout=300, cwd=str(script_path.parent))
+    return {
+        "file": str(script_path.relative_to(ROOT)),
+        "sha256": sha256_file(script_path),
+        "passed": p.returncode == 0,
+        "returncode": p.returncode,
+        "elapsed_s": round(time.time() - t0, 2),
+        "stdout_tail": (p.stdout or "")[-500:].strip(),
+        "stderr_tail": (p.stderr or "")[-400:].strip(),
+    }
+
+
+def main() -> int:
+    lean_bin = find_lean_bin()
+    reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    gems = reg.get("gems", [])
+
+    print("=" * 72)
+    print("  DRILLABLE PUBLIC PROOFS — ZERO-TRUST FULL VERIFICATION")
+    print("=" * 72)
+
+    # Hygiene gate: block accidental leaks of local host paths or internal lab process jargon
+    leak_patterns = [
+        r"/Users/", r"\brd-lab\b", r"\brd-engine\b", r"\bzone3_",
+        r"\bloop_state\.json\b", r"\bStage-[45]\b", r"\bMAJOR_REVISION\b",
+    ]
+    leaks: List[str] = []
+    for p in sorted(ROOT.rglob("*")):
+        if not p.is_file() or p.name in ("verify_all.py", "VERIFICATION_RECEIPT.json") or "__pycache__" in p.parts:
+            continue
+        if p.suffix.lower() not in (".md", ".json", ".py", ".lean"):
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        for pat in leak_patterns:
+            if re.search(pat, txt):
+                leaks.append(f"{p.relative_to(ROOT)} matched {pat}")
+    print(f"\n[Hygiene] Internal path/jargon leak check -> passed={len(leaks) == 0} (leaks={len(leaks)})")
+    for lk in leaks[:10]:
+        print(f"  LEAK: {lk}")
+
+    all_ok = (len(leaks) == 0)
+    total_thms = 0
+    gem_results: List[Dict[str, Any]] = []
+
+    for g in gems:
+        gid = g["id"]
+        print(f"\n[{gid}] {g['title']}")
+        lean_res = verify_lean(lean_bin, ROOT / g["lean_file"])
+        total_thms += lean_res["theorem_count"]
+        print(
+            f"  [Lean 4] {lean_res['file']} -> passed={lean_res['passed']} | "
+            f"{lean_res['theorem_count']} theorems | 0 sorry={lean_res['banned']['sorry']==0} | "
+            f"warnings={lean_res['warnings_count']} | axioms={lean_res['axioms_used']} ({lean_res['elapsed_s']}s)"
+        )
+        script_res = verify_script(ROOT / g["verify_script"])
+        print(
+            f"  [Exact ] {script_res['file']} -> passed={script_res['passed']} "
+            f"(rc={script_res['returncode']}, {script_res['elapsed_s']}s)"
+        )
+        g_ok = lean_res["passed"] and script_res["passed"]
+        all_ok = all_ok and g_ok
+        gem_results.append({
+            "id": gid,
+            "slug": g["slug"],
+            "passed": g_ok,
+            "lean": lean_res,
+            "verifier": script_res,
+        })
+
+    receipt = {
+        "schema_version": "2.0.0",
+        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "all_passed": all_ok,
+        "total_gems": len(gems),
+        "total_lean_theorems": total_thms,
+        "gems": gem_results,
+    }
+    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+
+    print("\n" + "=" * 72)
+    if all_ok:
+        print(f"  ALL {len(gems)} GEMS VERIFIED! ({total_thms} Lean 4 theorems, 0 sorry, standard axioms only)")
+        print(f"  Receipt written -> {RECEIPT_PATH}")
+    else:
+        print("  VERIFICATION FAILED — see VERIFICATION_RECEIPT.json")
+    print("=" * 72)
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

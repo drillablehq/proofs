@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.0.0",
+  "timestamp_utc": "2026-12-17T16:04:28Z",
+  "all_passed": true,
+  "total_gems": 2,
+  "total_lean_theorems": 177,
+  "gems": [
+    {
+      "id": "DRILL-001",
+      "slug": "001_fnp_staircase",
+      "passed": true,
+      "lean": {
+        "file": "gems/001_fnp_staircase/fnp_staircase.lean",
+        "sha256": "bbbabaef81c388dcd92b1dfaeeb9d54b6b126e7cf3cfa4d29e05b68f40c01470",
+        "passed": true,
+        "theorem_count": 85,
+        "warnings_count": 0,
+        "banned": {
+          "sorry": 0,
+          "admit": 0,
+          "native_decide": 0,
+          "axiom": 0
+        },
+        "axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": {},
+        "elapsed_s": 58.08
+      },
+      "verifier": {
+        "file": "gems/001_fnp_staircase/verify.py",
+        "sha256": "a775793a3c87e7ca80a2969017362c93da5aa1feb9f52ddeaad9d0474466d607",
+        "passed": true,
+        "returncode": 0,
+        "elapsed_s": 44.25,
+        "stdout_tail": "exp=13/19  | pinch=13/19(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1222) | floor3=3/4(v=805) | ceil2=13/19(v=0) | floor2=2/3(v=0)\n  V=15 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1179) | floor3=3/4(v=891) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n  V=16 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=16/21(v=1347) | floor3=3/4(v=1061) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n[DRILL-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match (38.94s)",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "DRILL-002",
+      "slug": "002_fnp_randomized_12_13",
+      "passed": true,
+      "lean": {
+        "file": "gems/002_fnp_randomized_12_13/randomized_fnp_12_13.lean",
+        "sha256": "f04dcec5d73b3e0066ecaaf0630b5aa36b86de4738fbb2d597d52fdc96219f72",
+        "passed": true,
+        "theorem_count": 92,
+        "warnings_count": 0,
+        "banned": {
+          "sorry": 0,
+          "admit": 0,
+          "native_decide": 0,
+          "axiom": 0
+        },
+        "axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": {},
+        "elapsed_s": 60.17
+      },
+      "verifier": {
+        "file": "gems/002_fnp_randomized_12_13/verify.py",
+        "sha256": "84051c73c95c261b13a0a0eb0fe92a5f8d28ab3a8fe7270d86d8a3d3a9e22a17",
+        "passed": true,
+        "returncode": 0,
+        "elapsed_s": 65.59,
+        "stdout_tail": "[DRILL-002] total_viols=0 min_eff=12/13 checks_by_k={1: 17739, 2: 88695, 3: 325215, 4: 561330, 5: 1146717} viols_by_k={1: 0, 2: 0, 3: 0, 4: 0, 5: 0} rand_k8_viols=0 dt=65.52s",
+        "stderr_tail": ""
+      }
+    }
+  ]
+}

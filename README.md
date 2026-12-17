@@ -1,0 +1,34 @@
+# Drillable Verified Frontier Proofs (`github.com/drillablehq/proofs`)
+
+[![Verify All Proofs](https://github.com/drillablehq/proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/drillablehq/proofs/actions/workflows/verify.yml)
+
+Every theorem in this repository is **drillable from plain English all the way down to the Lean 4 kernel**:
+1. **Plain-English ASD-STE100 explanation + real-world impact** (Layer 0)
+2. **Explicit prior-art split and exact scope caveats** — zero overclaiming (Layer 1)
+3. **Adversarial review & scope audit summary** documenting every objection verified before release (Layer 2)
+4. **One-command zero-trust verification** — `Init`-only Lean 4 (`0 sorry`, `0 warnings`, `0 native_decide`, standard axioms only) plus exact rational arithmetic scripts (Layer 3)
+
+Verify every proof in this repository from scratch with one command:
+```bash
+python3 verify_all.py
+```
+
+---
+
+## Published Proofs Catalog (`registry.json`)
+
+| ID | Title | Key Verified Result | Lean 4 Kernel | Exact Cross-Verifier | Audit Summary |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **`DRILL-001`** | [Exact Finite-Grid Efficiency Limit for Deterministic FNP Auctions](gems/001_fnp_staircase/README.md) | `r*(V) = (2k+1)/(3k+1)` for all `V >= 3` (`k = floor((V-1)/2)`), tight via `ceil(ab/2)`-ARP (`IsFNPPerm`) | `85` theorems (`0 sorry`) | `100,002` `n <= 5` splits (`V = 3..16`, `0` viols) | [AUDIT.md](gems/001_fnp_staircase/AUDIT.md) |
+| **`DRILL-002`** | [Exact Asymptotic `12/13` Limit for Randomized FNP Auctions (`m=2, V=3`)](gems/002_fnp_randomized_12_13/README.md) | `lim_{N->inf} r*_rand(2, 3, N) = 12/13` (`92.31%`), explicit 64-state `D = 26` all-`k` FNP lottery + `U(N)` Farkas ceiling | `92` theorems (`0 sorry`) | `2,139,696` `k = 1..5` + `20k` random splits (`0` viols) | [AUDIT.md](gems/002_fnp_randomized_12_13/AUDIT.md) |
+
+**Totals:** **`177` zero-sorry Lean 4.34.0 theorems** (zero Mathlib, zero external dependencies, standard axioms `[propext, Classical.choice, Quot.sound]` only) and **`2,259,698+` exact rational (`fractions.Fraction`) verification checks**.
+
+---
+
+## Repository Structure (Built to Scale)
+
+- [`registry.json`](registry.json) — Machine-readable manifest powering both `verify_all.py` and [drillable.com/proofs](https://drillable.com/proofs).
+- [`verify_all.py`](verify_all.py) — Compiles every registered `.lean` proof (checking `#print axioms`, `0 sorry`, `0 warnings`, `0 native_decide`), runs every exact verifier script, checks for internal path/jargon leaks, and emits [`VERIFICATION_RECEIPT.json`](VERIFICATION_RECEIPT.json).
+- `gems/<NNN>_<slug>/` — Self-contained folder per published proof containing its ASD-STE100 `README.md`, `AUDIT.md`, `.lean` proof, and standalone exact verifier.
+- [`GEM_WRITEUP_TEMPLATE.md`](GEM_WRITEUP_TEMPLATE.md) — Standard 4-layer ASD-STE100 template for incoming proofs.
