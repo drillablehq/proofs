@@ -1,0 +1,175 @@
+{
+  "probe_id": "P20",
+  "code": "[[360, 16, 14]] (l=15, m=12, A=y^2+y^4+x^3, B=y^6+x^2+x^4, arXiv:2606.02418v1 SHA 5fe79673ab)",
+  "w_tested": 13,
+  "elapsed_wall_s": 3082.92,
+  "gate0": {
+    "ranks": [
+      172,
+      172
+    ],
+    "k": 16,
+    "translation_invariant": true,
+    "x_w14": {
+      "weight": 14,
+      "distinct": true,
+      "syndrome_zero": true,
+      "anticommutes_dual_logical": true,
+      "rank_base": 172,
+      "rank_with_v": 173,
+      "not_in_stabilizer": true,
+      "valid": true
+    },
+    "z_w14": {
+      "weight": 14,
+      "distinct": true,
+      "syndrome_zero": true,
+      "anticommutes_dual_logical": true,
+      "rank_base": 172,
+      "rank_with_v": 173,
+      "not_in_stabilizer": true,
+      "valid": true
+    },
+    "cnf_regen_byte_identical": {
+      "X_L0_w13": true,
+      "X_R0_w13": true,
+      "Z_L0_w13": true,
+      "Z_R0_w13": true
+    }
+  },
+  "drat_results": [
+    {
+      "solver": "CaDiCaL+drat-trim",
+      "side": "X",
+      "anchor": "L0",
+      "w": 13,
+      "answer": "UNSAT",
+      "cnf": "/tmp/qec_p20_work/proofs/X_L0_w13.cnf",
+      "drat": "/tmp/qec_p20_work/proofs/X_L0_w13.drat",
+      "cnf_sha256": "88bb227123f71d216b5290d3ffb9c30d105f028547c3b013ac61c6e8571e3803",
+      "drat_sha256": "d987e79812b15348e6d62132bd508613b6773d36b8611a7c0025f4319e7ab984",
+      "cnf_bytes": 211961,
+      "drat_bytes": 866362778,
+      "drat_verified": true,
+      "trim_s": 392.5216,
+      "drat_trim_rc": 0
+    },
+    {
+      "solver": "CaDiCaL+drat-trim",
+      "side": "X",
+      "anchor": "R0",
+      "w": 13,
+      "answer": "UNSAT",
+      "cnf": "/tmp/qec_p20_work/proofs/X_R0_w13.cnf",
+      "drat": "/tmp/qec_p20_work/proofs/X_R0_w13.drat",
+      "cnf_sha256": "0d6b3ce19f98cbc1e70606c8c7423a662ab54ad43a66c9de2b0dee27687b2d62",
+      "drat_sha256": "536906bf1d208f9f06b6f422d0fe54d10ece55ad4e72dbd3126537322785ef50",
+      "cnf_bytes": 213115,
+      "drat_bytes": 13053,
+      "drat_verified": true,
+      "trim_s": 0.1325,
+      "drat_trim_rc": 0
+    },
+    {
+      "solver": "CaDiCaL+drat-trim",
+      "side": "Z",
+      "anchor": "L0",
+      "w": 13,
+      "answer": "UNSAT",
+      "cnf": "/tmp/qec_p20_work/proofs/Z_L0_w13.cnf",
+      "drat": "/tmp/qec_p20_work/proofs/Z_L0_w13.drat",
+      "cnf_sha256": "e2523b71ca65707a8be33d11864d58e34ce136c1b81c3b220a06a174552c6ebc",
+      "drat_sha256": "197cc0bd2ad8018dd38f4787f7eac4bc32676dccd2cb9c1edd4ffd9feac6c1b8",
+      "cnf_bytes": 205821,
+      "drat_bytes": 931690515,
+      "drat_verified": true,
+      "trim_s": 483.1395,
+      "drat_trim_rc": 0
+    },
+    {
+      "solver": "CaDiCaL+drat-trim",
+      "side": "Z",
+      "anchor": "R0",
+      "w": 13,
+      "answer": "UNSAT",
+      "cnf": "/tmp/qec_p20_work/proofs/Z_R0_w13.cnf",
+      "drat": "/tmp/qec_p20_work/proofs/Z_R0_w13.drat",
+      "cnf_sha256": "13103f2ee085e5c1fc57d56f6fc88b85fb5fd88fc3c1759cb85857202db62ea6",
+      "drat_sha256": "6c3413c1bcd4c3d6172560d0fa67fc8a2c8e4e657c8a5c21ef72629862f688b6",
+      "cnf_bytes": 206975,
+      "drat_bytes": 7691,
+      "drat_verified": true,
+      "trim_s": 0.1252,
+      "drat_trim_rc": 0
+    }
+  ],
+  "highs_results": [
+    {
+      "solver": "HiGHS",
+      "side": "X",
+      "anchor": "L0",
+      "w": 13,
+      "highs_status": "Time limit reached",
+      "solve_s": 3000.0286,
+      "answer": "TIMEOUT_OR_UNKNOWN"
+    },
+    {
+      "solver": "HiGHS",
+      "side": "X",
+      "anchor": "R0",
+      "w": 13,
+      "highs_status": "Infeasible",
+      "solve_s": 0.1394,
+      "answer": "UNSAT"
+    },
+    {
+      "solver": "HiGHS",
+      "side": "Z",
+      "anchor": "L0",
+      "w": 13,
+      "highs_status": "Time limit reached",
+      "solve_s": 3000.0382,
+      "answer": "TIMEOUT_OR_UNKNOWN"
+    },
+    {
+      "solver": "HiGHS",
+      "side": "Z",
+      "anchor": "R0",
+      "w": 13,
+      "highs_status": "Infeasible",
+      "solve_s": 0.0802,
+      "answer": "UNSAT"
+    }
+  ],
+  "corrupted_proof_controls": [
+    {
+      "source_drat": "X_L0_w13.drat",
+      "total_lines": 7018313,
+      "lemma_lines": 3519728,
+      "deleted_lines": 35197,
+      "drat_trim_rc": 1,
+      "rejected": true
+    },
+    {
+      "source_drat": "X_R0_w13.drat",
+      "total_lines": 1659,
+      "lemma_lines": 1655,
+      "deleted_lines": 16,
+      "drat_trim_rc": 1,
+      "rejected": true
+    },
+    {
+      "source_drat": "Z_L0_w13.drat",
+      "total_lines": 7771207,
+      "lemma_lines": 3901810,
+      "deleted_lines": 39018,
+      "drat_trim_rc": 1,
+      "rejected": true
+    }
+  ],
+  "all_drat_verified": true,
+  "all_highs_unsat": false,
+  "all_corrupt_rejected": true,
+  "exact_d_14_certified_drat": true,
+  "exact_d_14_certified_dual_solver": false
+}

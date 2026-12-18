@@ -1,0 +1,188 @@
+{
+  "probe": "P19",
+  "seed": 2026121711,
+  "elapsed_s": 2379.57,
+  "R0": {
+    "ca_rejects_9280": 0,
+    "cb_uncovered_n18": 0,
+    "cc_mismatches_9280": 0
+  },
+  "Cb_bruteforce_n18": {
+    "codes_enumerated": 784,
+    "codes_k_pos": 304,
+    "vectors_checked_per_code": 262144,
+    "total_nontriv_logicals": 1563840,
+    "uncovered_logicals": {
+      "R0": 0,
+      "M1": 10152,
+      "M2": 236736,
+      "M3": 99144,
+      "M4": 317120,
+      "M5": 119232,
+      "M6": 0,
+      "M7": 0
+    },
+    "unsound_witness_counts": {
+      "R0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "M5": 0,
+      "M6": 0,
+      "M7": 1563840
+    },
+    "equivariance_or_encoding_fails_n18": {
+      "R0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 292,
+      "M5": 303,
+      "M6": 304,
+      "M7": 304
+    }
+  },
+  "mutants": {
+    "M1": {
+      "ca_rejects_9280": 0,
+      "cb_uncovered_n18": 10152,
+      "cb_unsound_witness_n18": 0,
+      "cc_mismatches_9280": 0,
+      "non_equivalent_bc": true,
+      "detected_by_C": true,
+      "examples": []
+    },
+    "M2": {
+      "ca_rejects_9280": 0,
+      "cb_uncovered_n18": 236736,
+      "cb_unsound_witness_n18": 0,
+      "cc_mismatches_9280": 576,
+      "non_equivalent_bc": true,
+      "detected_by_C": true,
+      "examples": [
+        {
+          "pair_idx": 6884,
+          "d_truth": 4,
+          "d_red": 6
+        },
+        {
+          "pair_idx": 6913,
+          "d_truth": 4,
+          "d_red": 6
+        },
+        {
+          "pair_idx": 6921,
+          "d_truth": 4,
+          "d_red": 6
+        }
+      ]
+    },
+    "M3": {
+      "ca_rejects_9280": 0,
+      "cb_uncovered_n18": 99144,
+      "cb_unsound_witness_n18": 0,
+      "cc_mismatches_9280": 1580,
+      "non_equivalent_bc": true,
+      "detected_by_C": true,
+      "examples": [
+        {
+          "pair_idx": 6384,
+          "d_truth": 4,
+          "d_red": 6
+        },
+        {
+          "pair_idx": 6387,
+          "d_truth": 4,
+          "d_red": 6
+        },
+        {
+          "pair_idx": 5579,
+          "d_truth": 6,
+          "d_red": 8
+        }
+      ]
+    },
+    "M4": {
+      "ca_rejects_9280": 9280,
+      "cb_uncovered_n18": 317120,
+      "cb_unsound_witness_n18": 0,
+      "cc_mismatches_9280": 0,
+      "non_equivalent_bc": true,
+      "detected_by_C": true,
+      "examples": []
+    },
+    "M5": {
+      "ca_rejects_9280": 9280,
+      "cb_uncovered_n18": 119232,
+      "cb_unsound_witness_n18": 0,
+      "cc_mismatches_9280": 0,
+      "non_equivalent_bc": true,
+      "detected_by_C": true,
+      "examples": []
+    },
+    "M6": {
+      "ca_rejects_9280": 9280,
+      "cb_uncovered_n18": 0,
+      "cb_unsound_witness_n18": 0,
+      "cc_mismatches_9280": 0,
+      "non_equivalent_bc": false,
+      "detected_by_C": true,
+      "examples": []
+    },
+    "M7": {
+      "ca_rejects_9280": 9280,
+      "cb_uncovered_n18": 0,
+      "cb_unsound_witness_n18": 1563840,
+      "cc_mismatches_9280": 9280,
+      "non_equivalent_bc": true,
+      "detected_by_C": true,
+      "examples": [
+        {
+          "pair_idx": 6384,
+          "d_truth": 4,
+          "d_red": 5
+        },
+        {
+          "pair_idx": 6387,
+          "d_truth": 4,
+          "d_red": 5
+        },
+        {
+          "pair_idx": 5569,
+          "d_truth": 4,
+          "d_red": 5
+        }
+      ]
+    }
+  },
+  "non_equiv_count": 6,
+  "non_equiv_detected": 6,
+  "controls": {
+    "nonfree_trans144_pairs": 16,
+    "nonfree_orbits": 2,
+    "nonfree_r0_ok": 16,
+    "k0_infeasible": 20,
+    "non_bb_rejected": 20
+  },
+  "claim_chain": {
+    "matrix_rebuild_from_2606_02418v1": true,
+    "css_orthogonality_and_rank_172": true,
+    "lean4_Z15xZ12_generator_equivariance": true,
+    "lean4_anchored_covering_completeness": true,
+    "sat_cnf_itotalizer_encoding_verified_by_C": true,
+    "drat_trim_unsat_proofs_and_highs_cross_check": true
+  },
+  "certified_fraction": 1.0,
+  "pass_bars": {
+    "R0_zero_mismatches_9280": true,
+    "R0_zero_uncovered_n18": true,
+    "R0_zero_ca_rejects_9280": true,
+    "nonfree_controls_all_ok": false,
+    "k0_controls_all_infeasible": true,
+    "non_bb_20_of_20_rejected": true,
+    "at_least_5_non_equiv_mutants": true,
+    "100pct_non_equiv_detected": true
+  },
+  "all_python_bars_pass": false
+}

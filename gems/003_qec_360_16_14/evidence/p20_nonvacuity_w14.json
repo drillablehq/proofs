@@ -1,0 +1,145 @@
+{
+  "all_4_sat_valid_w14": true,
+  "results": [
+    {
+      "solver": "CaDiCaL",
+      "encoding": "ITotalizer",
+      "side": "X",
+      "anchor": "L0",
+      "w": 14,
+      "answer": "SAT",
+      "solve_s": 15.3763,
+      "support": [
+        0,
+        20,
+        114,
+        138,
+        172,
+        192,
+        212,
+        218,
+        220,
+        252,
+        312,
+        314,
+        322,
+        358
+      ],
+      "check": {
+        "weight": 14,
+        "distinct": true,
+        "syndrome_zero": true,
+        "anticommutes_dual_logical": true,
+        "rank_base": 172,
+        "rank_with_v": 173,
+        "not_in_stabilizer": true,
+        "valid": true
+      }
+    },
+    {
+      "solver": "Kissat",
+      "encoding": "Sinz_seqcounter_reversed_XOR",
+      "side": "X",
+      "anchor": "L0",
+      "w": 14,
+      "answer": "SAT",
+      "solve_s": 83.6098,
+      "support": [
+        0,
+        106,
+        120,
+        172,
+        184,
+        192,
+        210,
+        212,
+        244,
+        304,
+        306,
+        332,
+        338,
+        356
+      ],
+      "check": {
+        "weight": 14,
+        "distinct": true,
+        "syndrome_zero": true,
+        "anticommutes_dual_logical": true,
+        "rank_base": 172,
+        "rank_with_v": 173,
+        "not_in_stabilizer": true,
+        "valid": true
+      }
+    },
+    {
+      "solver": "CaDiCaL",
+      "encoding": "ITotalizer",
+      "side": "Z",
+      "anchor": "L0",
+      "w": 14,
+      "answer": "SAT",
+      "solve_s": 49.1444,
+      "support": [
+        0,
+        26,
+        60,
+        62,
+        70,
+        120,
+        164,
+        166,
+        172,
+        184,
+        192,
+        212,
+        246,
+        270
+      ],
+      "check": {
+        "weight": 14,
+        "distinct": true,
+        "syndrome_zero": true,
+        "anticommutes_dual_logical": true,
+        "rank_base": 172,
+        "rank_with_v": 173,
+        "not_in_stabilizer": true,
+        "valid": true
+      }
+    },
+    {
+      "solver": "Kissat",
+      "encoding": "Sinz_seqcounter_reversed_XOR",
+      "side": "Z",
+      "anchor": "L0",
+      "w": 14,
+      "answer": "SAT",
+      "solve_s": 24.3679,
+      "support": [
+        0,
+        18,
+        50,
+        52,
+        116,
+        148,
+        150,
+        166,
+        212,
+        238,
+        254,
+        262,
+        280,
+        334
+      ],
+      "check": {
+        "weight": 14,
+        "distinct": true,
+        "syndrome_zero": true,
+        "anticommutes_dual_logical": true,
+        "rank_base": 172,
+        "rank_with_v": 173,
+        "not_in_stabilizer": true,
+        "valid": true
+      }
+    }
+  ]
+}

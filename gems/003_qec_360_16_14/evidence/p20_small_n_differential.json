@@ -1,0 +1,781 @@
+{
+  "codes": [
+    {
+      "name": "BB_18_k4_d4",
+      "l": 3,
+      "m": 3,
+      "n": 18,
+      "k": 4,
+      "sides": {
+        "X": {
+          "exact_distance": 4,
+          "total_vectors_checked": 262144,
+          "total_nontrivial_logicals": 1920,
+          "orbit_cover_exact": true,
+          "cells": [
+            {
+              "anchor": "L0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 2,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 3,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 4,
+              "bf_ans": "SAT",
+              "bf_count": 10,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 5,
+              "bf_ans": "SAT",
+              "bf_count": 10,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 2,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 3,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 4,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 5,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            }
+          ]
+        },
+        "Z": {
+          "exact_distance": 4,
+          "total_vectors_checked": 262144,
+          "total_nontrivial_logicals": 1920,
+          "orbit_cover_exact": true,
+          "cells": [
+            {
+              "anchor": "L0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 2,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 3,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 4,
+              "bf_ans": "SAT",
+              "bf_count": 10,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 5,
+              "bf_ans": "SAT",
+              "bf_count": 10,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 2,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 3,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 4,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 5,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BB_18_k8_d2",
+      "l": 3,
+      "m": 3,
+      "n": 18,
+      "k": 8,
+      "sides": {
+        "X": {
+          "exact_distance": 2,
+          "total_vectors_checked": 262144,
+          "total_nontrivial_logicals": 8160,
+          "orbit_cover_exact": true,
+          "cells": [
+            {
+              "anchor": "L0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 2,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 3,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 2,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 3,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            }
+          ]
+        },
+        "Z": {
+          "exact_distance": 2,
+          "total_vectors_checked": 262144,
+          "total_nontrivial_logicals": 8160,
+          "orbit_cover_exact": true,
+          "cells": [
+            {
+              "anchor": "L0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 2,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 3,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 2,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 3,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BB_12_l2m3",
+      "l": 2,
+      "m": 3,
+      "n": 12,
+      "k": 4,
+      "sides": {
+        "X": {
+          "exact_distance": 2,
+          "total_vectors_checked": 4096,
+          "total_nontrivial_logicals": 240,
+          "orbit_cover_exact": true,
+          "cells": [
+            {
+              "anchor": "L0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 2,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 3,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 2,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 3,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            }
+          ]
+        },
+        "Z": {
+          "exact_distance": 2,
+          "total_vectors_checked": 4096,
+          "total_nontrivial_logicals": 240,
+          "orbit_cover_exact": true,
+          "cells": [
+            {
+              "anchor": "L0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 2,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 3,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 2,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 3,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BB_12_l3m2",
+      "l": 3,
+      "m": 2,
+      "n": 12,
+      "k": 4,
+      "sides": {
+        "X": {
+          "exact_distance": 2,
+          "total_vectors_checked": 4096,
+          "total_nontrivial_logicals": 240,
+          "orbit_cover_exact": true,
+          "cells": [
+            {
+              "anchor": "L0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 2,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 3,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 2,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 3,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            }
+          ]
+        },
+        "Z": {
+          "exact_distance": 2,
+          "total_vectors_checked": 4096,
+          "total_nontrivial_logicals": 240,
+          "orbit_cover_exact": true,
+          "cells": [
+            {
+              "anchor": "L0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 2,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "L0",
+              "w": 3,
+              "bf_ans": "SAT",
+              "bf_count": 2,
+              "itot_ans": "SAT",
+              "itot_drat": null,
+              "sinz_ans": "SAT",
+              "sinz_drat": null,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 1,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 2,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            },
+            {
+              "anchor": "R0",
+              "w": 3,
+              "bf_ans": "UNSAT",
+              "bf_count": 0,
+              "itot_ans": "UNSAT",
+              "itot_drat": true,
+              "sinz_ans": "UNSAT",
+              "sinz_drat": true,
+              "set_exact": true,
+              "match": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "total_cells": 56,
+  "total_discrepancies": 0,
+  "all_drat_verified": true,
+  "all_model_sets_exact": true,
+  "elapsed_s": 10.037
+}

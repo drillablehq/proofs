@@ -38,6 +38,23 @@
       "expected_theorems": 92,
       "verify_script": "gems/002_fnp_randomized_12_13/verify.py",
       "tags": ["lean4", "mechanism-design", "false-name-proof", "randomized-auctions", "farkas-duality"]
+    },
+    {
+      "id": "DRILL-003",
+      "slug": "003_qec_360_16_14",
+      "title": "Machine-Certified Exact Distance d = 14 for the [[360, 16]] Bivariate Bicycle Code",
+      "short_result": "Closes arXiv:2606.02418v1 gap: exact d([[360,16]]) = 14 via Lean 4 Z_15xZ_12 covering + dual-solver (CaDiCaL/Kissat) DRAT proofs",
+      "domain": "Quantum Error Correction",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-18",
+      "path": "gems/003_qec_360_16_14",
+      "readme": "gems/003_qec_360_16_14/README.md",
+      "audit_summary": "gems/003_qec_360_16_14/AUDIT.md",
+      "lean_file": "gems/003_qec_360_16_14/CoveringZ15xZ12.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 61,
+      "verify_script": "gems/003_qec_360_16_14/verify.py",
+      "tags": ["lean4", "qec", "qldpc", "bivariate-bicycle", "drat", "sat-certification"]
     }
   ]
 }

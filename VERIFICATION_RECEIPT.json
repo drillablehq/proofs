@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0",
-  "timestamp_utc": "2026-12-17T16:04:28Z",
+  "timestamp_utc": "2026-12-18T10:35:04Z",
   "all_passed": true,
-  "total_gems": 2,
-  "total_lean_theorems": 177,
+  "total_gems": 3,
+  "total_lean_theorems": 238,
   "gems": [
     {
       "id": "DRILL-001",
@@ -27,15 +27,15 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 58.08
+        "elapsed_s": 29.53
       },
       "verifier": {
         "file": "gems/001_fnp_staircase/verify.py",
         "sha256": "a775793a3c87e7ca80a2969017362c93da5aa1feb9f52ddeaad9d0474466d607",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 44.25,
-        "stdout_tail": "exp=13/19  | pinch=13/19(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1222) | floor3=3/4(v=805) | ceil2=13/19(v=0) | floor2=2/3(v=0)\n  V=15 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1179) | floor3=3/4(v=891) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n  V=16 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=16/21(v=1347) | floor3=3/4(v=1061) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n[DRILL-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match (38.94s)",
+        "elapsed_s": 32.66,
+        "stdout_tail": "exp=13/19  | pinch=13/19(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1066) | floor3=3/4(v=771) | ceil2=13/19(v=0) | floor2=2/3(v=0)\n  V=15 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1185) | floor3=3/4(v=902) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n  V=16 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=16/21(v=1281) | floor3=3/4(v=1042) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n[DRILL-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match (28.16s)",
         "stderr_tail": ""
       }
     },
@@ -61,15 +61,48 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 60.17
+        "elapsed_s": 31.32
       },
       "verifier": {
         "file": "gems/002_fnp_randomized_12_13/verify.py",
         "sha256": "84051c73c95c261b13a0a0eb0fe92a5f8d28ab3a8fe7270d86d8a3d3a9e22a17",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 65.59,
-        "stdout_tail": "[DRILL-002] total_viols=0 min_eff=12/13 checks_by_k={1: 17739, 2: 88695, 3: 325215, 4: 561330, 5: 1146717} viols_by_k={1: 0, 2: 0, 3: 0, 4: 0, 5: 0} rand_k8_viols=0 dt=65.52s",
+        "elapsed_s": 61.24,
+        "stdout_tail": "[DRILL-002] total_viols=0 min_eff=12/13 checks_by_k={1: 17739, 2: 88695, 3: 325215, 4: 561330, 5: 1146717} viols_by_k={1: 0, 2: 0, 3: 0, 4: 0, 5: 0} rand_k8_viols=0 dt=61.2s",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "DRILL-003",
+      "slug": "003_qec_360_16_14",
+      "passed": true,
+      "lean": {
+        "file": "gems/003_qec_360_16_14/CoveringZ15xZ12.lean",
+        "sha256": "edce0c8e11b4b2b459f366f27c11dc490f2cbf7575a133477d20847cac5bd547",
+        "passed": true,
+        "theorem_count": 61,
+        "warnings_count": 0,
+        "banned": {
+          "sorry": 0,
+          "admit": 0,
+          "native_decide": 0,
+          "axiom": 0
+        },
+        "axioms_used": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": {},
+        "elapsed_s": 1.39
+      },
+      "verifier": {
+        "file": "gems/003_qec_360_16_14/verify.py",
+        "sha256": "58abb6aecf084973b254f356e48b2c30bfed14d2ba34a36503f6ffcc6226da62",
+        "passed": true,
+        "returncode": 0,
+        "elapsed_s": 1.75,
+        "stdout_tail": "VERIFIED DRILL-003 HYBRID CERTIFICATE: 129,600/129,600 Lean-matrix entries match, quotient basis rank 188/188 + dual rank 16/16, exact w=14 X & Z witnesses verified, 4/4 w<=14 SAT non-vacuity verified (CaDiCaL+ITotalizer & Kissat+Sinz), 56/56 small-n exhaustive GF(2) differential cells (1,064,960 vectors, 0 discrepancies), 8/8 dual-solver w<=13 CNFs SHA-256 + unit-propagation semantic bridge verified, 3/3 DRAT corrupt controls + 12/12 invalid certificate bundles REJECTED.",
         "stderr_tail": ""
       }
     }
