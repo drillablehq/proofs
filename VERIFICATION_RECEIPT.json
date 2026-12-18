@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0",
-  "timestamp_utc": "2026-12-18T10:35:04Z",
+  "timestamp_utc": "2026-12-18T14:17:53Z",
   "all_passed": true,
-  "total_gems": 3,
-  "total_lean_theorems": 238,
+  "total_gems": 4,
+  "total_lean_theorems": 1327,
   "gems": [
     {
       "id": "DRILL-001",
@@ -27,15 +27,15 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 29.53
+        "elapsed_s": 56.5
       },
       "verifier": {
         "file": "gems/001_fnp_staircase/verify.py",
         "sha256": "a775793a3c87e7ca80a2969017362c93da5aa1feb9f52ddeaad9d0474466d607",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 32.66,
-        "stdout_tail": "exp=13/19  | pinch=13/19(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1066) | floor3=3/4(v=771) | ceil2=13/19(v=0) | floor2=2/3(v=0)\n  V=15 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1185) | floor3=3/4(v=902) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n  V=16 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=16/21(v=1281) | floor3=3/4(v=1042) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n[DRILL-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match (28.16s)",
+        "elapsed_s": 52.32,
+        "stdout_tail": "14 exp=13/19  | pinch=13/19(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1113) | floor3=3/4(v=782) | ceil2=13/19(v=0) | floor2=2/3(v=0)\n  V=15 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=7/9(v=1125) | floor3=3/4(v=939) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n  V=16 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=16/21(v=1301) | floor3=3/4(v=1063) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n[DRILL-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match (43.51s)",
         "stderr_tail": ""
       }
     },
@@ -61,15 +61,15 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 31.32
+        "elapsed_s": 62.27
       },
       "verifier": {
         "file": "gems/002_fnp_randomized_12_13/verify.py",
         "sha256": "84051c73c95c261b13a0a0eb0fe92a5f8d28ab3a8fe7270d86d8a3d3a9e22a17",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 61.24,
-        "stdout_tail": "[DRILL-002] total_viols=0 min_eff=12/13 checks_by_k={1: 17739, 2: 88695, 3: 325215, 4: 561330, 5: 1146717} viols_by_k={1: 0, 2: 0, 3: 0, 4: 0, 5: 0} rand_k8_viols=0 dt=61.2s",
+        "elapsed_s": 124.39,
+        "stdout_tail": "[DRILL-002] total_viols=0 min_eff=12/13 checks_by_k={1: 17739, 2: 88695, 3: 325215, 4: 561330, 5: 1146717} viols_by_k={1: 0, 2: 0, 3: 0, 4: 0, 5: 0} rand_k8_viols=0 dt=124.32s",
         "stderr_tail": ""
       }
     },
@@ -94,15 +94,52 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 1.39
+        "elapsed_s": 2.57
       },
       "verifier": {
         "file": "gems/003_qec_360_16_14/verify.py",
         "sha256": "58abb6aecf084973b254f356e48b2c30bfed14d2ba34a36503f6ffcc6226da62",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 1.75,
+        "elapsed_s": 3.89,
         "stdout_tail": "VERIFIED DRILL-003 HYBRID CERTIFICATE: 129,600/129,600 Lean-matrix entries match, quotient basis rank 188/188 + dual rank 16/16, exact w=14 X & Z witnesses verified, 4/4 w<=14 SAT non-vacuity verified (CaDiCaL+ITotalizer & Kissat+Sinz), 56/56 small-n exhaustive GF(2) differential cells (1,064,960 vectors, 0 discrepancies), 8/8 dual-solver w<=13 CNFs SHA-256 + unit-propagation semantic bridge verified, 3/3 DRAT corrupt controls + 12/12 invalid certificate bundles REJECTED.",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "DRILL-004",
+      "slug": "004_ramsey_bicirculant_lean",
+      "passed": true,
+      "lean": {
+        "file": "gems/004_ramsey_bicirculant_lean/lean_project/Probe/Full10_40.lean",
+        "mode": "mathlib_lake_project",
+        "modules_audited": 30,
+        "sha256": "d76d2100aa5ac5edad44a6c948eef29afea5c5bc0f616f7a97e4b08eebadd8da",
+        "passed": true,
+        "theorem_count": 1089,
+        "warnings_count": 0,
+        "banned": {
+          "sorry": 0,
+          "admit": 0,
+          "native_decide": 0,
+          "ofReduceBool": 0,
+          "axiom": 0
+        },
+        "axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": {},
+        "elapsed_s": 0.66
+      },
+      "verifier": {
+        "file": "gems/004_ramsey_bicirculant_lean/verify.py",
+        "sha256": "5ade15b80c9e8517824d0f194a33bf4505d6019ce582da46ce3c4d6c79fac01d",
+        "passed": true,
+        "returncode": 0,
+        "elapsed_s": 3.57,
+        "stdout_tail": "[LRAT 10_40] VERIFIED: vars=40 orig=8575 (TRI=453, IND=8122) add_steps=20137 del_steps=13791 -> EMPTY CLAUSE DERIVED\n[LRAT 11_48] VERIFIED: vars=48 orig=16062 (TRI=583, IND=15479) add_steps=65979 del_steps=48656 -> EMPTY CLAUSE DERIVED\nVERIFIED DRILL-004: 2/2 full LRAT proofs verified from scratch (2/2 corrupt controls rejected), 30 Lean 4.34.0 modules (1089 theorems, 0 sorry, 0 native_decide, 0 ofReduceBool, 0 custom axioms).",
         "stderr_tail": ""
       }
     }

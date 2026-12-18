@@ -55,6 +55,25 @@
       "expected_theorems": 61,
       "verify_script": "gems/003_qec_360_16_14/verify.py",
       "tags": ["lean4", "qec", "qldpc", "bivariate-bicycle", "drat", "sat-certification"]
+    },
+    {
+      "id": "DRILL-004",
+      "slug": "004_ramsey_bicirculant_lean",
+      "title": "Single-Kernel Lean 4 Proofs Ruling Out Bicirculant Ramsey Graphs at Open Orders (3, 10; 40) and (3, 11; 48)",
+      "short_result": "Closed Lean 4.34.0 + FromLRAT theorems (0 ofReduceBool) ruling out [20,20] & [24,24] bicirculants at R(3,10) n=40 and R(3,11) n=48 + kernel McKay (3,7;22) witness",
+      "domain": "Extremal Combinatorics / Ramsey Theory",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-18",
+      "path": "gems/004_ramsey_bicirculant_lean",
+      "readme": "gems/004_ramsey_bicirculant_lean/README.md",
+      "audit_summary": "gems/004_ramsey_bicirculant_lean/AUDIT.md",
+      "lean_file": "gems/004_ramsey_bicirculant_lean/lean_project/Probe/Full10_40.lean",
+      "lean_mode": "mathlib_lake",
+      "lean_project_dir": "gems/004_ramsey_bicirculant_lean/lean_project/Probe",
+      "lean_version": "4.34.0",
+      "expected_theorems": 1089,
+      "verify_script": "gems/004_ramsey_bicirculant_lean/verify.py",
+      "tags": ["lean4", "mathlib", "lrat", "ramsey-theory", "extremal-combinatorics", "bicirculant"]
     }
   ]
 }
