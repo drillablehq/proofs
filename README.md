@@ -21,8 +21,9 @@ python3 verify_all.py
 | :--- | :--- | :--- | :---: | :---: | :---: |
 | **`DRILL-001`** | [Exact Finite-Grid Efficiency Limit for Deterministic FNP Auctions](gems/001_fnp_staircase/README.md) | `r*(V) = (2k+1)/(3k+1)` for all `V >= 3` (`k = floor((V-1)/2)`), tight via `ceil(ab/2)`-ARP (`IsFNPPerm`) | `85` theorems (`0 sorry`) | `100,002` `n <= 5` splits (`V = 3..16`, `0` viols) | [AUDIT.md](gems/001_fnp_staircase/AUDIT.md) |
 | **`DRILL-002`** | [Exact Asymptotic `12/13` Limit for Randomized FNP Auctions (`m=2, V=3`)](gems/002_fnp_randomized_12_13/README.md) | `lim_{N->inf} r*_rand(2, 3, N) = 12/13` (`92.31%`), explicit 64-state `D = 26` all-`k` FNP lottery + `U(N)` Farkas ceiling | `92` theorems (`0 sorry`) | `2,139,696` `k = 1..5` + `20k` random splits (`0` viols) | [AUDIT.md](gems/002_fnp_randomized_12_13/AUDIT.md) |
+| **`DRILL-003`** | [Machine-Certified Exact Distance `d = 14` for the `[[360, 16]]` Bivariate Bicycle Code](gems/003_qec_360_16_14/README.md) | Closes `arXiv:2606.02418v1` gap: exact `d([[360, 16]]) = 14` (`d_X = d_Z = 14`) via Lean 4 `Z_15 x Z_12` covering + dual-solver (`CaDiCaL`/`Kissat`) `drat-trim` proofs | `61` theorems (`0 sorry`) | `129,600` matrix entries, `8` CNFs, `56` small-`n` cells, `12/12` corrupt bundles rejected | [AUDIT.md](gems/003_qec_360_16_14/AUDIT.md) |
 
-**Totals:** **`177` zero-sorry Lean 4.34.0 theorems** (zero Mathlib, zero external dependencies, standard axioms `[propext, Classical.choice, Quot.sound]` only) and **`2,259,698+` exact rational (`fractions.Fraction`) verification checks**.
+**Totals:** **`238` zero-sorry Lean 4.34.0 theorems** (zero Mathlib, zero external Lean dependencies, standard axioms `[propext, Classical.choice, Quot.sound]` only) and full standalone verification scripts (`verify_all.py`).
 
 ---
 

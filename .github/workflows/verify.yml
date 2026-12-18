@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Python verifier dependencies
+        run: python3 -m pip install --upgrade pip numpy
+
       - name: Install Lean 4.34.0 via elan
         run: |
           curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
