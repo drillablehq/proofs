@@ -74,6 +74,23 @@
       "expected_theorems": 1089,
       "verify_script": "gems/004_ramsey_bicirculant_lean/verify.py",
       "tags": ["lean4", "mathlib", "lrat", "ramsey-theory", "extremal-combinatorics", "bicirculant"]
+    },
+    {
+      "id": "DRILL-005",
+      "slug": "005_fnp_randomized_28_31",
+      "title": "Exact Asymptotic 28/31 Efficiency Limit for Randomized Fake-Account-Proof Auctions (m=2, V=4)",
+      "short_result": "lim_{N->inf} r*_rand(2, 4, N) = 28/31 (90.32%) with all-k FNP 125-state D=62 lottery & Cauchy-real Farkas ceiling U_4(N)",
+      "domain": "Algorithmic Mechanism Design",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-18",
+      "path": "gems/005_fnp_randomized_28_31",
+      "readme": "gems/005_fnp_randomized_28_31/README.md",
+      "audit_summary": "gems/005_fnp_randomized_28_31/AUDIT.md",
+      "lean_file": "gems/005_fnp_randomized_28_31/randomized_fnp_28_31.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 117,
+      "verify_script": "gems/005_fnp_randomized_28_31/verify.py",
+      "tags": ["lean4", "mechanism-design", "false-name-proof", "randomized-auctions", "farkas-duality", "cauchy-reals"]
     }
   ]
 }
