@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent Zero-Trust Semantic Bridge Verifier for DRILL-003 ([[360, 16, 14]] BB Code).
+"""Independent Zero-Trust Semantic Bridge Verifier for PRF-003 ([[360, 16, 14]] BB Code).
 
 Verifies the hybrid Lean 4 + dual-solver DRAT exact-distance certificate end-to-end:
   1. Reconstructs Hx = [A | B], Hz = [B^T | A^T] directly from the arXiv:2606.02418v1
@@ -382,7 +382,7 @@ def main() -> None:
     assert p19["non_equiv_count"] == 6 and p19["non_equiv_detected"] == 6
 
     print(
-        "VERIFIED DRILL-003 HYBRID CERTIFICATE: 129,600/129,600 Lean-matrix entries match, "
+        "VERIFIED PRF-003 HYBRID CERTIFICATE: 129,600/129,600 Lean-matrix entries match, "
         "quotient basis rank 188/188 + dual rank 16/16, exact w=14 X & Z witnesses verified, "
         "4/4 w<=14 SAT non-vacuity verified (CaDiCaL+ITotalizer & Kissat+Sinz), "
         "56/56 small-n exhaustive GF(2) differential cells (1,064,960 vectors, 0 discrepancies), "

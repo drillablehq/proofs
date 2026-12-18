@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Exact Pure-Fraction Evaluator for the 64-State D=26 Randomized FNP Mechanism (DRILL-002)
+Exact Pure-Fraction Evaluator for the 64-State D=26 Randomized FNP Mechanism (PRF-002)
 for the 64-State Universal For-All-N 12/13 Randomized FNP Mechanism (`mechanism_64state.json`, SHA dbcc77f8...).
 
 Exact-rational verification harness:

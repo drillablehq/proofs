@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone zero-trust pure-Fraction verifier for DRILL-005:
+Standalone zero-trust pure-Fraction verifier for PRF-005:
 Exact Asymptotic 28/31 Efficiency Limit for Randomized Fake-Account-Proof Auctions (m=2, V={1,2,3,4}).
 
 Requires ONLY Python 3 standard library (no external packages).
@@ -184,7 +184,7 @@ def main() -> None:
 
     elapsed = round(time.time() - t0, 2)
     print(
-        f"[DRILL-005] Verified in {elapsed}s: D=62 125-state exact Fraction audit PASS "
+        f"[PRF-005] Verified in {elapsed}s: D=62 125-state exact Fraction audit PASS "
         f"(min_eff=28/31, tight at (0,0,1)); {n_draws:,} random messy draws (n<=20, 1->k k=1..6) "
         f"0 violations (min_eff={min_rand_eff}); U_4(3)=53/56, U_4(4)=271/292, U_4(5)=11/12 -> 28/31."
     )

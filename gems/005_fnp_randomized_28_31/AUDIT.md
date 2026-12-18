@@ -1,4 +1,4 @@
-# Independent Audit Summary — `DRILL-005` (`m = 2, V = {1, 2, 3, 4}`, Exact `28/31` Pinch)
+# Independent Audit Summary — `PRF-005` (`m = 2, V = {1, 2, 3, 4}`, Exact `28/31` Pinch)
 
 ## 1. Machine-Checked Kernel Verification (`Lean 4.34.0`)
 - **File:** [randomized_fnp_28_31.lean](randomized_fnp_28_31.lean) (`Init`-only, `0` Mathlib imports, `117` theorems).
@@ -16,5 +16,5 @@
 - **Axiom necessity & non-anonymous closure (`N = 3`):**
   - Dropping any single axiom (`FNP`, `DSIC`, `IR`, `NPT`, or `FEAS`) strictly increases `t*` above `53/56` (`+0.0536` for `FNP/DSIC/IR/NPT`, `+0.0179` for `FEAS`).
   - Solving the `14,001`-variable, `191,952`-constraint non-anonymous, real-valued ordered-list LP at `N = 3` gives `t* = 53/56` (`gap = 0.000e+00`).
-- **Deterministic-mixture baseline (`n = 2..5`):** Exhaustive audit of `37` candidate deterministic rules (`19` valid FNP/DSIC/IR/NPT through `n <= 4`, including `DRILL-001`'s `V = 4` `3/4` staircase and grand-bundle Vickrey `1/2`) shows the best convex mixture over all `19` rules across all `6,175` profiles caps at `3/4 = 0.7500` (`83.04%` of `28/31`), and `d62FullMech` is outside their convex hull.
-- **Prior-art audit:** Scoped `cs.GT` / `econ.TH` arXiv & Crossref audit confirmed `0` prior statements of the `28/31` finite-grid randomized pinch while crediting Yokoo–Sakurai–Matsubara (GEB 2004), Iwasaki et al. (AAMAS 2010), `DRILL-001`, and `DRILL-002`.
+- **Deterministic-mixture baseline (`n = 2..5`):** Exhaustive audit of `37` candidate deterministic rules (`19` valid FNP/DSIC/IR/NPT through `n <= 4`, including `PRF-001`'s `V = 4` `3/4` staircase and grand-bundle Vickrey `1/2`) shows the best convex mixture over all `19` rules across all `6,175` profiles caps at `3/4 = 0.7500` (`83.04%` of `28/31`), and `d62FullMech` is outside their convex hull.
+- **Prior-art audit:** Scoped `cs.GT` / `econ.TH` arXiv & Crossref audit confirmed `0` prior statements of the `28/31` finite-grid randomized pinch while crediting Yokoo–Sakurai–Matsubara (GEB 2004), Iwasaki et al. (AAMAS 2010), `PRF-001`, and `PRF-002`.

@@ -1,6 +1,6 @@
 # Gem 003 — Machine-Certified Exact Distance `d = 14` for the `[[360, 16]]` Bivariate Bicycle Code
 
-- **ID:** `DRILL-003` | **Domain:** Quantum Error Correction (`[[360, 16, 14]]` qLDPC / Bivariate Bicycle CSS code, `l = 15, m = 12`)
+- **ID:** `PRF-003` *(formerly `DRILL-003`)* | **Domain:** Quantum Error Correction (`[[360, 16, 14]]` qLDPC / Bivariate Bicycle CSS code, `l = 15, m = 12`)
 - **Lean 4 Symmetry Reduction Proof:** [CoveringZ15xZ12.lean](CoveringZ15xZ12.lean) (`Lean 4.34.0`, `Init`-only, `61` theorems, `0 sorry`, `0 warnings`, `0 native_decide`, standard axioms `[propext, Quot.sound]`)
 - **Independent Hybrid Bridge Verifier:** [verify.py](verify.py) (verifies all `129,600` matrix entries against Lean, quotient-basis completeness `188/188`, `w = 14` X & Z physical witnesses, `4/4` `w <= 14` SAT non-vacuity, `56/56` exhaustive small-`n` differential cells, `8/8` dual-solver cross-encoded `w <= 13` CNF SHA-256 + unit-propagation semantics, and rejects `12/12` corrupted certificate bundles)
 - **Adversarial Audit Summary:** [AUDIT.md](AUDIT.md)

@@ -6,7 +6,7 @@
   "verification_command": "python3 verify_all.py",
   "gems": [
     {
-      "id": "DRILL-001",
+      "id": "PRF-001",
       "slug": "001_fnp_staircase",
       "title": "Exact Finite-Grid Efficiency Limit for Deterministic Fake-Account-Proof Auctions",
       "short_result": "r*(V) = (2k+1)/(3k+1) for all V >= 3 (k = floor((V-1)/2)), tight via ceil(ab/2)-ARP",
@@ -20,10 +20,17 @@
       "lean_version": "4.34.0",
       "expected_theorems": 85,
       "verify_script": "gems/001_fnp_staircase/verify.py",
-      "tags": ["lean4", "mechanism-design", "false-name-proof", "combinatorial-auctions", "impossibility"]
+      "tags": [
+        "lean4",
+        "mechanism-design",
+        "false-name-proof",
+        "combinatorial-auctions",
+        "impossibility"
+      ],
+      "legacy_id": "DRILL-001"
     },
     {
-      "id": "DRILL-002",
+      "id": "PRF-002",
       "slug": "002_fnp_randomized_12_13",
       "title": "Exact Asymptotic 12/13 Efficiency Limit for Randomized Fake-Account-Proof Auctions (m=2, V=3)",
       "short_result": "lim_{N->inf} r*_rand(2, 3, N) = 12/13 (92.31%) with all-k FNP 64-state D=26 lottery & geometric Farkas ceiling U(N)",
@@ -37,10 +44,17 @@
       "lean_version": "4.34.0",
       "expected_theorems": 92,
       "verify_script": "gems/002_fnp_randomized_12_13/verify.py",
-      "tags": ["lean4", "mechanism-design", "false-name-proof", "randomized-auctions", "farkas-duality"]
+      "tags": [
+        "lean4",
+        "mechanism-design",
+        "false-name-proof",
+        "randomized-auctions",
+        "farkas-duality"
+      ],
+      "legacy_id": "DRILL-002"
     },
     {
-      "id": "DRILL-003",
+      "id": "PRF-003",
       "slug": "003_qec_360_16_14",
       "title": "Machine-Certified Exact Distance d = 14 for the [[360, 16]] Bivariate Bicycle Code",
       "short_result": "Closes arXiv:2606.02418v1 gap: exact d([[360,16]]) = 14 via Lean 4 Z_15xZ_12 covering + dual-solver (CaDiCaL/Kissat) DRAT proofs",
@@ -54,10 +68,18 @@
       "lean_version": "4.34.0",
       "expected_theorems": 61,
       "verify_script": "gems/003_qec_360_16_14/verify.py",
-      "tags": ["lean4", "qec", "qldpc", "bivariate-bicycle", "drat", "sat-certification"]
+      "tags": [
+        "lean4",
+        "qec",
+        "qldpc",
+        "bivariate-bicycle",
+        "drat",
+        "sat-certification"
+      ],
+      "legacy_id": "DRILL-003"
     },
     {
-      "id": "DRILL-004",
+      "id": "PRF-004",
       "slug": "004_ramsey_bicirculant_lean",
       "title": "Single-Kernel Lean 4 Proofs Ruling Out Bicirculant Ramsey Graphs at Open Orders (3, 10; 40) and (3, 11; 48)",
       "short_result": "Closed Lean 4.34.0 + FromLRAT theorems (0 ofReduceBool) ruling out [20,20] & [24,24] bicirculants at R(3,10) n=40 and R(3,11) n=48 + kernel McKay (3,7;22) witness",
@@ -73,10 +95,18 @@
       "lean_version": "4.34.0",
       "expected_theorems": 1089,
       "verify_script": "gems/004_ramsey_bicirculant_lean/verify.py",
-      "tags": ["lean4", "mathlib", "lrat", "ramsey-theory", "extremal-combinatorics", "bicirculant"]
+      "tags": [
+        "lean4",
+        "mathlib",
+        "lrat",
+        "ramsey-theory",
+        "extremal-combinatorics",
+        "bicirculant"
+      ],
+      "legacy_id": "DRILL-004"
     },
     {
-      "id": "DRILL-005",
+      "id": "PRF-005",
       "slug": "005_fnp_randomized_28_31",
       "title": "Exact Asymptotic 28/31 Efficiency Limit for Randomized Fake-Account-Proof Auctions (m=2, V=4)",
       "short_result": "lim_{N->inf} r*_rand(2, 4, N) = 28/31 (90.32%) with all-k FNP 125-state D=62 lottery & Cauchy-real Farkas ceiling U_4(N)",
@@ -90,7 +120,15 @@
       "lean_version": "4.34.0",
       "expected_theorems": 117,
       "verify_script": "gems/005_fnp_randomized_28_31/verify.py",
-      "tags": ["lean4", "mechanism-design", "false-name-proof", "randomized-auctions", "farkas-duality", "cauchy-reals"]
+      "tags": [
+        "lean4",
+        "mechanism-design",
+        "false-name-proof",
+        "randomized-auctions",
+        "farkas-duality",
+        "cauchy-reals"
+      ],
+      "legacy_id": "DRILL-005"
     }
   ]
 }

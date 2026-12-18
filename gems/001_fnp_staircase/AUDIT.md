@@ -1,6 +1,6 @@
-# Adversarial Review & Scope Audit Summary (`DRILL-001`)
+# Adversarial Review & Scope Audit Summary (`PRF-001`)
 
-Before publication, `DRILL-001` underwent independent multi-angle adversarial review covering formal specification soundness, prior-art attribution, baseline dominance, and plain-language accuracy.
+Before publication, `PRF-001` underwent independent multi-angle adversarial review covering formal specification soundness, prior-art attribution, baseline dominance, and plain-language accuracy.
 
 ## Checks Completed & Issues Resolved Prior to Release
 1. **Universal Mechanism Bridge (`FullMechanism`):** Upgraded the initial core-profile proof to define a single shared `FullMechanism (V D : Nat)` type over arbitrary finite single-minded bid lists (`List (BidderId × Bundle × Nat)`) with scaled integer payments (`Int`), closing any gap between abstract proxy profiles and arbitrary deterministic mechanisms.

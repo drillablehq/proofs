@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact Rational Baseline & Tightness Verifier (DRILL-001):
+"""Exact Rational Baseline & Tightness Verifier (PRF-001):
 Pure Python `fractions.Fraction` hostile baseline audit across V = 3..16:
   - Exhaustive 2-agent grids (ALL pairs of single-minded types in T_V x T_V) +
   - 100,000 multi-identity n <= 5 split profiles (1->2 and 1->3 Sybil splits, heavy ties & boundaries)
@@ -338,7 +338,7 @@ def main():
     # and naive rounded ARP fails FNP or tightness!
     passed = (pinch_all_clean_tight and pinch_min_margin >= 0.1666 and not any(naive_any_all_clean_tight.values()))
     res = {
-        "gem_id": "DRILL-001",
+        "gem_id": "PRF-001",
         "seed0": str(seed0),
         "V_range": "3..16",
         "total_rand_profiles": sum(r["rand_profiles"] for r in rows),
@@ -353,7 +353,7 @@ def main():
     }
     out_path = HERE / "verifier_receipt.json"
     out_path.write_text(json.dumps(res, indent=2))
-    print(f"[DRILL-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match ({res['elapsed_s']}s)", flush=True)
+    print(f"[PRF-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match ({res['elapsed_s']}s)", flush=True)
 
 
 if __name__ == "__main__":

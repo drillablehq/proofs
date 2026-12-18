@@ -1,6 +1,6 @@
-# Adversarial Review & Scope Audit Summary (`DRILL-004`)
+# Adversarial Review & Scope Audit Summary (`PRF-004`)
 
-Before publication, `DRILL-004` underwent independent multi-angle adversarial review covering formal specification soundness, prior-art attribution, non-vacuity, mutation testing, and plain-language accuracy.
+Before publication, `PRF-004` underwent independent multi-angle adversarial review covering formal specification soundness, prior-art attribution, non-vacuity, mutation testing, and plain-language accuracy.
 
 ## Checks Completed & Issues Resolved Prior to Release
 1. **Closed End-to-End Lean 4.34.0 Composition (Zero Unbridged Gap):** Replaced separate CNF-only LRAT replay (`Cell10_40.lean`) and small-order bridge instantiation (`n = 10`) with fully closed, end-to-end kernel theorems `Full10_40.no_bicirculant_ramsey_3_10_40` (`n = 40`) and `Full11_48.no_bicirculant_ramsey_3_11_48` (`n = 48`). Every clause in both core CNFs (`8,575` clauses for `(3, 10; 40)` and `16,062` clauses for `(3, 11; 48)`) is proved inside Lean to follow from `G.CliqueFree 3 ∧ NoIndSet G k` under `canonShiftEquiv m`, and `ctx_eq_all_parts : core_ctx = all_parts := rfl` guarantees exact definitional identity with the LRAT-refuted formula.

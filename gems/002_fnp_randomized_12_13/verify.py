@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DRILL-002 Exact Rational Verifier: Exhaustive pure-Fraction audit of ALL 1->k (k=1..5) Sybil splits on the frozen D=26
+"""PRF-002 Exact Rational Verifier: Exhaustive pure-Fraction audit of ALL 1->k (k=1..5) Sybil splits on the frozen D=26
 lottery across ALL 705 anonymous profiles of sizes 2..4 (exact Seat-3 replay requirement) PLUS
 adversarial/random multi-identity profiles up to n=12.
 """
@@ -154,7 +154,7 @@ def main():
 
     total_viols = local_viols + sum(viols_by_k.values()) + rand_k8_viols
     res = {
-        "gem_id": "DRILL-002",
+        "gem_id": "PRF-002",
         "exhaustive_profiles_n2_4": len(all_profs_234),
         "min_eff": str(min_eff),
         "min_eff_eq_12_13": (min_eff == Fraction(12, 13)),
@@ -170,7 +170,7 @@ def main():
     }
     out_path = OUT / "verifier_receipt.json"
     out_path.write_text(json.dumps(res, indent=2))
-    print(f"[DRILL-002] total_viols={total_viols} min_eff={min_eff} checks_by_k={checks_by_k} viols_by_k={viols_by_k} rand_k8_viols={rand_k8_viols} dt={res['elapsed_s']}s")
+    print(f"[PRF-002] total_viols={total_viols} min_eff={min_eff} checks_by_k={checks_by_k} viols_by_k={viols_by_k} rand_k8_viols={rand_k8_viols} dt={res['elapsed_s']}s")
     assert total_viols == 0 and min_eff == Fraction(12, 13), f"AUDIT FAILED: {res}"
 
 

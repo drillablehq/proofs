@@ -1,6 +1,6 @@
 # Gem 004 — Single-Kernel Lean 4 Proofs Ruling Out Bicirculant Ramsey Graphs at Open Orders `(3, 10; 40)` and `(3, 11; 48)`
 
-- **ID:** `DRILL-004` | **Domain:** Extremal Combinatorics / Ramsey Theory (`R(3, 10) ∈ [40, 41]`, `R(3, 11) ∈ [47, 50]`)
+- **ID:** `PRF-004` *(formerly `DRILL-004`)* | **Domain:** Extremal Combinatorics / Ramsey Theory (`R(3, 10) ∈ [40, 41]`, `R(3, 11) ∈ [47, 50]`)
 - **Lean 4.34.0 Kernel Proofs (`Mathlib` + `FromLRAT`, zero `ofReduceBool`):**
   - [Full10_40.lean](lean_project/Probe/Full10_40.lean) — closed theorem `Full10_40.no_bicirculant_ramsey_3_10_40`
   - [Full11_48.lean](lean_project/Probe/Full11_48.lean) — closed theorem `Full11_48.no_bicirculant_ramsey_3_11_48`
@@ -67,7 +67,7 @@ theorem Witness22.mckay_3_7_22_nonvacuity :
 
 ### Exact Scope & Limitations (Zero Overclaim)
 1. **Restricted symmetry class only:** Both theorems exclude **bicirculant graphs** (graphs admitting a fixed-point-free automorphism of cycle type `[m, m]`). They do **not** resolve the unrestricted Ramsey numbers `R(3, 10) ∈ {40, 41}` or `R(3, 11) ∈ [47, 50]`.
-2. **Workstation RAM for full Mathlib rebuild:** Unlike `DRILL-001..003` (`Init`-only), full Lean recompilation from scratch requires Mathlib (`leanprover/lean4:v4.34.0`, pinned in `lean_project/lake-manifest.json`) and ~`24–48 GB` RAM on a workstation (`lake build Probe.Full10_40 Probe.Full11_48 Probe.Witness22`). The lightweight standalone verifier `verify.py` replays every LRAT step of both proofs and audits all `30` Lean source modules in `~2` seconds on any machine.
+2. **Workstation RAM for full Mathlib rebuild:** Unlike `PRF-001..003` (`Init`-only), full Lean recompilation from scratch requires Mathlib (`leanprover/lean4:v4.34.0`, pinned in `lean_project/lake-manifest.json`) and ~`24–48 GB` RAM on a workstation (`lake build Probe.Full10_40 Probe.Full11_48 Probe.Witness22`). The lightweight standalone verifier `verify.py` replays every LRAT step of both proofs and audits all `30` Lean source modules in `~2` seconds on any machine.
 
 ---
 

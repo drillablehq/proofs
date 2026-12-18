@@ -1,6 +1,6 @@
 # Gem 002 — Exact Asymptotic `12/13` Efficiency Limit for Randomized Fake-Account-Proof Auctions (`m = 2, V = {1, 2, 3}`)
 
-- **ID:** `DRILL-002` | **Domain:** Algorithmic Mechanism Design (`m = 2` goods, randomized, discrete valuations `{1, 2, 3}`)
+- **ID:** `PRF-002` *(formerly `DRILL-002`)* | **Domain:** Algorithmic Mechanism Design (`m = 2` goods, randomized, discrete valuations `{1, 2, 3}`)
 - **Lean 4 Proof:** [randomized_fnp_12_13.lean](randomized_fnp_12_13.lean) (`Lean 4.34.0`, `Init`-only, `92` theorems, `0 sorry`, `0 warnings`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 - **Independent Exact Verifier:** [verify.py](verify.py) (pure `fractions.Fraction`, **`2,139,696` exhaustive `k = 1..5` Sybil splits** + `20,000` random `n <= 12, k <= 8` splits, `0` violations, exact `min_eff = 12/13`)
 - **Adversarial Audit Summary:** [AUDIT.md](AUDIT.md)

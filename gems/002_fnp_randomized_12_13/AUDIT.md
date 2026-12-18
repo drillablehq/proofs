@@ -1,6 +1,6 @@
-# Adversarial Review & Scope Audit Summary (`DRILL-002`)
+# Adversarial Review & Scope Audit Summary (`PRF-002`)
 
-Before publication, `DRILL-002` underwent independent multi-angle adversarial review covering formal specification soundness, prior-art novelty, finite-`N` vs. asymptotic accuracy, and exact rational verification.
+Before publication, `PRF-002` underwent independent multi-angle adversarial review covering formal specification soundness, prior-art novelty, finite-`N` vs. asymptotic accuracy, and exact rational verification.
 
 ## Checks Completed & Issues Resolved Prior to Release
 1. **Arbitrary-Arity `1 -> k` False-Name-Proofness (`d26FullMech_isFNP_allK`):** Upgraded the initial 2-identity FNP check to prove arbitrary-arity `1 -> k` false-name-proofness for EVERY `k >= 1` on the 64-state `D = 26` mechanism via exact 8-corner 3-channel convex-hull evaluation over `{0, 1}^3` (backed by `2,139,696` exhaustive `k = 1..5` + `20,000` random `n <= 12, k <= 8` pure-`Fraction` checks with `0` violations).

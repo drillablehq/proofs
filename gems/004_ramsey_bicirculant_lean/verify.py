@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent Zero-Trust Verifier for DRILL-004 (Bicirculant Ramsey Nonexistence at (3,10;40) and (3,11;48)).
+"""Independent Zero-Trust Verifier for PRF-004 (Bicirculant Ramsey Nonexistence at (3,10;40) and (3,11;48)).
 
 Performs four independent checks from scratch (pure Python stdlib, ~2s):
   1. Exact SHA-256 verification of core10_40.{cnf,lrat} and core11_48.{cnf,lrat}.
@@ -197,7 +197,7 @@ def main() -> None:
     assert "theorem mckay_3_7_22_nonvacuity" in w22
 
     print(
-        f"VERIFIED DRILL-004: 2/2 full LRAT proofs verified from scratch (2/2 corrupt controls rejected), "
+        f"VERIFIED PRF-004: 2/2 full LRAT proofs verified from scratch (2/2 corrupt controls rejected), "
         f"30 Lean 4.34.0 modules ({total_thms} theorems, 0 sorry, 0 native_decide, 0 ofReduceBool, 0 custom axioms)."
     )
 

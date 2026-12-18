@@ -1,6 +1,6 @@
 # Gem 005 — Exact Asymptotic `28/31` Efficiency Limit for Randomized Fake-Account-Proof Auctions (`m = 2, V = {1, 2, 3, 4}`)
 
-- **ID:** `DRILL-005` | **Domain:** Algorithmic Mechanism Design (`m = 2` goods, randomized, discrete valuations `{1, 2, 3, 4}`)
+- **ID:** `PRF-005` *(formerly `DRILL-005`)* | **Domain:** Algorithmic Mechanism Design (`m = 2` goods, randomized, discrete valuations `{1, 2, 3, 4}`)
 - **Lean 4 Proof:** [randomized_fnp_28_31.lean](randomized_fnp_28_31.lean) (`Lean 4.34.0`, `Init`-only, `0` Mathlib, `117` theorems, `0 sorry`, `0 warnings`, `0 native_decide`, `0 ofReduceBool`, axioms strictly `[propext, Classical.choice, Quot.sound]`)
 - **Independent Exact Verifier:** [verify.py](verify.py) (pure `fractions.Fraction`, all `125` states + `625` payment entries + `20,000` live messy random draws `n <= 20`, arbitrary `1 -> k` splits `k = 1..6`, `0` violations, exact `min_eff = 28/31`)
 - **Audit Summary:** [AUDIT.md](AUDIT.md)

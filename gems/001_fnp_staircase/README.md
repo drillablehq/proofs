@@ -1,6 +1,6 @@
 # Gem 001 — Exact Finite-Grid Efficiency Limit for Deterministic Fake-Account-Proof Auctions
 
-- **ID:** `DRILL-001` | **Domain:** Algorithmic Mechanism Design (`m = 2` goods, deterministic, discrete valuations `{1..V}`)
+- **ID:** `PRF-001` *(formerly `DRILL-001`)* | **Domain:** Algorithmic Mechanism Design (`m = 2` goods, deterministic, discrete valuations `{1..V}`)
 - **Lean 4 Proof:** [fnp_staircase.lean](fnp_staircase.lean) (`Lean 4.34.0`, `Init`-only, `85` theorems, `0 sorry`, `0 warnings`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 - **Independent Exact Verifier:** [verify.py](verify.py) (pure `fractions.Fraction`, exhaustive 2-bidder grids + `100,002` `n <= 5` multi-identity split profiles across `V = 3..16`, `0` violations)
 - **Adversarial Audit Summary:** [AUDIT.md](AUDIT.md)

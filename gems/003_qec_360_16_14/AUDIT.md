@@ -1,6 +1,6 @@
-# Adversarial Review & Scope Audit Summary (`DRILL-003`)
+# Adversarial Review & Scope Audit Summary (`PRF-003`)
 
-Before publication, `DRILL-003` underwent independent multi-angle adversarial review covering formal specification soundness, prior-art attribution, baseline dominance, and plain-language accuracy.
+Before publication, `PRF-003` underwent independent multi-angle adversarial review covering formal specification soundness, prior-art attribution, baseline dominance, and plain-language accuracy.
 
 ## Checks Completed & Issues Resolved Prior to Release
 1. **Honest Hybrid Certificate Scope (No Single-Kernel Overclaim):** Clarified explicitly that `CoveringZ15xZ12.lean` (`61` theorems, `0 sorry`, `[propext, Quot.sound]`) certifies `Z_15 x Z_12` stabilizer equivariance and `anchored_covering`, while the `w <= 13` lower bound is certified by dual independent SAT solvers (`CaDiCaL + ITotalizer` and `Kissat + Sinz` reversed XOR tree) checked by `drat-trim` (`3/3` corrupted proofs rejected).
