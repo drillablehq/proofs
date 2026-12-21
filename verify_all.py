@@ -11,6 +11,7 @@ Reads `registry.json` and verifies EVERY published gem from scratch:
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import re
@@ -171,6 +172,93 @@ def verify_script(script_path: Path) -> Dict[str, Any]:
     }
 
 
+def audit_python_hygiene(root: Path) -> List[str]:
+    """Fail-closed static hygiene gate for published Python verifier scripts."""
+    issues: List[str] = []
+    marker_re = re.compile(r"\b(?:Wait:|TODO|FIXME|XXX|HACK)\b")
+    for pf in sorted(root.rglob("*.py")):
+        if pf.name == "verify_all.py" or "__pycache__" in pf.parts or ".lake" in pf.parts:
+            continue
+        rel = str(pf.relative_to(root))
+        src = pf.read_text(encoding="utf-8", errors="ignore")
+        try:
+            ast.parse(src)
+        except SyntaxError as exc:
+            issues.append(f"{rel}: SyntaxError ({exc})")
+            continue
+        if marker_re.search(src):
+            issues.append(f"{rel}: scratchpad/TODO marker present")
+        if len(re.findall(r"\bsys\.path\.insert\b", src)) > 1:
+            issues.append(f"{rel}: duplicate sys.path.insert")
+    return issues
+
+
+def verify_readme_bindings(readme_path: Path, lean_files: List[Path]) -> Dict[str, Any]:
+    """Verify every Lean declaration cited in a gem README exists in its Lean source."""
+    decl_re = re.compile(
+        r"^\s*(?:private\s+|protected\s+|noncomputable\s+)?(?:theorem|lemma|def|structure|inductive|abbrev)\s+([A-Za-z0-9_'.]+)",
+        re.M,
+    )
+    decls: set[str] = set()
+    for lf in lean_files:
+        decls.update(decl_re.findall(lf.read_text(encoding="utf-8", errors="ignore")))
+
+    text = readme_path.read_text(encoding="utf-8", errors="ignore")
+    matched: set[str] = set()
+    missing: set[str] = set()
+    lean_kw = ("theorem", "impossibility", "tight", "identity", "certificate", "covering", "fnp", "pinch", "ceil_half", "farkas", "distance")
+    for tok in sorted(set(re.findall(r"`([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*)`", text))):
+        if tok.endswith((".py", ".lean", ".json", ".md", ".npz", ".cnf", ".toml")):
+            continue
+        if tok.startswith(("PRF-", "DRILL-", "SYS-", "arXiv", "Z_", "d_", "U_", "k_", "r_", "H_", "n_", "m_")):
+            continue
+        base = tok.split(".")[-1]
+        if "." in tok:
+            if base in decls:
+                matched.add(tok)
+        elif "_" in tok and len(tok) >= 10 and not tok.isupper() and not tok.startswith("00"):
+            if tok in decls:
+                matched.add(tok)
+            elif any(k in tok for k in lean_kw):
+                missing.add(tok)
+    return {
+        "readme": str(readme_path.relative_to(ROOT)),
+        "passed": len(missing) == 0,
+        "matched_count": len(matched),
+        "missing": sorted(missing),
+    }
+
+
+def measure_ste_prose(readme_path: Path) -> Dict[str, int]:
+    """Advisory ASD-STE100 sentence-length telemetry (>25 words outside code/tables/math)."""
+    text = readme_path.read_text(encoding="utf-8", errors="ignore")
+    in_code = False
+    in_math = False
+    total = 0
+    over_25 = 0
+    for raw in text.splitlines():
+        s = raw.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if s.startswith("$$"):
+            if s == "$$" or not s.endswith("$$") or len(s) == 2:
+                in_math = not in_math
+            continue
+        if in_code or in_math or not s or s.startswith(("#", "|", "---", "[![")):
+            continue
+        clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+        clean = re.sub(r"`[^`]+`", "CODE", clean)
+        clean = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", clean)
+        for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9`(*\"'])", clean):
+            wc = len(re.findall(r"[A-Za-z0-9_'-]+", sent))
+            if wc >= 4:
+                total += 1
+                if wc > 25:
+                    over_25 += 1
+    return {"prose_sentences": total, "over_25_words": over_25}
+
+
 def main() -> int:
     lean_bin = find_lean_bin()
     reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
@@ -199,7 +287,12 @@ def main() -> int:
     for lk in leaks[:10]:
         print(f"  LEAK: {lk}")
 
-    all_ok = (len(leaks) == 0)
+    py_issues = audit_python_hygiene(ROOT)
+    print(f"[Hygiene] Python verifier static hygiene  -> passed={len(py_issues) == 0} (issues={len(py_issues)})")
+    for iss in py_issues[:10]:
+        print(f"  PY_ISSUE: {iss}")
+
+    all_ok = (len(leaks) == 0) and (len(py_issues) == 0)
     total_thms = 0
     gem_results: List[Dict[str, Any]] = []
 
@@ -208,33 +301,48 @@ def main() -> int:
         print(f"\n[{gid}] {g['title']}")
         if g.get("lean_mode") == "mathlib_lake":
             lean_res = verify_lean_lake_project(ROOT / g["lean_file"], ROOT / g["lean_project_dir"])
+            gem_lean_files = sorted((ROOT / g["lean_project_dir"]).rglob("*.lean"))
         else:
             lean_res = verify_lean(lean_bin, ROOT / g["lean_file"])
+            gem_lean_files = [ROOT / g["lean_file"]]
         total_thms += lean_res["theorem_count"]
+        expected_thms = g.get("expected_theorems")
+        thms_ok = (expected_thms is None) or (lean_res["theorem_count"] == expected_thms)
         print(
-            f"  [Lean 4] {lean_res['file']} -> passed={lean_res['passed']} | "
+            f"  [Lean 4] {lean_res['file']} -> passed={lean_res['passed'] and thms_ok} | "
             f"{lean_res['theorem_count']} theorems | 0 sorry={lean_res['banned']['sorry']==0} | "
             f"warnings={lean_res['warnings_count']} | axioms={lean_res['axioms_used']} ({lean_res['elapsed_s']}s)"
+        )
+        readme_path = ROOT / g["readme"]
+        bind_res = verify_readme_bindings(readme_path, gem_lean_files)
+        ste_res = measure_ste_prose(readme_path)
+        print(
+            f"  [Bind  ] {bind_res['readme']} -> passed={bind_res['passed']} "
+            f"(matched={bind_res['matched_count']}, missing={len(bind_res['missing'])}; "
+            f"STE >25w={ste_res['over_25_words']}/{ste_res['prose_sentences']})"
         )
         script_res = verify_script(ROOT / g["verify_script"])
         print(
             f"  [Exact ] {script_res['file']} -> passed={script_res['passed']} "
             f"(rc={script_res['returncode']}, {script_res['elapsed_s']}s)"
         )
-        g_ok = lean_res["passed"] and script_res["passed"]
+        g_ok = lean_res["passed"] and thms_ok and bind_res["passed"] and script_res["passed"]
         all_ok = all_ok and g_ok
         gem_results.append({
             "id": gid,
             "slug": g["slug"],
             "passed": g_ok,
             "lean": lean_res,
+            "readme_binding": bind_res,
+            "ste_prose_advisory": ste_res,
             "verifier": script_res,
         })
 
     receipt = {
-        "schema_version": "2.0.0",
+        "schema_version": "2.1.0",
         "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "all_passed": all_ok,
+        "python_hygiene_passed": len(py_issues) == 0,
         "total_gems": len(gems),
         "total_lean_theorems": total_thms,
         "gems": gem_results,

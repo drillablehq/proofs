@@ -1,7 +1,8 @@
 {
-  "schema_version": "2.0.0",
-  "timestamp_utc": "2026-12-18T19:12:55Z",
+  "schema_version": "2.1.0",
+  "timestamp_utc": "2026-12-21T12:58:42Z",
   "all_passed": true,
+  "python_hygiene_passed": true,
   "total_gems": 5,
   "total_lean_theorems": 1444,
   "gems": [
@@ -27,15 +28,25 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 32.96
+        "elapsed_s": 26.72
+      },
+      "readme_binding": {
+        "readme": "gems/001_fnp_staircase/README.md",
+        "passed": true,
+        "matched_count": 2,
+        "missing": []
+      },
+      "ste_prose_advisory": {
+        "prose_sentences": 26,
+        "over_25_words": 6
       },
       "verifier": {
         "file": "gems/001_fnp_staircase/verify.py",
-        "sha256": "97d525292ad2a4e48cb6209547d0625478abe381903407ba23e75170ed26a6c7",
+        "sha256": "e62f54479061ab3ee0f4b83be42feba79a410fde90b0fa82c46c6d7058b50bd4",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 20.25,
-        "stdout_tail": "14 exp=13/19  | pinch=13/19(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1168) | floor3=3/4(v=827) | ceil2=13/19(v=0) | floor2=2/3(v=0)\n  V=15 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1169) | floor3=3/4(v=959) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n  V=16 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1274) | floor3=3/4(v=1042) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n[PRF-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match (17.74s)",
+        "elapsed_s": 29.66,
+        "stdout_tail": "14 exp=13/19  | pinch=13/19(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1103) | floor3=3/4(v=766) | ceil2=13/19(v=0) | floor2=2/3(v=0)\n  V=15 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=13/17(v=1248) | floor3=3/4(v=1005) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n  V=16 exp=15/22  | pinch=15/22(v=0) | vcg=1/2(v=0) | ceil3=16/21(v=1226) | floor3=3/4(v=980) | ceil2=15/22(v=0) | floor2=2/3(v=0)\n[PRF-001] Verified V=3..16 (100,002 n<=5 splits): ceil(ab/2)-ARP 0 violations, exact staircase match (25.33s)",
         "stderr_tail": ""
       }
     },
@@ -61,15 +72,25 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 31.9
+        "elapsed_s": 31.29
+      },
+      "readme_binding": {
+        "readme": "gems/002_fnp_randomized_12_13/README.md",
+        "passed": true,
+        "matched_count": 3,
+        "missing": []
+      },
+      "ste_prose_advisory": {
+        "prose_sentences": 25,
+        "over_25_words": 4
       },
       "verifier": {
         "file": "gems/002_fnp_randomized_12_13/verify.py",
         "sha256": "7afa98d7ed323451af6b2f995d86da838146d0aa20b71fb10dc1eda07c8b13cf",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 31.97,
-        "stdout_tail": "[PRF-002] total_viols=0 min_eff=12/13 checks_by_k={1: 17739, 2: 88695, 3: 325215, 4: 561330, 5: 1146717} viols_by_k={1: 0, 2: 0, 3: 0, 4: 0, 5: 0} rand_k8_viols=0 dt=31.93s",
+        "elapsed_s": 61.65,
+        "stdout_tail": "[PRF-002] total_viols=0 min_eff=12/13 checks_by_k={1: 17739, 2: 88695, 3: 325215, 4: 561330, 5: 1146717} viols_by_k={1: 0, 2: 0, 3: 0, 4: 0, 5: 0} rand_k8_viols=0 dt=61.6s",
         "stderr_tail": ""
       }
     },
@@ -94,14 +115,24 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 1.59
+        "elapsed_s": 1.37
+      },
+      "readme_binding": {
+        "readme": "gems/003_qec_360_16_14/README.md",
+        "passed": true,
+        "matched_count": 1,
+        "missing": []
+      },
+      "ste_prose_advisory": {
+        "prose_sentences": 25,
+        "over_25_words": 11
       },
       "verifier": {
         "file": "gems/003_qec_360_16_14/verify.py",
         "sha256": "95d68d42a2c7348e4ca54e3b741f878347fe225b0acb2e34f37d7398d2bccfdf",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 1.67,
+        "elapsed_s": 1.8,
         "stdout_tail": "VERIFIED PRF-003 HYBRID CERTIFICATE: 129,600/129,600 Lean-matrix entries match, quotient basis rank 188/188 + dual rank 16/16, exact w=14 X & Z witnesses verified, 4/4 w<=14 SAT non-vacuity verified (CaDiCaL+ITotalizer & Kissat+Sinz), 56/56 small-n exhaustive GF(2) differential cells (1,064,960 vectors, 0 discrepancies), 8/8 dual-solver w<=13 CNFs SHA-256 + unit-propagation semantic bridge verified, 3/3 DRAT corrupt controls + 12/12 invalid certificate bundles REJECTED.",
         "stderr_tail": ""
       }
@@ -131,14 +162,24 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 0.45
+        "elapsed_s": 0.31
+      },
+      "readme_binding": {
+        "readme": "gems/004_ramsey_bicirculant_lean/README.md",
+        "passed": true,
+        "matched_count": 5,
+        "missing": []
+      },
+      "ste_prose_advisory": {
+        "prose_sentences": 24,
+        "over_25_words": 9
       },
       "verifier": {
         "file": "gems/004_ramsey_bicirculant_lean/verify.py",
         "sha256": "3bbd5bfc5921956823cc0d5721d72857ab3905eb114750e25ec59ae3c645dfaf",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 1.23,
+        "elapsed_s": 1.63,
         "stdout_tail": "[LRAT 10_40] VERIFIED: vars=40 orig=8575 (TRI=453, IND=8122) add_steps=20137 del_steps=13791 -> EMPTY CLAUSE DERIVED\n[LRAT 11_48] VERIFIED: vars=48 orig=16062 (TRI=583, IND=15479) add_steps=65979 del_steps=48656 -> EMPTY CLAUSE DERIVED\nVERIFIED PRF-004: 2/2 full LRAT proofs verified from scratch (2/2 corrupt controls rejected), 30 Lean 4.34.0 modules (1089 theorems, 0 sorry, 0 native_decide, 0 ofReduceBool, 0 custom axioms).",
         "stderr_tail": ""
       }
@@ -165,15 +206,25 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 106.03
+        "elapsed_s": 100.05
+      },
+      "readme_binding": {
+        "readme": "gems/005_fnp_randomized_28_31/README.md",
+        "passed": true,
+        "matched_count": 9,
+        "missing": []
+      },
+      "ste_prose_advisory": {
+        "prose_sentences": 19,
+        "over_25_words": 10
       },
       "verifier": {
         "file": "gems/005_fnp_randomized_28_31/verify.py",
         "sha256": "23bd187eaaa26817a60b1b5bb270fd1d35ad8ffd708885a40fa1046782d3aa5d",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 0.37,
-        "stdout_tail": "[PRF-005] Verified in 0.33s: D=62 125-state exact Fraction audit PASS (min_eff=28/31, tight at (0,0,1)); 20,000 random messy draws (n<=20, 1->k k=1..6) 0 violations (min_eff=28/31); U_4(3)=53/56, U_4(4)=271/292, U_4(5)=11/12 -> 28/31.",
+        "elapsed_s": 0.74,
+        "stdout_tail": "[PRF-005] Verified in 0.71s: D=62 125-state exact Fraction audit PASS (min_eff=28/31, tight at (0,0,1)); 20,000 random messy draws (n<=20, 1->k k=1..6) 0 violations (min_eff=28/31); U_4(3)=53/56, U_4(4)=271/292, U_4(5)=11/12 -> 28/31.",
         "stderr_tail": ""
       }
     }

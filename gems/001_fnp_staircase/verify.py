@@ -6,17 +6,13 @@ Pure Python `fractions.Fraction` hostile baseline audit across V = 3..16:
 Comparing:
   1. `mechPinch(V)` (exact staircase ratio (2*floor((V-1)/2)+1) / (3*floor((V-1)/2)+1))
   2. Bundled VCG baseline (always bundles A+B as single grand bundle -> exact 1/2 ratio, 0 viols)
-  3. Naive integer-rounded continuous ARP:
-     - `arp_ceil`: split iff a1 > 0 and b1 > 0 and a1 + b1 > ab1 and a1 >= ceil(ab1/2)? Wait: Iwasaki's
-       continuous ARP reserve for m=2 is r = ab1 / 2 (so 2*r = ab1 -> wait: Iwasaki's optimal threshold for
-       m=2 is r = ab1/2 for 2/3 ratio: a1 > ab1/2 and b1 > ab1/2, or in 1/3 phrasing ceil(ab1/3) vs ceil(ab1/2)!).
-       We test BOTH naive integer-rounded continuous ARP thresholds:
-         (a) `arp_ceil_3`: split iff a1 > ceil(ab1/3) and b1 > ceil(ab1/3) and a1+b1 > ab1
-         (b) `arp_floor_3`: split iff a1 > floor(ab1/3) and b1 > floor(ab1/3) and a1+b1 > ab1
-         (c) `arp_ceil_2`: split iff a1 >= ceil(ab1/2) and b1 >= ceil(ab1/2) and a1+b1 > ab1 (exact continuous 1/2 reserve rounded up!)
-         (d) `arp_floor_2`: split iff a1 > floor(ab1/2) and b1 > floor(ab1/2) and a1+b1 > ab1 (exact continuous 1/2 reserve strictly above floor!)
-       Every naive ARP variant uses exact monotone Myerson critical payments for its split rule, so we measure
-       BOTH exact worst-case efficiency AND exact DSIC / FNP violation counts on EVERY V in 3..16!
+  3. Four integer-rounded variants of continuous Adaptive Reserve Price (ARP):
+     - `arp_ceil_3`: split iff a1 > 0, b1 > 0, a1 + b1 > ab1, and min(a1, b1) >= ceil(ab1 / 3)
+     - `arp_floor_3`: split iff a1 > 0, b1 > 0, a1 + b1 > ab1, and min(a1, b1) > floor(ab1 / 3)
+     - `arp_ceil_2`: split iff a1 > 0, b1 > 0, a1 + b1 > ab1, and min(a1, b1) >= ceil(ab1 / 2)
+     - `arp_floor_2`: split iff a1 > 0, b1 > 0, a1 + b1 > ab1, and min(a1, b1) > floor(ab1 / 2)
+     Each variant uses exact monotone Myerson critical payments, measuring worst-case
+     efficiency and exact DSIC / FNP violation counts on every V in 3..16.
 """
 import hashlib
 import itertools
@@ -30,10 +26,7 @@ from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-sys.path.insert(0, str(ROOT))
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(HERE))
 import exact_mechanism as base_v
 
 
