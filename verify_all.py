@@ -28,6 +28,14 @@ ROOT = Path(__file__).resolve().parent
 REGISTRY_PATH = ROOT / "registry.json"
 RECEIPT_PATH = ROOT / "VERIFICATION_RECEIPT.json"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+# Grandfathered ASD-STE100 (>25w) ceilings for PRF-001..005; all new gems (PRF-006+) require 0.
+GRANDFATHERED_STE_OVER25 = {
+    "PRF-001": 6,
+    "PRF-002": 4,
+    "PRF-003": 11,
+    "PRF-004": 9,
+    "PRF-005": 10,
+}
 
 
 def find_lean_bin() -> str:
@@ -316,17 +324,21 @@ def main() -> int:
         readme_path = ROOT / g["readme"]
         bind_res = verify_readme_bindings(readme_path, gem_lean_files)
         ste_res = measure_ste_prose(readme_path)
+        max_over25 = GRANDFATHERED_STE_OVER25.get(gid, 0)
+        ste_ok = ste_res["over_25_words"] <= max_over25
+        ste_res["max_allowed_over_25"] = max_over25
+        ste_res["passed"] = ste_ok
         print(
             f"  [Bind  ] {bind_res['readme']} -> passed={bind_res['passed']} "
             f"(matched={bind_res['matched_count']}, missing={len(bind_res['missing'])}; "
-            f"STE >25w={ste_res['over_25_words']}/{ste_res['prose_sentences']})"
+            f"STE >25w={ste_res['over_25_words']}/{ste_res['prose_sentences']} max={max_over25} ok={ste_ok})"
         )
         script_res = verify_script(ROOT / g["verify_script"])
         print(
             f"  [Exact ] {script_res['file']} -> passed={script_res['passed']} "
             f"(rc={script_res['returncode']}, {script_res['elapsed_s']}s)"
         )
-        g_ok = lean_res["passed"] and thms_ok and bind_res["passed"] and script_res["passed"]
+        g_ok = lean_res["passed"] and thms_ok and bind_res["passed"] and ste_ok and script_res["passed"]
         all_ok = all_ok and g_ok
         gem_results.append({
             "id": gid,
@@ -334,7 +346,7 @@ def main() -> int:
             "passed": g_ok,
             "lean": lean_res,
             "readme_binding": bind_res,
-            "ste_prose_advisory": ste_res,
+            "ste_prose": ste_res,
             "verifier": script_res,
         })
 
