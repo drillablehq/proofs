@@ -1,0 +1,2068 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-25T03:30:00Z",
+  "method": "Monomial-averaged F_q-subspace integer coset-collision + shortened-code capacity + q-ary Delsarte Krawtchouk Farkas certificates",
+  "reference_binary_prior_art": "P.-C. Tseng & W.-H. Yu, Integer projections and capacity: new upper bounds for binary codes, arXiv:2612.18146 (Dec 2026)",
+  "total_non_trivial_records": 35,
+  "zero_external_assumption_records": 32,
+  "counts_by_q": {
+    "3": 11,
+    "4": 14,
+    "5": 10
+  },
+  "certificates": [
+    {
+      "q": 3,
+      "n": 9,
+      "d": 3,
+      "published_lb": 729,
+      "published_ub": 937,
+      "refuted_M": 922,
+      "new_upper_bound": 921,
+      "gain": 16,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 4845734349,
+      "u_eq_den": 128,
+      "rhs_num": -56444423039,
+      "rhs_den": 64,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 81153
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 30385
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=5",
+          "dim_t": 5,
+          "y": 416049480
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+R5",
+          "dim_t": 2,
+          "y": 219153635
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5+MDS_4_2",
+          "dim_t": 3,
+          "y": 246547840
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P5",
+          "dim_t": 4,
+          "y": 92455440
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_4_2",
+          "dim_t": 2,
+          "y": 25682067
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 10,
+      "d": 3,
+      "published_lb": 2187,
+      "published_ub": 2808,
+      "refuted_M": 2756,
+      "new_upper_bound": 2755,
+      "gain": 53,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 97868367088057,
+      "u_eq_den": 1680,
+      "rhs_num": -4735707442313,
+      "rhs_den": 84,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 9,
+          "y": 4360059
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 10,
+          "y": 78022112
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 329000887846
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R2+MDS_4_2+MDS_4_2",
+          "dim_t": 5,
+          "y": 37175241564
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+P3+MDS_4_2",
+          "dim_t": 5,
+          "y": 247834943763
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4",
+          "dim_t": 1,
+          "y": 63555894467
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+R5",
+          "dim_t": 2,
+          "y": 293436573416
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_4_2",
+          "dim_t": 2,
+          "y": 28914076772
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 10,
+      "d": 4,
+      "published_lb": 729,
+      "published_ub": 891,
+      "refuted_M": 888,
+      "new_upper_bound": 887,
+      "gain": 4,
+      "uses_external_cap": true,
+      "uses_non_coord_subspace": false,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 14248844,
+      "u_eq_den": 5,
+      "rhs_num": -8480468646,
+      "rhs_den": 5,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 2,
+          "y": 110902
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 9644
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 8,
+          "y": 9644
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 9,
+          "y": 14465
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=2",
+          "dim_t": 2,
+          "y": 111312021
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=5",
+          "dim_t": 5,
+          "y": 885809345
+        },
+        {
+          "kind": "CAP",
+          "s": 3,
+          "shortened_n": 7,
+          "shortened_U": 33,
+          "y": 2733979
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 11,
+      "d": 3,
+      "published_lb": 6561,
+      "published_ub": 7029,
+      "refuted_M": 6991,
+      "new_upper_bound": 6990,
+      "gain": 39,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 21028537184909,
+      "u_eq_den": 220,
+      "rhs_num": -12982476354427,
+      "rhs_den": 22,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 10,
+          "y": 2122124
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 30181326
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 141180698193
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+MDS_4_2+MDS_4_2",
+          "dim_t": 5,
+          "y": 268915615606
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4",
+          "dim_t": 1,
+          "y": 169317239456
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5+R5",
+          "dim_t": 2,
+          "y": 328674641296
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+MDS_4_2",
+          "dim_t": 4,
+          "y": 67228903901
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_4_2",
+          "dim_t": 2,
+          "y": 3361445195
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_4_2+MDS_4_2",
+          "dim_t": 4,
+          "y": 21289152902
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 12,
+      "d": 5,
+      "published_lb": 729,
+      "published_ub": 1557,
+      "refuted_M": 1548,
+      "new_upper_bound": 1547,
+      "gain": 10,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 12512719867,
+      "u_eq_den": 512,
+      "rhs_num": -47897186085,
+      "rhs_den": 128,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 18825
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 26619
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 1552
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 11133
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 12,
+          "y": 27137
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=5",
+          "dim_t": 5,
+          "y": 350619452
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R2+MDS_4_2",
+          "dim_t": 3,
+          "y": 331862033
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+R4+R4",
+          "dim_t": 3,
+          "y": 317433249
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 14,
+      "d": 3,
+      "published_lb": 118098,
+      "published_ub": 153527,
+      "refuted_M": 153431,
+      "new_upper_bound": 153430,
+      "gain": 97,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 65204560721,
+      "u_eq_den": 32,
+      "rhs_num": -43857618749395,
+      "rhs_den": 16,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 10717491
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 8080228
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 4877804
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 2879462
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 8,
+          "y": 924411
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 721821
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 12,
+          "y": 3121387
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 13,
+          "y": 6242775
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 14,
+          "y": 10404624
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=8",
+          "dim_t": 8,
+          "y": 430067864229
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5+MDS_4_2+MDS_4_2",
+          "dim_t": 5,
+          "y": 450951818130
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P5+MDS_4_2",
+          "dim_t": 6,
+          "y": 118932347639
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 14,
+      "d": 8,
+      "published_lb": 123,
+      "published_ub": 237,
+      "refuted_M": 235,
+      "new_upper_bound": 234,
+      "gain": 3,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 61052585,
+      "u_eq_den": 728,
+      "rhs_num": -829557,
+      "rhs_den": 28,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=3",
+          "dim_t": 3,
+          "y": 315789
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3",
+          "dim_t": 2,
+          "y": 210526
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_4_2",
+          "dim_t": 2,
+          "y": 473684
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 15,
+      "d": 3,
+      "published_lb": 354294,
+      "published_ub": 434815,
+      "refuted_M": 434720,
+      "new_upper_bound": 434719,
+      "gain": 96,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": false,
+      "source_table": "https://aeb.win.tue.nl/codes/ternary-1.html (updated 2026-12-12)",
+      "u_eq_num": 52148324762,
+      "u_eq_den": 1,
+      "rhs_num": -12781558346694280,
+      "rhs_den": 1,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 2,
+          "y": 26819134942
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 36904963468
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 36704393014
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 30906083536
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 22792097003
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 14550474727
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 8,
+          "y": 7548742527
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 9,
+          "y": 2568343731
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 12,
+          "y": 2607415897
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 13,
+          "y": 7822247691
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 14,
+          "y": 15644495383
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 15,
+          "y": 26074158972
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=9",
+          "dim_t": 9,
+          "y": 3849132532785540
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 15,
+      "d": 9,
+      "published_lb": 81,
+      "published_ub": 165,
+      "refuted_M": 165,
+      "new_upper_bound": 164,
+      "gain": 1,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 3332461,
+      "u_eq_den": 42,
+      "rhs_num": -7569914,
+      "rhs_den": 7,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=3",
+          "dim_t": 3,
+          "y": 354098
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3",
+          "dim_t": 2,
+          "y": 222951
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_4_2",
+          "dim_t": 2,
+          "y": 422951
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 16,
+      "d": 5,
+      "published_lb": 19683,
+      "published_ub": 77217,
+      "refuted_M": 77197,
+      "new_upper_bound": 77196,
+      "gain": 21,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 101137140643589,
+      "u_eq_den": 32032,
+      "rhs_num": -1672984493009355,
+      "rhs_den": 1144,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 6323469
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 3715469
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 1169156
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 318644
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 10,
+          "y": 34329
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 78506
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 14,
+          "y": 392532
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 15,
+          "y": 1648636
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 16,
+          "y": 4396362
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=7",
+          "dim_t": 7,
+          "y": 241744647391
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+MDS_4_2+MDS_4_2",
+          "dim_t": 5,
+          "y": 687728420015
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+P4",
+          "dim_t": 5,
+          "y": 70508855489
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "n": 16,
+      "d": 9,
+      "published_lb": 243,
+      "published_ub": 451,
+      "refuted_M": 449,
+      "new_upper_bound": 448,
+      "gain": 3,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "ternary-1.html (2026-12-12)",
+      "u_eq_num": 7253893,
+      "u_eq_den": 80,
+      "rhs_num": -825764,
+      "rhs_den": 5,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=3",
+          "dim_t": 3,
+          "y": 248705
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3",
+          "dim_t": 2,
+          "y": 145078
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_4_2",
+          "dim_t": 2,
+          "y": 606218
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 6,
+      "d": 3,
+      "published_lb": 164,
+      "published_ub": 176,
+      "refuted_M": 173,
+      "new_upper_bound": 172,
+      "gain": 4,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 1506023,
+      "u_eq_den": 15,
+      "rhs_num": -10716302,
+      "rhs_den": 15,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=3",
+          "dim_t": 3,
+          "y": 385542
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R3",
+          "dim_t": 2,
+          "y": 216867
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6",
+          "dim_t": 1,
+          "y": 325301
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3",
+          "dim_t": 2,
+          "y": 72289
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 7,
+      "d": 3,
+      "published_lb": 512,
+      "published_ub": 596,
+      "refuted_M": 586,
+      "new_upper_bound": 585,
+      "gain": 11,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 27950342671,
+      "u_eq_den": 945,
+      "rhs_num": -16896961874,
+      "rhs_den": 21,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 5262
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=4",
+          "dim_t": 4,
+          "y": 477324458
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R4",
+          "dim_t": 2,
+          "y": 393792677
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P4",
+          "dim_t": 3,
+          "y": 71598669
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_5_2",
+          "dim_t": 2,
+          "y": 57278935
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 8,
+      "d": 3,
+      "published_lb": 2048,
+      "published_ub": 2340,
+      "refuted_M": 2252,
+      "new_upper_bound": 2251,
+      "gain": 89,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 220445452,
+      "u_eq_den": 9,
+      "rhs_num": -958256800,
+      "rhs_den": 9,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 8452
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=5",
+          "dim_t": 5,
+          "y": 545256307
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R5",
+          "dim_t": 2,
+          "y": 221510375
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+R4",
+          "dim_t": 2,
+          "y": 37273380
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P5",
+          "dim_t": 4,
+          "y": 68157038
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_5_2",
+          "dim_t": 2,
+          "y": 127794447
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 8,
+      "d": 4,
+      "published_lb": 352,
+      "published_ub": 596,
+      "refuted_M": 585,
+      "new_upper_bound": 584,
+      "gain": 12,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 285963470,
+      "u_eq_den": 27,
+      "rhs_num": -2398461010,
+      "rhs_den": 3,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 41304
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=4",
+          "dim_t": 4,
+          "y": 511301013
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+MDS_5_2",
+          "dim_t": 3,
+          "y": 354988989
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P4",
+          "dim_t": 3,
+          "y": 76695152
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_5_2",
+          "dim_t": 2,
+          "y": 56973541
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 9,
+      "d": 3,
+      "published_lb": 8192,
+      "published_ub": 9344,
+      "refuted_M": 9015,
+      "new_upper_bound": 9014,
+      "gain": 330,
+      "uses_external_cap": true,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 18114150463,
+      "u_eq_den": 252,
+      "rhs_num": -13371053611,
+      "rhs_den": 42,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 521827756
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R3+R3",
+          "dim_t": 3,
+          "y": 81535587
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+R5",
+          "dim_t": 2,
+          "y": 62680482
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5",
+          "dim_t": 1,
+          "y": 170078138
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6",
+          "dim_t": 1,
+          "y": 92491931
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "HEX_6_3",
+          "dim_t": 3,
+          "y": 71343639
+        },
+        {
+          "kind": "CAP",
+          "s": 1,
+          "shortened_n": 8,
+          "shortened_U": 2340,
+          "y": 42466
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 9,
+      "d": 4,
+      "published_lb": 1152,
+      "published_ub": 2314,
+      "refuted_M": 2251,
+      "new_upper_bound": 2250,
+      "gain": 64,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 5188359167,
+      "u_eq_den": 81,
+      "rhs_num": -223540936,
+      "rhs_den": 9,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=5",
+          "dim_t": 5,
+          "y": 467973092
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3",
+          "dim_t": 1,
+          "y": 47528517
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+MDS_5_2",
+          "dim_t": 3,
+          "y": 177683533
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5",
+          "dim_t": 1,
+          "y": 179145949
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P5",
+          "dim_t": 4,
+          "y": 58496636
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_5_2",
+          "dim_t": 2,
+          "y": 69172273
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 10,
+      "d": 3,
+      "published_lb": 24576,
+      "published_ub": 30427,
+      "refuted_M": 30258,
+      "new_upper_bound": 30257,
+      "gain": 170,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 63671268504511,
+      "u_eq_den": 1080,
+      "rhs_num": -44354277253033,
+      "rhs_den": 60,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 10,
+          "y": 116503
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 159506508100
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R3+R3",
+          "dim_t": 3,
+          "y": 99691567563
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5+R5",
+          "dim_t": 2,
+          "y": 338168038825
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5+MDS_5_2",
+          "dim_t": 3,
+          "y": 251649999833
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6",
+          "dim_t": 1,
+          "y": 128909207788
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+P3",
+          "dim_t": 4,
+          "y": 21362478763
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "HEX_6_3",
+          "dim_t": 3,
+          "y": 712082625
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 11,
+      "d": 3,
+      "published_lb": 77056,
+      "published_ub": 109226,
+      "refuted_M": 108517,
+      "new_upper_bound": 108516,
+      "gain": 710,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": false,
+      "source_table": "https://aeb.win.tue.nl/codes/quaternary-1.html (updated 2026-12-03)",
+      "u_eq_num": 3618382961,
+      "u_eq_den": 1,
+      "rhs_num": -289944901733466,
+      "rhs_den": 1,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 2,
+          "y": 1899650223
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 2563020142
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 2412254252
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 1809190689
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 1055361235
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 391991316
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 10,
+          "y": 452297672
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 1356893017
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=7",
+          "dim_t": 7,
+          "y": 326059582680150
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 11,
+      "d": 4,
+      "published_lb": 16384,
+      "published_ub": 30427,
+      "refuted_M": 30258,
+      "new_upper_bound": 30257,
+      "gain": 170,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 3302808490092908,
+      "u_eq_den": 56133,
+      "rhs_num": -1903609630320670,
+      "rhs_den": 6237,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 9,
+          "y": 4507
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 159189386764
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R3+R3",
+          "dim_t": 3,
+          "y": 99493366728
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5+R5",
+          "dim_t": 2,
+          "y": 338363049933
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5+MDS_5_2",
+          "dim_t": 3,
+          "y": 244210991059
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6",
+          "dim_t": 1,
+          "y": 128352499899
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6+MDS_5_2",
+          "dim_t": 3,
+          "y": 9070693954
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+P3",
+          "dim_t": 4,
+          "y": 21320007156
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 11,
+      "d": 5,
+      "published_lb": 4096,
+      "published_ub": 6241,
+      "refuted_M": 6215,
+      "new_upper_bound": 6214,
+      "gain": 27,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 30924988478126,
+      "u_eq_den": 2673,
+      "rhs_num": -270372584624320,
+      "rhs_den": 243,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 12367903
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 2134250
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 3109249
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=5",
+          "dim_t": 5,
+          "y": 378243929493
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P5",
+          "dim_t": 4,
+          "y": 84054206554
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_5_2",
+          "dim_t": 2,
+          "y": 154712273938
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_5_2+MDS_5_2",
+          "dim_t": 4,
+          "y": 382971978612
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 12,
+      "d": 3,
+      "published_lb": 262144,
+      "published_ub": 419430,
+      "refuted_M": 416592,
+      "new_upper_bound": 416591,
+      "gain": 2839,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": false,
+      "source_table": "https://aeb.win.tue.nl/codes/quaternary-1.html (updated 2026-12-03)",
+      "u_eq_num": 1252265568,
+      "u_eq_den": 1,
+      "rhs_num": -912833681436864,
+      "rhs_den": 1,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 2,
+          "y": 708351464
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 1009400836
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 1024579796
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 860141063
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 607158398
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 341526599
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 8,
+          "y": 123961506
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 139140466
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 12,
+          "y": 417421398
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=8",
+          "dim_t": 8,
+          "y": 492410317645125
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 12,
+      "d": 4,
+      "published_lb": 65536,
+      "published_ub": 109226,
+      "refuted_M": 108517,
+      "new_upper_bound": 108516,
+      "gain": 710,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": false,
+      "source_table": "https://aeb.win.tue.nl/codes/quaternary-1.html (updated 2026-12-03)",
+      "u_eq_num": 8641127217,
+      "u_eq_den": 1,
+      "rhs_num": -691244937627003,
+      "rhs_den": 1,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 2,
+          "y": 3780491464
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 4590596778
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 3840499265
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 2520327643
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 1260163821
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 390050707
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 10,
+          "y": 180023403
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 270035105
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=7",
+          "dim_t": 7,
+          "y": 778668906958272
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 12,
+      "d": 5,
+      "published_lb": 8192,
+      "published_ub": 20852,
+      "refuted_M": 20774,
+      "new_upper_bound": 20773,
+      "gain": 79,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 4323981064421,
+      "u_eq_den": 59049,
+      "rhs_num": -25492723836818,
+      "rhs_den": 59049,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 51067084
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R3+R6",
+          "dim_t": 3,
+          "y": 36239011
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5",
+          "dim_t": 1,
+          "y": 172584135
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R5+MDS_5_2",
+          "dim_t": 3,
+          "y": 163241785
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6",
+          "dim_t": 1,
+          "y": 43786035
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6+R6",
+          "dim_t": 2,
+          "y": 245486054
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P5+C1^1",
+          "dim_t": 5,
+          "y": 258527111
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "HEX_6_3",
+          "dim_t": 3,
+          "y": 29068785
+        }
+      ]
+    },
+    {
+      "q": 4,
+      "n": 12,
+      "d": 8,
+      "published_lb": 145,
+      "published_ub": 240,
+      "refuted_M": 234,
+      "new_upper_bound": 233,
+      "gain": 7,
+      "uses_external_cap": true,
+      "uses_non_coord_subspace": true,
+      "source_table": "quaternary-1.html (2026-12-03)",
+      "u_eq_num": 94581,
+      "u_eq_den": 1,
+      "rhs_num": -839194,
+      "rhs_den": 1,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=3",
+          "dim_t": 3,
+          "y": 606897
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3",
+          "dim_t": 1,
+          "y": 390148
+        },
+        {
+          "kind": "CAP",
+          "s": 1,
+          "shortened_n": 11,
+          "shortened_U": 60,
+          "y": 2956
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 7,
+      "d": 3,
+      "published_lb": 1601,
+      "published_ub": 2291,
+      "refuted_M": 2240,
+      "new_upper_bound": 2239,
+      "gain": 52,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 2605190767,
+      "u_eq_den": 224,
+      "rhs_num": -258086520,
+      "rhs_den": 1,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 3367
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 8718
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=4",
+          "dim_t": 4,
+          "y": 210432624
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R2+R2",
+          "dim_t": 2,
+          "y": 20201532
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R4",
+          "dim_t": 2,
+          "y": 269353759
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 8,
+      "d": 3,
+      "published_lb": 7985,
+      "published_ub": 9672,
+      "refuted_M": 9589,
+      "new_upper_bound": 9588,
+      "gain": 84,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 20441596202187,
+      "u_eq_den": 896,
+      "rhs_num": -226968572107701,
+      "rhs_den": 224,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 8,
+          "y": 843860
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=5",
+          "dim_t": 5,
+          "y": 381226381110
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R5",
+          "dim_t": 2,
+          "y": 134191686151
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+R4",
+          "dim_t": 2,
+          "y": 299898086474
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P5",
+          "dim_t": 4,
+          "y": 50830184148
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_6_2",
+          "dim_t": 2,
+          "y": 133852818257
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 8,
+      "d": 4,
+      "published_lb": 1225,
+      "published_ub": 2291,
+      "refuted_M": 2240,
+      "new_upper_bound": 2239,
+      "gain": 52,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 26052380957147,
+      "u_eq_den": 1120,
+      "rhs_num": -578290632924,
+      "rhs_den": 1,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 3366985
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 2179521
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=4",
+          "dim_t": 4,
+          "y": 420873086487
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R2+R2",
+          "dim_t": 2,
+          "y": 40403816303
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R4",
+          "dim_t": 2,
+          "y": 538717550704
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 9,
+      "d": 3,
+      "published_lb": 31040,
+      "published_ub": 44642,
+      "refuted_M": 43589,
+      "new_upper_bound": 43588,
+      "gain": 1054,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 64353426079,
+      "u_eq_den": 1344,
+      "rhs_num": -19037742115,
+      "rhs_den": 48,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 374896457
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R3+R3",
+          "dim_t": 3,
+          "y": 98068153
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4",
+          "dim_t": 1,
+          "y": 16224090
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+R5",
+          "dim_t": 2,
+          "y": 233535500
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6",
+          "dim_t": 1,
+          "y": 151501014
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+P3",
+          "dim_t": 4,
+          "y": 21422655
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_6_2",
+          "dim_t": 2,
+          "y": 104352131
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 9,
+      "d": 4,
+      "published_lb": 4500,
+      "published_ub": 9672,
+      "refuted_M": 9582,
+      "new_upper_bound": 9581,
+      "gain": 91,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 81380231,
+      "u_eq_den": 2688,
+      "rhs_num": -100057521,
+      "rhs_den": 448,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=5",
+          "dim_t": 5,
+          "y": 358052
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3",
+          "dim_t": 1,
+          "y": 8912
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+MDS_6_2",
+          "dim_t": 3,
+          "y": 407384
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4",
+          "dim_t": 1,
+          "y": 112667
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P5",
+          "dim_t": 4,
+          "y": 47740
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_6_2",
+          "dim_t": 2,
+          "y": 65245
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 10,
+      "d": 3,
+      "published_lb": 125000,
+      "published_ub": 217013,
+      "refuted_M": 210111,
+      "new_upper_bound": 210110,
+      "gain": 6903,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 1982897005,
+      "u_eq_den": 128,
+      "rhs_num": -8758155733299,
+      "rhs_den": 64,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 907640
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 928871
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 767513
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 489648
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 199293
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 10,
+          "y": 305731
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=7",
+          "dim_t": 7,
+          "y": 955410574494
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+P4",
+          "dim_t": 5,
+          "y": 44585826810
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 10,
+      "d": 4,
+      "published_lb": 18750,
+      "published_ub": 44642,
+      "refuted_M": 43583,
+      "new_upper_bound": 43582,
+      "gain": 1060,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 321767131241,
+      "u_eq_den": 6720,
+      "rhs_num": -273881035921,
+      "rhs_den": 480,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 374896457
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R3+R3",
+          "dim_t": 3,
+          "y": 98068153
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4",
+          "dim_t": 1,
+          "y": 55146674
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+MDS_6_2",
+          "dim_t": 3,
+          "y": 194612916
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6",
+          "dim_t": 1,
+          "y": 151501014
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+P3",
+          "dim_t": 4,
+          "y": 21422655
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_6_2",
+          "dim_t": 2,
+          "y": 104352131
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 11,
+      "d": 3,
+      "published_lb": 468750,
+      "published_ub": 1085053,
+      "refuted_M": 1052869,
+      "new_upper_bound": 1052868,
+      "gain": 32185,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": false,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 236199,
+      "u_eq_den": 1,
+      "rhs_num": -225549866260,
+      "rhs_den": 1,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 2,
+          "y": 144808
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 217212
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 232727
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 206868
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 155151
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 93091
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 8,
+          "y": 36202
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 11,
+          "y": 51717
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=8",
+          "dim_t": 8,
+          "y": 999998862224
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 11,
+      "d": 4,
+      "published_lb": 78125,
+      "published_ub": 217013,
+      "refuted_M": 210131,
+      "new_upper_bound": 210130,
+      "gain": 6883,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 1022486633,
+      "u_eq_den": 66,
+      "rhs_num": -59099613528331,
+      "rhs_den": 33,
+      "active_inequalities": [
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 3,
+          "y": 660103
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 4,
+          "y": 591101
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 5,
+          "y": 418644
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 6,
+          "y": 222568
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 7,
+          "y": 72470
+        },
+        {
+          "kind": "KRAWTCHOUK",
+          "k": 10,
+          "y": 27794
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=7",
+          "dim_t": 7,
+          "y": 955412108905
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+P4",
+          "dim_t": 5,
+          "y": 44585898416
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "n": 11,
+      "d": 5,
+      "published_lb": 15625,
+      "published_ub": 44379,
+      "refuted_M": 43583,
+      "new_upper_bound": 43582,
+      "gain": 797,
+      "uses_external_cap": false,
+      "uses_non_coord_subspace": true,
+      "source_table": "5ary-1.html (2026-11-25)",
+      "u_eq_num": 2831550754685,
+      "u_eq_den": 59136,
+      "rhs_num": -222013183343,
+      "rhs_den": 384,
+      "active_inequalities": [
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "COORD_s=6",
+          "dim_t": 6,
+          "y": 374896457
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R3+R3+R3",
+          "dim_t": 3,
+          "y": 98068153
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4",
+          "dim_t": 1,
+          "y": 55146674
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R4+MDS_6_2",
+          "dim_t": 3,
+          "y": 194612916
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "R6",
+          "dim_t": 1,
+          "y": 151501014
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "P3+P3",
+          "dim_t": 4,
+          "y": 21422655
+        },
+        {
+          "kind": "SUBSPACE_COL",
+          "name": "MDS_6_2",
+          "dim_t": 2,
+          "y": 104352131
+        }
+      ]
+    }
+  ]
+}

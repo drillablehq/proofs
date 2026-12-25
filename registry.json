@@ -129,6 +129,30 @@
         "cauchy-reals"
       ],
       "legacy_id": "DRILL-005"
+    },
+    {
+      "id": "PRF-006",
+      "slug": "006_qary_subspace_code_bounds",
+      "title": "35 Lean 4 Kernel-Certified Non-Binary Hamming Block Code Upper Bounds (q = 3, 4, 5) via Linear-Subspace Coset Collisions",
+      "short_result": "35 individual Lean 4.34.0 kernel-certified bounds across Brouwer's q=3,4,5 tables (32 zero-external-assumption) + first-principles F_4^6 proof of A_4(6,3) <= 172 (was 176)",
+      "domain": "Coding Theory",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-24",
+      "path": "gems/006_qary_subspace_code_bounds",
+      "readme": "gems/006_qary_subspace_code_bounds/README.md",
+      "audit_summary": "gems/006_qary_subspace_code_bounds/AUDIT.md",
+      "lean_file": "gems/006_qary_subspace_code_bounds/QarySubspaceBounds.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 166,
+      "verify_script": "gems/006_qary_subspace_code_bounds/verify.py",
+      "tags": [
+        "lean4",
+        "coding-theory",
+        "delsarte-lp",
+        "farkas-duality",
+        "non-binary-codes",
+        "coset-collisions"
+      ]
     }
   ]
 }
