@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "proof_id": "PRF-008",
+  "total_structural_walls": 7,
+  "walls": [
+    {
+      "id": "W1",
+      "name": "SINGLE_GENERATOR_ORDER3_PLATEAU_M20_16",
+      "evidence": "Both g^3=id (414M moves) and g^3=J_nonsplit (262M moves) and C18/C6_sp (142M moves) stalled at best_E=10..12 on M(20,16)."
+    },
+    {
+      "id": "W2",
+      "name": "FREE_COSET_UNSTRUCTURED_GLASSY_BARRIER",
+      "evidence": "2.93B exact sparse-incidence free-coset moves across 6 cells (840s) gave 0/6 improvements over quotient-orbit seeds."
+    },
+    {
+      "id": "W3",
+      "name": "RANDOM_DOUBLE_COSET_POOL_SPARSE_CLIQUE_CEILING",
+      "evidence": "1.26M expanded valid left cosets across 6 cells (93.45s): exact bit-parallel BBMC max-clique proved optimality with 0/6 improvements (0.00%-1.83% density on tight cells)."
+    },
+    {
+      "id": "W4",
+      "name": "DISJOINT_NONCYCLIC_INVOLUTION_COLLISION_PENALTY",
+      "evidence": "15 disjoint non-cyclic subgroups (Gamma cap H = {1}, 957M moves, 860s) gave 0/6 hits with strict monotonic penalty per exterior involution (Q8 < D4 < C2^3)."
+    },
+    {
+      "id": "W5",
+      "name": "OVERSIZED_CAYLEY_COCLIQUE_DILUTION_CEILING",
+      "evidence": "10 oversized odd-order affine scaffolds (|K|=25..253, 235.6M Cayley evals, 725s) gave 0/6 improvements (omega=1..8)."
+    },
+    {
+      "id": "W6",
+      "name": "LARGE_Q_UNCONSTRAINED_R2_SA_DOMINATED_BY_CENTRALIZER",
+      "evidence": "Unconstrained r=2 SA on q in {47,49,53,59,61,67,71} (560M moves, 616s) gave 0/7 hits and worse best_E on all 7 rows vs centralizer SA."
+    },
+    {
+      "id": "W7",
+      "name": "LARGE_Q_TORUS_TRANSLATE_AND_PSL_CLIQUE_R2_CEILING",
+      "evidence": "Exhaustive double-coset translates (h0*g1, a*g1^-1) and exact PSL(2,q) half-coset max-clique over {id, nu, x^k, x^k*nu, R_m, R_m*nu} capped at 4 PSL-cosets = 2*|PGL(2,q)| on all 6 tested rows q in {37,41,47,49,53,61}. Braid-closed S3 quotienting (61.8M moves) gave 0/5 hits on q=29..49."
+    }
+  ],
+  "exhaustive_psl_clique_sweep": [
+    {
+      "q": 19,
+      "mod3": 1,
+      "pool": 18,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 2,
+      "c17_pgl_hits": 8
+    },
+    {
+      "q": 23,
+      "mod3": 2,
+      "pool": 18,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 1,
+      "c17_pgl_hits": 0
+    },
+    {
+      "q": 25,
+      "mod3": 1,
+      "pool": 24,
+      "max_psl_cosets_d_qm3": 6,
+      "max_psl_cosets_d_qm4": 6,
+      "ratio_pgl": 3.0,
+      "c6_psl_hits": 0,
+      "c17_pgl_hits": 2
+    },
+    {
+      "q": 29,
+      "mod3": 2,
+      "pool": 18,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 0,
+      "c17_pgl_hits": 0
+    },
+    {
+      "q": 37,
+      "mod3": 1,
+      "pool": 22,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 0,
+      "c17_pgl_hits": 0
+    },
+    {
+      "q": 41,
+      "mod3": 2,
+      "pool": 20,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 0,
+      "c17_pgl_hits": 0
+    },
+    {
+      "q": 47,
+      "mod3": 2,
+      "pool": 22,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 0,
+      "c17_pgl_hits": 0
+    },
+    {
+      "q": 49,
+      "mod3": 1,
+      "pool": 40,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 0,
+      "c17_pgl_hits": 0
+    },
+    {
+      "q": 53,
+      "mod3": 2,
+      "pool": 22,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 0,
+      "c17_pgl_hits": 0
+    },
+    {
+      "q": 61,
+      "mod3": 1,
+      "pool": 18,
+      "max_psl_cosets_d_qm3": 4,
+      "max_psl_cosets_d_qm4": 4,
+      "ratio_pgl": 2.0,
+      "c6_psl_hits": 0,
+      "c17_pgl_hits": 0
+    }
+  ]
+}

@@ -178,6 +178,31 @@
         "moore-bound",
         "generalized-hexagon"
       ]
+    },
+    {
+      "id": "PRF-008",
+      "slug": "008_permutation_arrays_mnd",
+      "title": "Two-Coset Torus-Cubing Lower Bounds for Permutation Arrays M(q+1, q-3) and Sporadic GF(25) Order-3 Closure",
+      "short_result": "Universal M(q+1, q-3) >= 2q^3 - 2q for every prime power q >= 4 (doubling odd T_3(q) and beating DCC 2022 q-4 by up to +34.2%) + sporadic M(26,22) >= 46,800 (+200%) + 6 isolated records + 9 theorem witnesses + 3 subsumed + 7 structural walls",
+      "domain": "Coding Theory",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-26",
+      "path": "gems/008_permutation_arrays_mnd",
+      "readme": "gems/008_permutation_arrays_mnd/README.md",
+      "audit_summary": "gems/008_permutation_arrays_mnd/AUDIT.md",
+      "lean_file": "gems/008_permutation_arrays_mnd/UniversalTorusCubing.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 56,
+      "verify_script": "gems/008_permutation_arrays_mnd/verify.py",
+      "tags": [
+        "lean4",
+        "coding-theory",
+        "permutation-arrays",
+        "pgl2",
+        "redei-functions",
+        "finite-fields",
+        "extremal-combinatorics"
+      ]
     }
   ]
 }
