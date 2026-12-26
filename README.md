@@ -8,10 +8,12 @@ Every theorem in this repository is **drillable from plain English all the way d
 3. **Adversarial review & scope audit summary** documenting every objection verified before release (Layer 2)
 4. **One-command zero-trust verification** — `Init`-only Lean 4 (`0 sorry`, `0 warnings`, `0 native_decide`, standard axioms only) plus exact rational arithmetic scripts (Layer 3)
 
-Verify every proof in this repository from scratch with one command:
+Verify every proof in this repository from scratch with one command (or pass `--gem PRF-007` to verify a single gem):
 ```bash
 python3 verify_all.py
 ```
+
+AI coding and math agents: see [`AGENTS.md`](AGENTS.md) for fast entry points and context-budget tips.
 
 ---
 
@@ -25,8 +27,9 @@ python3 verify_all.py
 | **`PRF-004`** | [Single-Kernel Lean 4 Proofs Ruling Out Bicirculant Ramsey Graphs at `(3, 10; 40)` and `(3, 11; 48)`](gems/004_ramsey_bicirculant_lean/README.md) | Closed Lean `4.34.0` + `FromLRAT` theorems (`0 ofReduceBool`) ruling out `[20,20]` & `[24,24]` bicirculant Ramsey graphs at open orders `n = 40, 48` + McKay `(3,7;22)` kernel witness | `1,089` theorems across `30` modules (`0 sorry`, `Mathlib`) | Pure-Python full LRAT replay (`8,575` + `16,062` clauses, `86,116` steps, `2/2` corrupt rejected) | [AUDIT.md](gems/004_ramsey_bicirculant_lean/AUDIT.md) |
 | **`PRF-005`** | [Exact Asymptotic `28/31` Limit for Randomized FNP Auctions (`m=2, V=4`)](gems/005_fnp_randomized_28_31/README.md) | `lim_{N->inf} r*_rand(2, 4, N) = 28/31` (`90.32%`), explicit 125-state `D = 62` all-`k` FNP lottery + denominator-free Cauchy-real Farkas ceiling `U_4(N)` | `117` theorems (`0 sorry`, `Init`-only) | `125` states + `20,000` live `1 -> k` splits (`0` viols) + `P49/P50` LP closure | [AUDIT.md](gems/005_fnp_randomized_28_31/AUDIT.md) |
 | **`PRF-006`** | [35 Lean 4 Kernel-Certified Non-Binary Hamming Block Code Upper Bounds (`q = 3, 4, 5`)](gems/006_qary_subspace_code_bounds/README.md) | `35` individual Lean 4.34.0 kernel-certified Hamming bounds across Brouwer's `q = 3, 4, 5` tables (`32` zero-external) + first-principles `F_4^6` proof of `A_4(6, 3) <= 172` (was `176`) | `166` theorems (`0 sorry`, `Init`-only) | `35/35` pure-rational Farkas certs (`20 ms`) + `60/60` random nonlinear codes + `2/2` corrupt rejected | [AUDIT.md](gems/006_qary_subspace_code_bounds/AUDIT.md) |
+| **`PRF-007`** | [33 Lean 4 Kernel-Verified Regular `(3, L)` Girth-12 QC-LDPC Lifting Records (`L = 4..36`)](gems/007_qc_ldpc_girth12_lifting/README.md) | `33` consecutive Lean 4.34.0 exact girth-12 matrices (`9` Table III beaten up to `-20.6%`, `5` open filled, `16` beyond Table III) + `girth12_moore_bound` + `5` C++20 optimality certifiers (`L = 4..8`) + Moore-tight `GH(2, 8)` | `96` theorems (`0 sorry`, `Init`-only) | `33/33` Tanner BFS + Lean parity (`13.5 s`) + `36/36` corruptions rejected + `GH(2, 8)` `Z_13` quotient | [AUDIT.md](gems/007_qc_ldpc_girth12_lifting/AUDIT.md) |
 
-**Totals:** **`1,610` zero-sorry Lean 4.34.0 theorems** (zero `sorry`, zero `native_decide`, zero `ofReduceBool`, standard axioms `[propext, Classical.choice, Quot.sound]` only) and full standalone verification scripts (`verify_all.py`).
+**Totals:** **`1,706` zero-sorry Lean 4.34.0 theorems** (zero `sorry`, zero `native_decide`, zero `ofReduceBool`, standard axioms `[propext, Classical.choice, Quot.sound]` only) and full standalone verification scripts (`verify_all.py`).
 
 ---
 

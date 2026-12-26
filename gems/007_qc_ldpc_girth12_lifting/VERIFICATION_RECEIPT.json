@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "id": "PRF-007",
+  "timestamp_utc": "2026-12-26T12:43:11Z",
+  "python_version": "3.9.6",
+  "all_passed": true,
+  "verifier_script": "verify.py",
+  "verifier_sha256": "cb6d647f378c634fda895ba4496abd2ac79a5b4227dbe8fc74b43b0ccaef0a1c",
+  "archive_file": "records_girth12_L4_to_L36.json",
+  "archive_sha256": "79d89e208520bf606c24990dd25e6c3c19189f7b804a5b6500241283ca51ad34",
+  "records_verified": 30,
+  "opt_witnesses_verified": 3,
+  "consecutive_rows_verified": "L=4..36 (33/33)",
+  "full_all_vertex_bfs_crosschecks": 3,
+  "lean_matrix_crosschecks": 33,
+  "duplicated_col_negative_controls_passed": 33,
+  "extra_negative_controls_passed": 3,
+  "ldpc_elapsed_s": 14.71,
+  "gh28_verification": {
+    "checks": 819,
+    "variables": 2457,
+    "check_degree": 9,
+    "variable_degree": 3,
+    "girth": 12,
+    "diameter": 6,
+    "gf2_rank": 791,
+    "gf2_rate": 0.6781,
+    "effective_N": 273,
+    "z13_point_orbits": 63,
+    "z13_line_orbits": 189,
+    "z13_block_weight_histogram": {
+      "0": 11346,
+      "1": 555,
+      "2": 6
+    },
+    "weight_2_circulants": 6,
+    "elapsed_s": 11.45
+  },
+  "manifest_files_checked": 17
+}

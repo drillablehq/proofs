@@ -153,6 +153,31 @@
         "non-binary-codes",
         "coset-collisions"
       ]
+    },
+    {
+      "id": "PRF-007",
+      "slug": "007_qc_ldpc_girth12_lifting",
+      "title": "33 Lean 4 Kernel-Verified Regular (3, L) Girth-12 QC-LDPC Lifting Records (L = 4..36)",
+      "short_result": "33 consecutive Lean 4.34.0 exact girth-12 matrices (L=4..36, 9 Table III beaten up to -20.6%, 5 open filled, 16 beyond Table III) + Moore bound + 5 C++20 optimality certifiers (L=4..8) + Moore-tight GH(2,8)",
+      "domain": "Coding Theory",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-26",
+      "path": "gems/007_qc_ldpc_girth12_lifting",
+      "readme": "gems/007_qc_ldpc_girth12_lifting/README.md",
+      "audit_summary": "gems/007_qc_ldpc_girth12_lifting/AUDIT.md",
+      "lean_file": "gems/007_qc_ldpc_girth12_lifting/QCLDPCGirth12.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 96,
+      "verify_script": "gems/007_qc_ldpc_girth12_lifting/verify.py",
+      "tags": [
+        "lean4",
+        "coding-theory",
+        "qc-ldpc",
+        "girth-12",
+        "tanner-graphs",
+        "moore-bound",
+        "generalized-hexagon"
+      ]
     }
   ]
 }
