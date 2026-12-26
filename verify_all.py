@@ -11,6 +11,7 @@ Reads `registry.json` and verifies EVERY published gem from scratch:
 
 from __future__ import annotations
 
+import argparse
 import ast
 import hashlib
 import json
@@ -35,6 +36,10 @@ GRANDFATHERED_STE_OVER25 = {
     "PRF-003": 11,
     "PRF-004": 9,
     "PRF-005": 10,
+}
+# Grandfathered gems prior to the PRF-007+ Mailroom public_doc ratchet (no em/en-dashes + AUDIT.md STE <=25w).
+GRANDFATHERED_PRE_MAILROOM_RATCHET = {
+    "PRF-001", "PRF-002", "PRF-003", "PRF-004", "PRF-005", "PRF-006",
 }
 
 
@@ -267,13 +272,55 @@ def measure_ste_prose(readme_path: Path) -> Dict[str, int]:
     return {"prose_sentences": total, "over_25_words": over_25}
 
 
+def count_typographic_dashes(path: Path) -> int:
+    """Count em-dash (U+2014) and en-dash (U+2013) characters outside fenced code blocks."""
+    in_code = False
+    count = 0
+    for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if raw.strip().startswith("```"):
+            in_code = not in_code
+            continue
+        if not in_code:
+            count += raw.count("\u2014") + raw.count("\u2013")
+    return count
+
+
 def main() -> int:
-    lean_bin = find_lean_bin()
+    parser = argparse.ArgumentParser(description="Zero-trust verifier for Drillable public proofs.")
+    parser.add_argument(
+        "--gem",
+        action="append",
+        dest="gems",
+        default=None,
+        help="Verify only the specified gem ID(s), e.g. --gem PRF-007 (repeatable).",
+    )
+    parser.add_argument(
+        "--hygiene-only",
+        action="store_true",
+        help="Run only static leak, Python hygiene, binding, and prose gates (skip Lean and scripts).",
+    )
+    parser.add_argument(
+        "--no-receipt",
+        action="store_true",
+        help="Do not overwrite VERIFICATION_RECEIPT.json (implied by --gem or --hygiene-only).",
+    )
+    args = parser.parse_args()
+
     reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
-    gems = reg.get("gems", [])
+    all_gems = reg.get("gems", [])
+    if args.gems:
+        wanted = set(args.gems)
+        gems = [g for g in all_gems if g["id"] in wanted]
+        unknown = sorted(wanted - {g["id"] for g in gems})
+        if unknown:
+            raise SystemExit(f"ERROR: Unknown gem ID(s): {', '.join(unknown)}")
+    else:
+        gems = all_gems
+
+    lean_bin = None if args.hygiene_only else find_lean_bin()
 
     print("=" * 72)
-    print("  DRILLABLE PUBLIC PROOFS — ZERO-TRUST FULL VERIFICATION")
+    print("  DRILLABLE PUBLIC PROOFS - ZERO-TRUST VERIFICATION")
     print("=" * 72)
 
     # Hygiene gate: block accidental leaks of local host paths or internal lab process jargon
@@ -285,7 +332,7 @@ def main() -> int:
     for p in sorted(ROOT.rglob("*")):
         if not p.is_file() or p.name in ("verify_all.py", "VERIFICATION_RECEIPT.json") or "__pycache__" in p.parts:
             continue
-        if p.suffix.lower() not in (".md", ".json", ".py", ".lean"):
+        if p.suffix.lower() not in (".md", ".json", ".py", ".lean", ".cpp", ".h", ".csv", ".txt"):
             continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
         for pat in leak_patterns:
@@ -308,11 +355,47 @@ def main() -> int:
         gid = g["id"]
         print(f"\n[{gid}] {g['title']}")
         if g.get("lean_mode") == "mathlib_lake":
-            lean_res = verify_lean_lake_project(ROOT / g["lean_file"], ROOT / g["lean_project_dir"])
             gem_lean_files = sorted((ROOT / g["lean_project_dir"]).rglob("*.lean"))
         else:
-            lean_res = verify_lean(lean_bin, ROOT / g["lean_file"])
             gem_lean_files = [ROOT / g["lean_file"]]
+
+        readme_path = ROOT / g["readme"]
+        audit_path = ROOT / g["audit_summary"] if g.get("audit_summary") else None
+        bind_res = verify_readme_bindings(readme_path, gem_lean_files)
+        ste_res = measure_ste_prose(readme_path)
+        max_over25 = GRANDFATHERED_STE_OVER25.get(gid, 0)
+        ste_ok = ste_res["over_25_words"] <= max_over25
+        ste_res["max_allowed_over_25"] = max_over25
+        ste_res["passed"] = ste_ok
+
+        # PRF-007+ Mailroom public_doc ratchet: 0 em/en-dashes in README/AUDIT and 0 >25w sentences in AUDIT.md
+        ratchet_ok = True
+        dash_count = 0
+        audit_ste_over25 = 0
+        if gid not in GRANDFATHERED_PRE_MAILROOM_RATCHET:
+            dash_count += count_typographic_dashes(readme_path)
+            if audit_path and audit_path.is_file():
+                dash_count += count_typographic_dashes(audit_path)
+                audit_ste_over25 = measure_ste_prose(audit_path)["over_25_words"]
+            ratchet_ok = (dash_count == 0) and (audit_ste_over25 == 0)
+
+        print(
+            f"  [Bind  ] {bind_res['readme']} -> passed={bind_res['passed'] and ratchet_ok} "
+            f"(matched={bind_res['matched_count']}, missing={len(bind_res['missing'])}; "
+            f"STE >25w={ste_res['over_25_words']}/{ste_res['prose_sentences']} max={max_over25} ok={ste_ok}; "
+            f"dashes={dash_count}, audit_>25w={audit_ste_over25})"
+        )
+
+        if args.hygiene_only:
+            g_ok = bind_res["passed"] and ste_ok and ratchet_ok
+            all_ok = all_ok and g_ok
+            continue
+
+        assert lean_bin is not None
+        if g.get("lean_mode") == "mathlib_lake":
+            lean_res = verify_lean_lake_project(ROOT / g["lean_file"], ROOT / g["lean_project_dir"])
+        else:
+            lean_res = verify_lean(lean_bin, ROOT / g["lean_file"])
         total_thms += lean_res["theorem_count"]
         expected_thms = g.get("expected_theorems")
         thms_ok = (expected_thms is None) or (lean_res["theorem_count"] == expected_thms)
@@ -321,24 +404,12 @@ def main() -> int:
             f"{lean_res['theorem_count']} theorems | 0 sorry={lean_res['banned']['sorry']==0} | "
             f"warnings={lean_res['warnings_count']} | axioms={lean_res['axioms_used']} ({lean_res['elapsed_s']}s)"
         )
-        readme_path = ROOT / g["readme"]
-        bind_res = verify_readme_bindings(readme_path, gem_lean_files)
-        ste_res = measure_ste_prose(readme_path)
-        max_over25 = GRANDFATHERED_STE_OVER25.get(gid, 0)
-        ste_ok = ste_res["over_25_words"] <= max_over25
-        ste_res["max_allowed_over_25"] = max_over25
-        ste_res["passed"] = ste_ok
-        print(
-            f"  [Bind  ] {bind_res['readme']} -> passed={bind_res['passed']} "
-            f"(matched={bind_res['matched_count']}, missing={len(bind_res['missing'])}; "
-            f"STE >25w={ste_res['over_25_words']}/{ste_res['prose_sentences']} max={max_over25} ok={ste_ok})"
-        )
         script_res = verify_script(ROOT / g["verify_script"])
         print(
             f"  [Exact ] {script_res['file']} -> passed={script_res['passed']} "
             f"(rc={script_res['returncode']}, {script_res['elapsed_s']}s)"
         )
-        g_ok = lean_res["passed"] and thms_ok and bind_res["passed"] and ste_ok and script_res["passed"]
+        g_ok = lean_res["passed"] and thms_ok and bind_res["passed"] and ste_ok and ratchet_ok and script_res["passed"]
         all_ok = all_ok and g_ok
         gem_results.append({
             "id": gid,
@@ -347,26 +418,33 @@ def main() -> int:
             "lean": lean_res,
             "readme_binding": bind_res,
             "ste_prose": ste_res,
+            "mailroom_ratchet": {"passed": ratchet_ok, "dashes": dash_count, "audit_over_25w": audit_ste_over25},
             "verifier": script_res,
         })
 
-    receipt = {
-        "schema_version": "2.1.0",
-        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "all_passed": all_ok,
-        "python_hygiene_passed": len(py_issues) == 0,
-        "total_gems": len(gems),
-        "total_lean_theorems": total_thms,
-        "gems": gem_results,
-    }
-    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    write_receipt = (not args.no_receipt) and (not args.gems) and (not args.hygiene_only)
+    if write_receipt:
+        receipt = {
+            "schema_version": "2.2.0",
+            "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "all_passed": all_ok,
+            "python_hygiene_passed": len(py_issues) == 0,
+            "total_gems": len(gems),
+            "total_lean_theorems": total_thms,
+            "gems": gem_results,
+        }
+        RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
 
     print("\n" + "=" * 72)
     if all_ok:
-        print(f"  ALL {len(gems)} GEMS VERIFIED! ({total_thms} Lean 4 theorems, 0 sorry, standard axioms only)")
-        print(f"  Receipt written -> {RECEIPT_PATH}")
+        if args.hygiene_only:
+            print(f"  HYGIENE PASSED FOR {len(gems)} GEMS!")
+        else:
+            print(f"  VERIFIED {len(gems)}/{len(gems)} GEM(S)! ({total_thms} Lean 4 theorems, 0 sorry, standard axioms only)")
+            if write_receipt:
+                print(f"  Receipt written -> {RECEIPT_PATH}")
     else:
-        print("  VERIFICATION FAILED — see VERIFICATION_RECEIPT.json")
+        print("  VERIFICATION FAILED - check output above")
     print("=" * 72)
     return 0 if all_ok else 1
 

@@ -8,9 +8,40 @@ on:
   workflow_dispatch:
 
 jobs:
-  verify:
+  plan-and-hygiene:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
+    outputs:
+      gems: ${{ steps.discover.outputs.gems }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repo-wide hygiene, bindings, and prose gates
+        run: python3 verify_all.py --hygiene-only
+
+      - name: Discover registered gems from registry.json
+        id: discover
+        run: |
+          python3 -c '
+          import json
+          gems = [g["id"] for g in json.load(open("registry.json"))["gems"]]
+          print("gems=" + json.dumps(gems))
+          ' >> "$GITHUB_OUTPUT"
+
+  verify-gem:
+    needs: plan-and-hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        gem: ${{ fromJson(needs.plan-and-hygiene.outputs.gems) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,5 +60,5 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
 
-      - name: Run zero-trust proof and exact verifier suite
-        run: python3 verify_all.py
+      - name: Verify ${{ matrix.gem }} (Lean 4 kernel + exact verifier)
+        run: python3 verify_all.py --gem "${{ matrix.gem }}"

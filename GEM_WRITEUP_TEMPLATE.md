@@ -1,31 +1,64 @@
-# Grade-A Gem Writeup Template (ASD-STE100 Style)
+# Grade-A Proof Package Standard & Release Checklist (`PRF-007+`)
 
-Use this template for every new breakthrough promoted into `public_proofs/`:
+Use this template and checklist for every new breakthrough promoted into `public_proofs/`.
 
-**Writing Rules (ASD-STE100 Simplified Technical English):**
-- Keep sentences short (target 10–18 words; maximum 25 words).
-- Use active voice (`The auction assigns...`, `The solver proves...`).
-- Use one consistent word per technical concept (define it once; do not rotate synonyms).
-- State exact numbers, exact assumptions, and exact limits. Zero hype.
+## Writing Rules (ASD-STE100 + Mailroom `public_doc` Profile)
+- Keep sentences short (target 10-18 words; hard maximum 25 words in both `README.md` and `AUDIT.md`).
+- Use active voice (`The solver proves...`, `The verifier checks...`).
+- Ban em-dashes and en-dashes outside fenced code blocks (use periods, commas, colons, or `-`).
+- Use one consistent term per concept. State exact numbers, exact assumptions, and exact scope limits. Zero hype.
+
+## Mandatory Package Checklist Before Release
+1. **Self-contained Lean 4 kernel proof (`Init`-only Lean `4.34.0`):**
+   - `0 sorry`, `0 admit`, `0 native_decide`, `0 ofReduceBool`, `0 custom axioms`, `0 warnings`.
+   - Transitive `#print axioms` subset of `{propext, Classical.choice, Quot.sound}`.
+   - For files over 1,000 lines or with embedded certificate literals, add a header line-range map. Agents can then read core theory without scanning raw certificate data.
+2. **Standalone zero-trust exact verifier (`verify.py`):**
+   - Run all primary checks, Lean-to-data parity, negative controls, and `MANIFEST.sha256` verification by default with zero flags. CI runs must match the full check.
+   - Pass static Python hygiene (`ast.parse`, zero `TODO/FIXME/HACK/Wait:` markers, at most one `sys.path.insert`).
+3. **Practitioner exports & companion certifiers (when applicable):**
+   - Ship machine-readable JSON plus drop-in tabular/domain exports (`exports/*.csv`, `exports/*.txt`).
+   - Bundle clean, portable C++/Rust/SAT certifiers (`certifiers/` + `Makefile`) for computational lower bounds outside Lean. State the Lean versus external boundary clearly in Layer 1.
+4. **Checksums, registry, and dynamic CI:**
+   - Generate `MANIFEST.sha256` covering every file in the gem folder (excluding `MANIFEST.sha256` and `VERIFICATION_RECEIPT.json`).
+   - Add the gem to `registry.json` with exact `expected_theorems`. Dynamic CI (`.github/workflows/verify.yml`) discovers new gems from `registry.json` automatically.
+5. **Pre-push verification gates (all must pass with `0` errors):**
+   - `python3 verify_all.py --hygiene-only` (checks leaks across `.md/.json/.py/.lean/.cpp/.h/.csv/.txt`, Python hygiene, README-to-Lean bindings, `<=25w` STE on `README.md` + `AUDIT.md`, and `0` em/en-dashes).
+   - `python3 verify_all.py --gem PRF-XXX` (single-gem fast check) and `python3 verify_all.py` (refreshes top-level `VERIFICATION_RECEIPT.json`).
 
 ---
 
-## Gem #N — <Plain-English Title>
+## Gem Writeup Template
 
-- **Formal Proof / Artifact:** `<path>` (`<compiler/solver>`, `0 sorry`, `<axiom summary>`)
-- **Independent Cross-Verifier:** `<path>` (`<exact scope & 0 violations>`)
-- **Prior-Art Check:** `<exact baseline / paper / commit compared against>`
+```markdown
+# Gem `<nnn>`: <Plain-English Title>
+
+- **ID:** `PRF-nnn` | **Domain:** <Domain>
+- **Lean 4 Kernel Proof:** [`<File>.lean`](<File>.lean) (`Init`-only Lean `4.34.0`, `0 sorry`, `0 warnings`, `0 native_decide`, standard axioms only)
+- **Standalone Verifier:** [`verify.py`](verify.py) (<exact scope, runtime, and negative controls>)
+- **Audit Summary:** [`AUDIT.md`](AUDIT.md) | **Manifest & Receipt:** [`MANIFEST.sha256`](MANIFEST.sha256), [`VERIFICATION_RECEIPT.json`](VERIFICATION_RECEIPT.json)
+
+## Layer 0: Plain English
 
 ### 1. The Problem
-<3–5 short active sentences explaining the real-world problem and why existing methods fail.>
+<3-5 short active sentences explaining the real-world problem and incumbent gap.>
 
 ### 2. What We Proved
-<Exact formula, code, or theorem statement + 2–3 short sentences explaining both sides of the result.>
+<Exact formula, table, or theorem names bound to `<File>.lean` + 2-4 short sentences.>
 
 ### 3. Real-World Use
-<3 bullet points naming the exact engineering/research teams who can apply this and how.>
+- <3 bullets naming exact engineering or research teams and concrete usage.>
 
-### 4. How to Verify Every Claim
+## Layer 1: Prior Art Split & Exact Scope Caveats
+- **Credited Prior Art:** <exact papers, tables, or commits>
+- **New Results:** <exact delta>
+- **Exact Scope & Limitations:** <explicit Lean vs. external certifier boundary>
+
+## Layer 2: Independent Audit Summary
+See [`AUDIT.md`](AUDIT.md).
+
+## Layer 3: How to Verify Every Claim
 ```bash
-python3 verify_all.py
+python3 verify_all.py --gem PRF-008
+```
 ```
