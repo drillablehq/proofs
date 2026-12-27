@@ -1,0 +1,681 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfauthor={Drillable},
+  pdftitle={Barely Lonely Runners: Primorial Spectral Gaps, Zhang Questions 5.1-5.4, and an Exact Census for n = 8-21},
+  pdfcreator={Drillable},
+  pdfproducer={Drillable}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\ML}{\operatorname{ML}}
+\newcommand{\LR}{\operatorname{LR}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\title{Barely Lonely Runners: Primorial Spectral Gaps,\\
+Zhang Questions 5.1-5.4, and an Exact Census for $n = 8\text{-}21$}
+
+\author{Drillable (AI-Assisted Research Report)\\[3pt]
+\small\textit{Automated search and zero-float rational verification; independent human review welcomed.}}
+
+\date{December 26, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a primitive set $V$ of $n$ distinct positive integer speeds ($N = n + 1$ runners), write $\ML(V) = \max_{t \in [0, 1/2]} \min_{v \in V} \norm{vt}$. Call $V$ \emph{tight} if $\ML(V) = 1/(n+1)$ and \emph{barely lonely} if $\ML(V) < 1/n$. Building on Zhang (\texttt{arXiv:2608.13599v1}, Aug.\ 2026) and Yi-Gill-Kim-Bu (\texttt{arXiv:2610.40694v3}, Dec.\ 2026), this report proves six self-contained theorems alongside zero-float exact computations:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=3pt]
+\item \textbf{Primorial Spectral-Gap Theorem (Theorem~\ref{thm:thm1}):} Let $n \geq 5$ be odd, $m = n-1$, and $c = c_1(m) = \min\{v \geq 2 : \gcd(v,m)=1\}$. The family $V_{n,k} = ([1..n]\setminus\{m\})\cup\{km\}$ is tight for $2 \leq k \leq \lfloor c/2\rfloor$, and has $\ML = \frac{k}{kn + (c-k)} < 1/n$ with exact spectral gap $q - np = c - k$ for $\lfloor c/2\rfloor < k < c$.
+\item \textbf{Master $(k,d,a)$ Dual-Modification Theorem (Theorem~\ref{thm:thm2}):} Governed by the first two units $1 < c_1(m) < c_2(m)$ modulo $m = n - d$, a sharp two-unit window gives $\ML(V_{n,d,k,a}^{\mathrm{dual}}) = \frac{ac_1}{ac_1 n + 1}$. This yields an even-$n$ family ($W_{n-1}\cup\{3n\}$, even $n \geq 6$) and an $n \equiv 3\pmod 6$ family ($W_{n-2}\cup\{n-1,5n\}$). It also identifies $[1,2,3,4,5,7,18,40]$ and $[1,2,3,4,5,7,18,80]$ from Yi-Gill-Kim-Bu as $(k,d,c_1,a) = (3,2,5,1)$ and $(3,2,5,2)$.
+\item \textbf{Unconditional Resolution of Zhang Question~5.1 (Theorem~\ref{thm:thm3}):} For every $n \geq 14$, every $1 \leq r \leq n/2$, and every $w > n$, $\ML(([1..n]\setminus\{r\})\cup\{w\}) \geq 1/n$. For $4 \leq n \leq 13$ there are exactly $12$ barely-lonely sets ($2$ tight).
+\item \textbf{Multi-Runner Necessity Toward Zhang Question~5.2 (Theorem~\ref{thm:thm4}):} Under $r_k \geq 4$ and $m_k < N/2$, any tight $k$-speed accelerated baseline with $m_j((r_k - r_j) + (m_k s_k - 1)) < r_k$ ($j < k$) forces $(r_k, m_k)$ to satisfy the Goddyn-Wong criterion.
+\item \textbf{Top-End-Window Resolution of Zhang Question~5.2 for $k = 2$ (Theorem~\ref{thm:thm5}):} Under $m_1(\Delta + m_2 s_2 - 1) < r_2$ and $(m_1 + m_2)s_1 \leq r_1$, both $(r_1, m_1)$ and $(r_2, m_2)$ of any tight $2$-speed accelerated baseline satisfy the Goddyn-Wong criterion. (General $k \geq 3$ and small $r_1$ remain open.)
+\item \textbf{Sharp $\frac{1}{2}n\ln n$ Envelope on $\mathcal{T}_1(n)\cup\mathcal{T}_{\mathrm{gw}}(n)$ (Theorem~\ref{thm:thm6}):} Every $V \in \mathcal{T}_1(n)\cup\mathcal{T}_{\mathrm{gw}}(n)$ ($n \geq 6$) obeys $\max V < n\ln n$ (peak $1050/(211\ln 211) \approx 0.92983$). Along primorials, $\limsup_{n\to\infty}\max_{V\in\mathcal{T}_1(n)}\max V/(n\ln n)$ equals $1/2$, imposing an unconditional $\frac{1}{2}n\ln n$ lower bound on any universal $B(n)$ in Zhang Question~5.4.
+\end{enumerate}
+Computationally, we verify $0$ violations across $72{,}024{,}902$ $2$-speed and $13{,}485{,}254$ $3$-speed accelerated baselines (Q5.2). For Q5.3, we confirm uniqueness of $U_3 = \{1,4,5,6,7,11,13\}$ for $2$-speed ($n=7\text{-}42, w\leq 14n$) and $0$ tight sets for $3$-, $4$-, and $5$-speed swaps. We extend the exact $n=8$ census from $H=256$ to $H=321$ ($0$ new sporadic sets in $[81,321]$). First-ever exact censuses for $n=9\text{-}21$ ($10\text{-}22$ runners) find $45$ non-trivial barely-lonely sets, including $2$ tight sets and $2$ gap-$2$ sets at $n=13,19$. Every set satisfies Yi-Gill-Kim-Bu's distinct Schur-triple Conjecture~1.20. All claims are verified with zero floats by \texttt{reproduce\_all.py} ($0$ errors).
+\end{abstract}
+
+\noindent\textbf{Mathematics Subject Classification (2020):} 11J71 (primary); 11B75, 11Y99, 52C07 (secondary).\\
+\textbf{Keywords:} Lonely Runner Conjecture, barely lonely runners, tight instances, Dirichlet approximation, primorials, exact rational arithmetic.
+
+\section{Introduction and Notation}
+
+Let $\norm{x} = \min_{m \in \mathbb{Z}} |x - m|$ denote the distance from $x \in \mathbb{R}$ to the nearest integer. For a set $V = \{v_1, \dots, v_n\}$ of $n$ distinct positive integers (\emph{speeds}) with $\gcd(V) = 1$, define its \emph{maximum loneliness} by
+\[
+\ML(V) = \max_{t \in [0, 1/2]} \min_{v \in V} \norm{vt}.
+\]
+The Lonely Runner Conjecture, due to Wills~\cite{Wills1967} and in view-obstruction form to Cusick~\cite{Cusick1973}, asserts that $\ML(V) \geq \frac{1}{n+1}$ for every $n$-speed set $V$. It is proved unconditionally for up to $n+1 = 7$ runners~\cite{Bienia1998,Bohman2001,Barajas2008}, and extended via computer-assisted sieves to $n+1 = 13$ runners \cite{Rosenfeld2025,Trakulthongchai2026,Sungkawichai2026}; see~\cite{PerarnauSerra2025} for a recent survey.
+
+\begin{remark}[Notation bridge with Zhang~\cite{Zhang2026}]
+Throughout this report we follow Yi-Gill-Kim-Bu~\cite{Yi2026}: $n$ denotes the number of distinct positive integer \emph{speeds} and $N = n + 1$ denotes the total number of \emph{runners} (including the stationary runner). Zhang~\cite{Zhang2026} writes $n$ for the number of runners and $[n-1]$ for the baseline speeds, writing $\LR(V)$ for $\ML(V)$. Whenever we quote Zhang's parameter ranges or Open Questions~5.1-5.4, we write $N = n+1$ for runner counts and $[1..n] = \{1,\dots,n\}$ for the baseline speed set so no off-by-one ambiguity arises.
+\end{remark}
+
+By Dirichlet's approximation theorem, the baseline $[1..n]$ satisfies $\ML([1..n]) = \frac{1}{n+1}$. Following Kravitz~\cite{Kravitz2021}, Giri-Kravitz~\cite{GiriKravitz2026}, and Yi-Gill-Kim-Bu~\cite{Yi2026}, a primitive $n$-speed set $V$ is called:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{tight} if $\ML(V) = \frac{1}{n+1}$;
+\item \emph{barely lonely} if $\ML(V) < \frac{1}{n}$;
+\item of \emph{spectral gap} $g = q - np \in \mathbb{Z}_{>0}$ when $\ML(V) = p/q$ in lowest terms with $\ML(V) < 1/n$. (Tight sets have $\ML = 1/(n+1)$, hence $g = 1$.)
+\end{itemize}
+Goddyn and Wong~\cite{GoddynWong2006} constructed infinite families of tight \emph{accelerated baselines} $V = ([1..n]\setminus R)\cup W$ obtained by replacing each $r \in R$ with a multiple $m_r r > n$, governed by the per-runner condition (Theorem~1.1 in~\cite{Zhang2026}):
+\begin{equation}\label{eq:gw}
+\gcd(r, b) > 1 \quad \text{for every } b \in \{s, s+1, \dots, ms - 1\}, \qquad s = N - r = n + 1 - r.
+\end{equation}
+We write $V \in \mathcal{T}_1(n)$ for a tight single-speed modification $([1..n]\setminus\{r\})\cup\{w\}$ with $w > n$, and $V \in \mathcal{T}_{\mathrm{gw}}(n)$ for a tight accelerated baseline all of whose replaced runners $(r_i, m_i)$ satisfy~\eqref{eq:gw}.
+
+\subsection{Baseline Literature and Summary of Contributions}
+Two 2026 preprints set the prior benchmark:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Zhang~\cite{Zhang2026} (\texttt{arXiv:2608.13599v1}, 01~Aug.\ 2026)} proved an effective finiteness bound $w \leq 4rI/(2s-I)$ and $N \leq 6r$ for single-speed tight modifications with $2r \leq N-1$, and classified $r = 2, 3$ completely. Exhaustive checks covered single-speed ($N \leq 45, w \leq 10N$) and two-speed swaps ($N \leq 34, w \leq 4N$, uniquely $U_3 = \{1,4,5,6,7,11,13\}$). General tight sets with $\max V < 2N$ were checked for $N \leq 16$. Zhang refuted $\max V < 2N$ via $\{1,\dots,29,31,90\}$ ($N = 32$) and posed Open Questions~5.1-5.4.
+\item \textbf{Yi, Gill, Kim, and Bu~\cite{Yi2026} (\texttt{arXiv:2610.40694v3}, 03~Dec.\ 2026)} classified primitive barely-lonely sets for $n = 4, 5, 6, 7$, finding $\{1,\dots,6,7s\}$ plus $27$ sporadic $E_7$ sets for $n = 7$. They searched $n = 8$ up to $H \leq 256$ (three infinite families $U_i \cup \{8s\}$ plus $17$ sporadic $E_8$ octuples), proved Conjecture~1.20 (three \emph{distinct} elements $a + b = c$) for $n \leq 7$, and reported no exhaustive census for $n \geq 9$.
+\end{itemize}
+
+Table~\ref{tab:q-status} summarizes our analytic and computational results against all four open questions of Zhang~\cite{Zhang2026}, scoping each claim to its exact hypotheses.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Status of Zhang's Open Questions~5.1-5.4~\cite{Zhang2026} and Yi-Gill-Kim-Bu's $n \geq 8$ census~\cite{Yi2026}. All numerical verifications use zero-float exact rational arithmetic.}
+\label{tab:q-status}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{6.95cm}@{}}
+\toprule
+Problem & Prior Benchmark (2026) & Contribution (Scoped to Exact Hypotheses) \\
+\midrule
+Zhang Q5.1 ($1$-speed middle range) & Checked $N \leq 45, w \leq 10N$; $r=2,3$ solved~\cite{Zhang2026} & \textbf{Unconditionally resolved (Thm.~\ref{thm:thm3}):} no barely-lonely (hence no tight) set for any $n \geq 14$, $1 \leq r \leq n/2$, $w \in \mathbb{Z}^+$; exact $12$ barely-lonely ($2$ tight) for $4 \leq n \leq 13$. \\[3pt]
+Zhang Q5.2 (converse of~\eqref{eq:gw}) & Pairs $N \leq 80$, mult $\leq 5$ ($0$ violations)~\cite{Zhang2026} & \textbf{Partial analytic + deep census:} Thm.~\ref{thm:thm4} (largest runner $r_k$, arbitrary $k$); Thm.~\ref{thm:thm5} ($k = 2$ in window $(m_1+m_2)s_1 \leq r_1$, $m_1(\Delta+m_2 s_2-1)<r_2$). Scans checked $72.02$M $2$-speed ($N \leq 250$, mult $\leq 8$) and $13.49$M $3$-speed ($N \leq 65$, mult $\leq 5$) with $0$ violations. General $k \geq 3$ and small $r_1$ remain open. \\[3pt]
+Zhang Q5.3 (uniqueness of $U_3$) & $2$-speed $N \leq 34, w \leq 4N$~\cite{Zhang2026} & \textbf{Deepened exclusions:} $U_3$ unique for $2$-speed ($n=7\text{-}42, w\leq 14n$); $0$ tight sets for $3$-speed ($n=7\text{-}28, w\leq 10n$), $4$-speed ($n=7\text{-}18, w\leq 6n$), and $5$-speed ($n=7\text{-}14, w\leq 4n$). Global uniqueness remains open. \\[3pt]
+Zhang Q5.4 (universal $B(n)$) & $B(n) = 2N$ refuted ($N=32, w=90$)~\cite{Zhang2026} & \textbf{Exact envelope on $\mathcal{T}_1\cup\mathcal{T}_{\mathrm{gw}}$ (Thm.~\ref{thm:thm6}):} $\max V < n\ln n$ for all $n \geq 6$ (peak $0.92983$ at $n=211, w=1050$), and $\limsup \max V/(n\ln n) = 1/2$, forcing $\limsup B(n)/(n\ln n) \geq 1/2$. Non-accelerated tight sets remain open. \\[3pt]
+Exact census \& Conj.~1.20 & $n\leq 7$ classified; $n=8$ to $H \leq 256$~\cite{Yi2026} & \textbf{14-dim census ($3.32\times 10^{11}$ nodes):} $n=8$ extended to $H \leq 321$ ($+65$, $0$ new sporadic in $81\text{-}321$); first-ever censuses for $n=9\text{-}21$ ($45$ new non-trivial sets, $0$ Schur-free). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analytic Theorems for Primorial Families and Zhang's Questions}
+
+For an integer $m \geq 4$, let $1 < c_1(m) < c_2(m)$ denote the two smallest integers strictly greater than $1$ that are coprime to $m$. Note that $c_1(m)$ is always the smallest prime not dividing $m$, and $2 \leq c_1(m) \leq m - 1$ since $\gcd(m-1, m) = 1$.
+
+\subsection{Theorem 1: Primorial Spectral-Gap Theorem}
+
+\begin{theorem}[Primorial Spectral-Gap Theorem]\label{thm:thm1}
+Let $n \geq 5$ be an integer, set $m = n - 1 \geq 4$, and let $c = c_1(m)$. For every integer $k \geq 2$, define the primitive $n$-speed set
+\[
+V_{n,k} = (\{1,\dots,n\}\setminus\{m\}) \cup \{km\}.
+\]
+(For even $n \geq 6$, $m$ is odd, so $c = 2$ and both $k$-ranges below are vacuously empty. Theorem~\ref{thm:thm1} is non-vacuous precisely for odd $n \geq 5$, while Theorem~\ref{thm:thm2} covers all even $n \geq 6$.) Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{(Tight regime, $2 \leq k \leq \lfloor c/2 \rfloor$):} $\ML(V_{n,k}) = \frac{1}{n+1}$, attained at $t^* = \frac{1}{n+1}$, recovering Goddyn-Wong's $r = n-1$ tight family (including Zhang's $n=31, w=90$ instance at $m=30, c=7, k=3$).
+\item \textbf{(Barely-lonely regime, $\lfloor c/2 \rfloor < k < c$):}
+\[
+\ML(V_{n,k}) = \frac{k}{km + c} = \frac{k}{kn + (c - k)} < \frac{1}{n},
+\]
+with exact spectral gap $q - np = c - k$ (since $c$ is prime and $k < c$ implies $\gcd(k, km+c) = \gcd(k, c) = 1$). This maximum is attained at
+\[
+t^* = \frac{u^*}{m} - \frac{1}{m(km + c)},
+\]
+where $u^*$ is the unique residue in $\{1,\dots,m-1\}$ satisfying $c u^* \equiv 1 \pmod m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sensitivity to the residue $u^*$]
+At the smallest instance $(n, m, k, c) = (5, 4, 2, 3)$, the unique inverse is $u^* = 3$, giving $t^* = \frac{3}{4} - \frac{1}{44} = \frac{8}{11}$ and $\min_{v \in \{1,2,3,5,8\}} \norm{vt^*} = \frac{2}{11}$ (gap $1$). Replacing $u^*$ with $u = 1$ yields $t = \frac{1}{4} - \frac{1}{44} = \frac{5}{22}$ and $\norm{5t} = \frac{3}{22} < \frac{2}{11}$.
+\end{remark}
+
+\begin{proof}
+Set $\tau = \max\!\bigl(\frac{1}{n+1},\, \frac{k}{km+c}\bigr)$. For $2 \leq k \leq \lfloor c/2\rfloor$, we have $c \geq 2k$ so $km + c \geq k(n+1)$ and $\tau = \frac{1}{n+1}$; for $\lfloor c/2\rfloor < k < c$, we have $0 < c - k < k$ so $\frac{1}{n+1} < \frac{k}{kn+(c-k)} = \tau < \frac{1}{n} \leq \frac{1}{5}$.
+
+\emph{Upper bound ($\ML(V_{n,k}) \leq \tau$).} Suppose for contradiction that there exists $t \in [0, 1/2]$ with $\norm{vt} > \tau$ for all $v \in V_{n,k}$. By Dirichlet's approximation theorem with parameter $Q = n$ (dividing out $\gcd(p,q)$ to preserve $1 \leq q \leq n$ and $|qt - p| \leq \frac{1}{n+1}$), there exist integers $q \in \{1,\dots,n\}$ and $p \in \mathbb{Z}$ with $\gcd(p,q) = 1$ and $\norm{qt} \leq |qt - p| \leq \frac{1}{n+1} \leq \tau$. Thus $q \notin V_{n,k}$, forcing $q = m$. Write $t = \frac{p}{m} + \delta$ with $\gcd(p,m) = 1$ and $|\delta| \leq \frac{1}{m(n+1)}$; note $\delta \neq 0$, otherwise $\norm{km\cdot t} = 0 \leq \tau$.
+
+Let $v \in \{1,\dots,m-1\} \subset V_{n,k}$ be the unique integer satisfying $vp \equiv -\operatorname{sgn}(\delta) \pmod m$ (so $\gcd(v,m) = 1$). Since $v|\delta| \leq \frac{m-1}{m(n+1)} < \frac{1}{m} \leq \frac{1}{4} < \frac{1}{2}$, we have $\norm{vt} = \frac{1}{m} - v|\delta| > \tau$, hence $|\delta| < \frac{1 - m\tau}{vm}$. If $v \geq 2$, then $v \geq c$ by definition of $c_1(m)$, giving $|\delta| < \frac{1-m\tau}{cm}$. If $v = 1$, then $p \equiv -\operatorname{sgn}(\delta) \pmod m$, and speed $n = m + 1 \in V_{n,k}$ satisfies $(m+1)t \equiv -\operatorname{sgn}(\delta)\bigl(\frac{1}{m} - (m+1)|\delta|\bigr) \pmod 1$. Because $(m+1)|\delta| \leq \frac{n}{m(n+1)} < \frac{1}{m} < \frac{1}{2}$, we get $\norm{(m+1)t} = \frac{1}{m} - (m+1)|\delta| > \tau$, whence $|\delta| < \frac{1-m\tau}{(m+1)m} < \frac{1-m\tau}{cm}$ (as $c \leq m - 1 < m + 1$). In both cases,
+\[
+km|\delta| < \frac{k(1 - m\tau)}{c} \leq \tau \iff \tau \geq \frac{k}{km + c},
+\]
+so $\norm{km\cdot t} = km|\delta| < \tau < \frac{1}{2}$, a contradiction.
+
+\emph{Lower bound ($\ML(V_{n,k}) \geq \tau$).} In Regime~1 ($2 \leq k \leq \lfloor c/2\rfloor$, requiring $c \geq 5$ and hence $m \geq 6$), take $t^* = \frac{1}{n+1}$. Every $v \in \{1,\dots,n\}\setminus\{m\}$ satisfies $\norm{vt^*} \geq \frac{1}{n+1}$, while $km = k(n+1) - 2k$ obeys $4 \leq 2k \leq c - 1 \leq m - 2 = n - 3$, so $\norm{km\cdot t^*} = \frac{\min(2k, n+1-2k)}{n+1} \geq \frac{4}{n+1} > \tau$.
+
+In Regime~2 ($\lfloor c/2\rfloor < k < c$), pick the unique $u^* \in \{1,\dots,m-1\}$ with $cu^* \equiv 1 \pmod m$ and set $t^* = \frac{u^*}{m} - \frac{1}{m(km+c)}$. Then $km\cdot t^* = ku^* - \frac{k}{km+c}$, so $\norm{km\cdot t^*} = \frac{k}{km+c} = \tau$. For each $v \in \{1,\dots,n\}\setminus\{m\}$, write $vu^* \equiv r_v \pmod m$ with $r_v \in \{-\lfloor(m-1)/2\rfloor, \dots, \lfloor m/2\rfloor\}\setminus\{0\}$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item If $r_v \leq -1$: $\bigl|\frac{r_v}{m} - \frac{v}{m(km+c)}\bigr| > \frac{1}{m} > \tau$, while $1 + \frac{r_v}{m} - \frac{v}{m(km+c)} \geq \frac{1}{2} - \frac{m+1}{m(km+c)} \geq \tau$ (since $(m-2)k + c \geq 7 > 2 + 2/m$ for $m \geq 4, k \geq 2, c \geq 3$).
+\item If $r_v \geq 2$: $\tau < \frac{2(km+c)-(m+1)}{m(km+c)} \leq \frac{r_v}{m} - \frac{v}{m(km+c)} < \frac{1}{2}$ (since $(k-1)m + 2c - 1 > 0$).
+\item If $r_v = 1$: then $v \equiv c \pmod m$. Because $2 \leq c \leq m-1$ and $m+1 \equiv 1 \not\equiv c \pmod m$, the unique such speed in $\{1,\dots,n\}\setminus\{m\}$ is $v = c$, giving $\norm{ct^*} = \frac{1}{m} - \frac{c}{m(km+c)} = \frac{k}{km+c} = \tau$.
+\end{itemize}
+Hence $\min_{v \in V_{n,k}} \norm{vt^*} = \tau$, completing the proof.
+\end{proof}
+
+\begin{corollary}[Arbitrary spectral gaps]\label{cor:gaps}
+For every integer $g \geq 1$, pick any prime $c > 2g$, let $P = \prod_{p < c} p$ be the primorial below $c$, and choose $n = aP + 1$ with $c \nmid a$ and $k = c - g$. Then $V_{n,k}$ is barely lonely with exact spectral gap $q - np = g$. (Figure~\ref{fig:thm12}(a) plots all gaps $g \in \{1,\dots,5\}$ attained up to $n = 215$.)
+\end{corollary}
+
+\subsection{Theorem 2: Master $(k,d,a)$ Primorial Dual-Modification Theorem}
+
+\begin{theorem}[Master $(k,d,a)$ Primorial Dual-Modification Theorem]\label{thm:thm2}
+Let $k \geq 2$, $d \geq 2$, and $a \geq 1$ be integers, let $n > d$ with $m = n - d \geq 4$, and let $1 < c_1 < c_2$ be the two smallest integers $> 1$ coprime to $m$. Set $s = a c_1$, and assume:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item $\gcd(m, n) \geq 2$ (equivalently $\gcd(m, d) \geq 2$);
+\item \textbf{(Exact two-unit window)} $k\bigl(d - \frac{1}{a}\bigr) < c_1$ and $kd + \frac{k}{s} \leq c_2$;
+\item \textbf{(Linear threshold and wrap-around guard)}
+\[
+n \geq \max\!\left(kd + 1 + \frac{k-1}{s},\;\; (k+1)d - 1 + \frac{k}{s},\;\; \frac{kd(c_1 + 1)}{c_1\bigl(ac_1 - k(ad - 1)\bigr)}\right).
+\]
+(The first term is equivalent to the wrap-around guard $sn + 1 \geq ksd + k + s$, and Hypothesis~2 ensures $ac_1 - k(ad-1) > 0$.)
+\end{enumerate}
+Then the primitive $n$-speed set $V_{n,d,k,a}^{\mathrm{dual}} = (\{1,\dots,n\}\setminus\{m,n\}) \cup \{km, s n\}$ satisfies
+\[
+\ML\!\left(V_{n,d,k,a}^{\mathrm{dual}}\right) = \frac{ac_1}{ac_1 n + 1} < \frac{1}{n},
+\]
+attained at $t^* = \frac{ac_1}{ac_1 n + 1}$.
+\end{theorem}
+
+\begin{proof}
+Write $\tau = \frac{s}{sn+1}$ with $s = ac_1$.
+
+\emph{Lower bound.} At $t^* = \tau$: speed $1$ gives $\norm{t^*} = \tau$, and speed $sn$ satisfies $sn t^* = s - \frac{s}{sn+1}$, giving $\norm{sn t^*} = \tau$. Every $v \in \{2,\dots,n-1\}\setminus\{m\}$ satisfies $2s \leq sv \leq s(n-1) = (sn+1) - (s+1)$, giving $\norm{vt^*} \geq \frac{s+1}{sn+1} > \tau$. Speed $km = k(n-d)$ satisfies $s\cdot km = k(sn+1) - (ksd + k)$. By the wrap-around guard $sn + 1 \geq ksd + k + s$ (Hypothesis~3) and $ksd + k > s$, we have $s < ksd + k \leq (sn+1) - s$, so $\norm{km\cdot t^*} = \frac{\min(ksd+k,\, sn+1-(ksd+k))}{sn+1} \geq \tau$. Thus $\ML(V_{n,d,k,a}^{\mathrm{dual}}) \geq \tau$.
+
+\emph{Upper bound.} Suppose for contradiction there exists $t \in [0, 1/2]$ with $\norm{vt} > \tau$ for all $v \in V_{n,d,k,a}^{\mathrm{dual}}$. By Dirichlet's approximation theorem with $Q = n$ (reducing by $\gcd(p,q)$), there exist $q \in \{1,\dots,n\}$ and $p \in \mathbb{Z}$ with $\gcd(p,q) = 1$ and $\norm{qt} \leq |qt - p| \leq \frac{1}{n+1} < \tau$. Hence $q \notin V_{n,d,k,a}^{\mathrm{dual}}$, leaving only $q = n$ or $q = m$.
+
+\emph{Case 1 ($q = n$).} Write $t = \frac{p}{n} + \delta$ with $\gcd(p,n) = 1$ and $0 < |\delta| \leq \frac{1}{n(n+1)}$ (since $\delta \neq 0$ else $\norm{sn t} = 0$). Pick $v \in \{1,\dots,n-1\}$ with $vp \equiv -\operatorname{sgn}(\delta) \pmod n$, so $\gcd(v,n) = 1$. Hypothesis~1 ($\gcd(m,n) \geq 2$) guarantees $v \neq m$, so $v \in V_{n,d,k,a}^{\mathrm{dual}}$. Since $v|\delta| \leq \frac{n-1}{n(n+1)} < \frac{1}{n} \leq \frac{1}{6} < \frac{1}{2}$, we get $\norm{vt} = \frac{1}{n} - v|\delta| > \tau$, whence $|\delta| < \frac{1/n - \tau}{v} \leq \frac{1}{n(sn+1)}$, and $\norm{sn t} = sn|\delta| < \tau$, a contradiction.
+
+\emph{Case 2 ($q = m = n - d$).} Write $t = \frac{p}{m} + \delta$ with $\gcd(p,m) = 1$ and $|\delta| \leq \frac{1}{m(n+1)}$. Since $n \geq kd + 1 \geq 2k + 1$, we have $km|\delta| \leq \frac{k}{n+1} < \frac{1}{2}$, so $\norm{km\cdot t} = km|\delta| > \tau$, i.e., $|\delta| > \frac{\tau}{km}$. Pick $v \in \{1,\dots,m-1\} \subset V_{n,d,k,a}^{\mathrm{dual}}$ with $vp \equiv -\operatorname{sgn}(\delta) \pmod m$ (so $\gcd(v,m) = 1$). Because $v|\delta| \leq \frac{m-1}{m(n+1)} < \frac{1}{m} \leq \frac{1}{4} < \frac{1}{2}$, we obtain $\norm{vt} = \frac{1}{m} - v|\delta| > \tau$, so $|\delta| < \frac{1/m - \tau}{v}$. Combining both inequalities and applying Hypothesis~2 gives
+\[
+v < \frac{k(1 - m\tau)}{\tau} = k\!\left(\frac{sn+1}{s} - (n - d)\right) = kd + \frac{k}{s} \leq c_2.
+\]
+Since $v$ is a unit modulo $m$ strictly smaller than $c_2$, necessarily $v = 1$ or $v = c_1$.
+
+\emph{Subcase 2a ($v = 1$).} Then $p \equiv -\operatorname{sgn}(\delta) \pmod m$. Because $d \geq 2$, speed $m + 1 = n - d + 1 \in \{1,\dots,n-1\}\setminus\{m\} \subset V_{n,d,k,a}^{\mathrm{dual}}$ satisfies $(m+1)t \equiv -\operatorname{sgn}(\delta)\bigl(\frac{1}{m} - (m+1)|\delta|\bigr) \pmod 1$. From $|\delta| \leq \frac{1}{m(n+1)}$ and $m+1 \leq n-1$, we have $\frac{1}{m} - (m+1)|\delta| \geq \frac{2}{m(n+1)} > 0$. From $|\delta| > \frac{\tau}{km}$ and Hypothesis~3 ($n \geq (k+1)d - 1 + \frac{k}{s}$),
+\[
+\frac{1}{m} - (m+1)|\delta| < \frac{k(sn+1) - s(n - d + 1)}{k(n-d)(sn+1)} \leq \frac{s}{sn+1} = \tau,
+\]
+contradicting $\norm{(m+1)t} > \tau$.
+
+\emph{Subcase 2b ($v = c_1$).} Then $c_1 p = mK - \operatorname{sgn}(\delta)$ for some $K \in \mathbb{Z}$, and $\frac{\tau}{km} < |\delta| < \frac{1/m - \tau}{c_1}$. Writing $n = m + d$ and $s = ac_1$,
+\[
+sn\cdot t = a\bigl((m+d)K - \operatorname{sgn}(\delta)\bigr) - \operatorname{sgn}(\delta)\!\left(\frac{ad}{m} - sn|\delta|\right).
+\]
+Using $|\delta| < \frac{1/m - \tau}{c_1}$ gives the lower bound
+\[
+\frac{ad}{m} - sn|\delta| > \frac{ad}{m} - an\!\left(\frac{1}{m} - \tau\right) = a(-1 + n\tau) = -\frac{a}{sn+1} > -\frac{ac_1}{sn+1} = -\tau.
+\]
+Using $|\delta| > \frac{\tau}{km}$ and the third term of Hypothesis~3 gives the upper bound
+\[
+\frac{ad}{m} - sn|\delta| < \frac{kad(sn+1) - s^2 n}{k(n-d)(sn+1)} \leq \frac{s}{sn+1} = \tau,
+\]
+because clearing denominators and dividing by $s = ac_1$ reduces directly to $\bigl(ac_1 - k(ad-1)\bigr)n \geq kd\bigl(1 + \frac{1}{c_1}\bigr)$. Since $\tau < \frac{1}{n} < \frac{1}{2}$, we obtain $\norm{sn\cdot t} = \bigl|\frac{ad}{m} - sn|\delta|\bigr| < \tau$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Sharp $a$-truncation, universal families, and $E_8$ \#1-\#2]\label{cor:thm2}
+Whenever $k(d-1) < c_1 \leq kd$, the condition $k(d - 1/a) < c_1$ truncates sharply at $1 \leq a \leq a_{\max}(k,d,c_1) := \lceil k/(kd - c_1)\rceil - 1$ (Figure~\ref{fig:thm12}(b)):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \textbf{Universal Even-$n$ Family:} For every even $n \geq 6$, $W_{n-1}\cup\{3n\} = V_{n-1,2}\cup\{3n\}$ has exact $\ML = \frac{3}{3n+1}$. When $n \equiv 0,4 \pmod 6$, $c_1(n-2) = 3$ and Theorem~\ref{thm:thm2} applies with $(k,d,c_1,a) = (2,2,3,1)$. When $n \equiv 2 \pmod 6$ ($n \geq 8$), $6 \mid (n-2)$ forces $c_1(n-2) \geq 5$, so $W_{n-1}$ is tight by Theorem~\ref{thm:thm1}, giving $\ML(W_{n-1}\cup\{sn\}) = \frac{s}{sn+1}$ for all $s \geq 1$. Together with $V_{n,2}$ for odd $n \geq 5$, every $n \geq 5$ admits an explicit non-trivial barely-lonely set.
+\item \textbf{Universal $n \equiv 3 \pmod 6$ Family:} For every $n \equiv 3 \pmod 6$ with $n \geq 9$, $W_{n-2}\cup\{n-1,5n\}$ has exact $\ML = \frac{5}{5n+1}$ (via $(k,d,c_1,a) = (2,3,5,1)$ when $5 \nmid (n-3)$, and via the tight parent $W_{n-2}$ when $5 \mid (n-3)$ so $c_1(n-3) \geq 7 > 6$).
+\item \textbf{Identifying $E_8$ \#1 and \#2 of~\cite{Yi2026}:} For $(k,d,c_1) = (3,2,5)$, $a_{\max} = 2$ ($s \in \{5,10\}$), giving exact $\ML = \frac{5}{5n+1}$ and $\frac{10}{10n+1}$ for every $n \equiv 2\pmod 6, n \geq 8$ with $5 \nmid (n-2)$ (and all $a \geq 1$ when $5 \mid (n-2)$). At $n = 8$, this yields precisely $[1,2,3,4,5,7,18,40]$ ($\ML = 5/41$) and $[1,2,3,4,5,7,18,80]$ ($\ML = 10/81$), the first two sporadic octuples listed in~\cite[Appendix~A8]{Yi2026}, while failing sharply at $a = 3, s = 15$ ($n \in \{8,14,20,26,38\}$).
+\end{enumerate}
+\end{corollary}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_thm1_thm2_gaps.pdf}
+\caption{(a) Exact spectral gaps $g = q - np = c_1(n-1) - k$ generated by Theorem~\ref{thm:thm1} for odd $n \leq 215$, with primorial jumps at $n = 7, 31, 211$. (b) Sharp $a_{\max}(k,d,c_1)$ truncation law of Theorem~\ref{thm:thm2} across four families; solid green circles are verified exact, red crosses fail at $a_{\max}+1$, and $E_8$ \#1 and \#2 of~\cite{Yi2026} appear as $(3,2,5,1)$ and $(3,2,5,2)$.}
+\label{fig:thm12}
+\end{figure}
+
+\subsection{Theorem 3: Unconditional Resolution of Zhang Open Question 5.1}
+
+\begin{theorem}[Unconditional Classification of Lower/Middle Single-Speed Modifications]\label{thm:thm3}
+Let $n \geq 4$, $r \in \{1,\dots,n\}$, and $w > n$ be integers, and set $V = (\{1,\dots,n\}\setminus\{r\})\cup\{w\}$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{(Upper half, $r > n/2$):} If $\ML(V) < 1/n$, then necessarily $r \mid w$.
+\item \textbf{(Lower/middle half, $1 \leq r \leq n/2$, all $n \geq 14$):} For \emph{every} integer $n \geq 14$, every $r \in \{1,\dots,\lfloor n/2\rfloor\}$, and every integer $w > n$ (whether $r \mid w$ or $r \nmid w$), $\ML(V) \geq 1/n$.
+\item \textbf{(Complete unbounded classification, $4 \leq n \leq 13$, $1 \leq r \leq n/2$):} There are \emph{exactly twelve} barely-lonely sets with $4 \leq n \leq 13$, $1 \leq r \leq n/2$, and $w > n$, listed in Table~\ref{tab:thm3}; of these, \emph{exactly two} are tight: $\{1,3,4,7\}$ ($n=4$) and $\{1,3,4,5,9\}$ ($n=5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Unconditional Resolution of Zhang Question~5.1~\cite{Zhang2026}]
+In Zhang's runner-count convention ($N = n + 1$ runners, speed set $[N-1]_{r\mapsto w}$), no tight single-speed modification exists in the middle range $N/6 \leq r \leq (N-1)/2$ for \emph{any} $N \geq 7$ and \emph{any} $w \geq N$ (previously checked only for $N \leq 45, w \leq 10N$). For all $N \geq 7$ ($n \geq 6$), every tight single-speed modification of $[1..n]$ satisfies $r > n/2$ and $r \mid w$.
+\end{corollary}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{All $12$ barely-lonely single-speed modifications $([1..n]\setminus\{r\})\cup\{w\}$ with $4 \leq n \leq 13$, $1 \leq r \leq n/2$, and $w > n$ (exact absolute upper bound $w \leq \lfloor 2/(nM(n,r))\rfloor \leq 87$).}
+\label{tab:thm3}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$n$ & $N$ & $r$ & $w$ & $\ML(V)$ & Status \\
+\midrule
+$4$ & $5$ & $2$ & $5, 7, 14$ & $2/9,\; 1/5,\; 4/17$ & $w=7$ tight; others barely lonely \\
+$5$ & $6$ & $2$ & $7, 9, 11, 18, 27$ & $2/11,\; 1/6,\; 3/16,\; 2/11,\; 6/31$ & $w=9$ tight; others barely lonely \\
+$6$ & $7$ & $2$ & $9$ & $2/13$ & Barely lonely (non-tight) \\
+$7$ & $8$ & $2$ & $11$ & $2/15$ & Barely lonely (non-tight) \\
+$9$ & $10$ & $4$ & $30$ & $4/37$ & Barely lonely ($E_9$\#4) \\
+$13$ & $14$ & $6$ & $69$ & $3/40$ & Barely lonely ($E_{13}$\#8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\emph{Part 1.} Suppose $r > n/2$ and $r \nmid w$. At $t = 1/r$, every $v \in \{1,\dots,n\}\setminus\{r\}$ satisfies $r \nmid v$ (as $2r > n$), and $r \nmid w$. Hence $\norm{vt} \geq 1/r \geq 1/n$ for all $v \in V$, contradicting $\ML(V) < 1/n$.
+
+\emph{Part 2.} Suppose for contradiction $\ML(V) < 1/n$ for some $n \geq 14$, $1 \leq r \leq n/2$, and $w > n$.
+
+\emph{Case $r = 1$.} Speed $2$ covers $[0, \frac{1}{2n})$, while every $v \in \{2,\dots,n\}$ has its first positive bad arc starting at $\frac{1}{v} - \frac{1}{nv} \geq \frac{n-1}{n^2}$. Thus the closed interval $[\frac{1}{2n}, \frac{n-1}{n^2}]$ of width $\frac{n-2}{2n^2}$ is uncovered by $\{2,\dots,n\}$ and must sit inside one open bad arc of $w$ of width $\frac{2}{nw}$, forcing $w < \frac{4n}{n-2} \leq n$ (for $n \geq 6$), contradicting $w > n$.
+
+\emph{Case $2 \leq r \leq n/2$.} Fix a unit $u$ modulo $r$ (choosing $u = 1$ whenever $r = n/2$), and let $v_+(u), v_-(u)$ be the largest integers in $\{1,\dots,n\}$ with $v_+(u)u \equiv +1 \pmod r$ and $v_-(u)u \equiv -1 \pmod r$. Then $v_\pm(u) \geq n - r + 1 > n - r$. When $r < n/2$, we have $2(n-r) > n \geq v_\pm(u)$ for every unit $u$. When $r = n/2$, we have $v_+(1) = r+1 < 2r$ and $v_-(1) = 2r-1 < 2r$ at $u = 1$. Hence both closed intervals
+\[
+I_-(u) = \left[\frac{u}{r} - \frac{n-r}{rn\,v_+(u)},\; \frac{u}{r} - \frac{1}{2rn}\right], \qquad
+I_+(u) = \left[\frac{u}{r} + \frac{1}{2rn},\; \frac{u}{r} + \frac{n-r}{rn\,v_-(u)}\right]
+\]
+are connected and strictly non-empty (in particular containing the boundary case $n = 14, r = 7, u = 1$). We verify that both are disjoint from every open bad arc $\bigl(\frac{j-1/n}{v}, \frac{j+1/n}{v}\bigr)$ of $v \in \{1,\dots,n\}\setminus\{r\}$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item Any multiple $jr \in \{1,\dots,n\}\setminus\{r\}$ has $j \geq 2$, so its bad arc around $u/r$ has half-width $\frac{1}{jrn} \leq \frac{1}{2rn}$, disjoint from $I_\pm(u)$.
+\item Any non-multiple $v$ satisfies $vu \equiv \rho \pmod r$ with $1 \leq |\rho| \leq r/2$. If $\rho = +1$ (resp.\ $-1$), its nearest bad arc sits at distance $\geq \frac{1}{rv} - \frac{1}{nv} = \frac{n-r}{rnv} \geq \frac{n-r}{rn\,v_+(u)}$ (resp.\ $v_-(u)$) below (resp.\ above) $u/r$, disjoint from $I_-(u)$ (resp.\ $I_+(u)$). If $|\rho| \geq 2$, its bad arcs stay at distance $\geq \frac{2}{rv} - \frac{1}{nv} = \frac{2n-r}{rnv} \geq \frac{2n-r}{rn^2} \geq \frac{3/2}{rn} > \frac{1}{rn} > \frac{n-r}{rn\,v_\pm(u)}$ from $u/r$, disjoint from both.
+\end{itemize}
+Because consecutive open bad arcs of $w$ are separated by $\frac{n-2}{nw} > 0$, each connected closed interval $I_-(u), I_+(u)$ lies inside a single open bad arc $\bigl(\frac{m_- - 1/n}{w}, \frac{m_- + 1/n}{w}\bigr)$ and $\bigl(\frac{m_+ - 1/n}{w}, \frac{m_+ + 1/n}{w}\bigr)$.
+
+We claim $m_+ - m_- \geq 1$ for every $w > n$: if $r \nmid w$, then $\norm{w u/r} \geq 1/r \geq 2/n > 1/n$, so no single bad arc of $w$ contains $u/r$, forcing $m_- \neq m_+$ by convexity; if $r \mid w$, write $w = kr$ with $k \geq 3$ (since $w > n \geq 2r$), so the bad arc of $w$ centered at $ku/r$ has half-width $\frac{1}{krn} < \frac{1}{2rn}$ and is disjoint from $I_\pm(u)$, forcing $m_- \leq ku - 1$ and $m_+ \geq ku + 1$, hence $m_+ - m_- \geq 2$. Evaluating the inner endpoints $u/r \pm \frac{1}{2rn}$ gives $w(\frac{u}{r} + \frac{1}{2rn}) > m_+ - \frac{1}{n}$ and $w(\frac{u}{r} - \frac{1}{2rn}) < m_- + \frac{1}{n}$; subtracting cancels $wu/r$ and yields
+\[
+\frac{w}{rn} > (m_+ - m_-) - \frac{2}{n} \geq 1 - \frac{2}{n} \implies w > r(n - 2).
+\]
+On the other hand, for every unit $u$ and sign with $v = v_\pm(u) < 2(n-r)$, the non-empty interval $I_\pm(u)$ has length $\frac{2(n-r)-v}{2rnv} < \frac{2}{nw}$, giving $w < \frac{4rv}{2(n-r)-v}$. Combining both bounds and canceling $r$ forces
+\begin{equation}\label{eq:thm3-ineq}
+(n - 2)\bigl(2(n - r) - v\bigr) < 4v \qquad \text{for every } v = v_\pm(u) < 2(n - r).
+\end{equation}
+Write $n = qr + s$ with $q \geq 2$ and $0 \leq s < r$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item $q \geq 3$ ($r \leq n/3$): any $v \leq n$ gives $2(n-r) - v \geq n/3$, so $(n-2)n/3 < 4n \implies n < 14$, contradiction.
+\item $q = 2, s \geq 3$: take $u = 1, v = v_+(1) = 2r+1 \leq n$; then $2(n-r)-v = 2s-1 \geq 5$, giving $5(n-2) < 4(2r+1) < 4n \implies n < 10$, contradiction.
+\item $q = 2, s = 2$: take $u = 1, v = v_-(1) = 2r-1$; then $2(n-r)-v = 5$, giving $5(n-2) < 4n \implies n < 10$, contradiction.
+\item $q = 2, s = 0$ ($n = 2r$): take $u = 1, v = v_+(1) = r+1$; then $2(n-r)-v = r-1$, giving $(2r-2)(r-1) < 4(r+1) \implies r^2 - 4r - 1 < 0 \implies r \leq 4 \implies n \leq 8$, contradiction.
+\item $q = 2, s = 1$ ($n = 2r+1$): since $n \geq 14$, we have $r \geq 7$, so $\phi(r) \geq 4$ and there exists a unit $b \bmod r$ with $2 \leq b \leq \lfloor r/2\rfloor$. Choosing $u \equiv b^{-1}\pmod r$ gives $v = v_+(u) = r+b \leq \frac{3}{2}r$ and $2(n-r)-v = r+2-b \geq \frac{r}{2}+2$, so $(2r-1)(\frac{r}{2}+2) < 6r \implies r^2 - \frac{5}{2}r - 2 < 0 \implies r \leq 3 \implies n \leq 7$, contradiction.
+\end{itemize}
+
+\emph{Part 3.} For every $(n,r)$ with $4 \leq n \leq 13$ and $1 \leq r \leq \lfloor n/2\rfloor$, exact rational computation of the maximum uncovered gap width $M(n,r)$ of $[1..n]\setminus\{r\}$ at threshold $1/n$ imposes the finite bound $w \leq \lfloor 2/(nM(n,r))\rfloor \leq 87$. Exhaustive exact testing in \texttt{reproduce\_all.py} returns precisely the $12$ sets in Table~\ref{tab:thm3}.
+\end{proof}
+
+\subsection{Theorem 4: Multi-Runner Necessity Toward Zhang Question 5.2}
+
+\begin{theorem}[Necessity of~\eqref{eq:gw} for the Largest Accelerated Runner]\label{thm:thm4}
+Let $n \geq 6$ ($N = n+1$ runners), let $R = \{r_1 < r_2 < \dots < r_k\} \subseteq \{1,\dots,n\}$ ($k \geq 1$) with $r_k > n/2$ (so $r_k \geq 4$), and let $W = \{m_1 r_1,\dots,m_k r_k\}$ be $k$ distinct accelerated speeds ($m_i \geq 2$, $m_i r_i > n$, and $m_k < N/2$), where $m_k$ is the smallest multiplier of $r_k$ in $W$. Set $s_k = N - r_k$. Suppose every $1 \leq j < k$ satisfies
+\begin{equation}\label{eq:thm4-hyp}
+m_j\bigl((r_k - r_j) + (m_k s_k - 1)\bigr) < r_k.
+\end{equation}
+(For $k \geq 2$, \eqref{eq:thm4-hyp} automatically forces both $m_k < r_k/2 < N/2$ and $m_j \leq (r_k-1)/2 \leq (N-2)/2$.) If $V = ([1..n]\setminus R)\cup W$ is tight ($\ML(V) = 1/N$), then $(r_k, m_k)$ satisfies the Goddyn-Wong criterion~\eqref{eq:gw}.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction there exists $b \in \{s_k,\dots,m_k s_k - 1\}$ with $\gcd(b, r_k) = 1$, and let $u \in \{1,\dots,r_k-1\}$ satisfy $bu \equiv 1 \pmod{r_k}$. Consider the non-empty open interval
+\[
+J = \left(\frac{u}{r_k} - \frac{s_k}{b r_k N},\;\; \frac{u}{r_k} - \frac{1}{m_k r_k N}\right).
+\]
+We show $\norm{vt} > 1/N$ for every $v \in V$ and every $t = \frac{u}{r_k} - \delta \in J$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item For $v = m_k r_k$: $m_k r_k \delta > \frac{1}{N}$ and $m_k r_k \delta < \frac{m_k s_k}{bN} \leq \frac{m_k}{N} < \frac{1}{2}$ (using $m_k < N/2$), so $\norm{m_k r_k t} > \frac{1}{N}$.
+\item For retained $v \in [1..n]\setminus R$: since $2r_k > n$, $r_k \nmid v$. Write $vu \equiv \rho \pmod{r_k}$ with $1 \leq |\rho| \leq r_k/2$. If $\rho = +1$, then $b + r_k \geq N > n$ forces $v \leq b$, so $0 < \frac{1}{r_k} - v\delta > \frac{1}{r_k} - b\frac{s_k}{br_k N} = \frac{1}{N}$. If $\rho = -1$, then $\frac{1}{N} < \frac{1}{r_k} < \frac{1}{r_k} + v\delta \leq \frac{1}{r_k} + \frac{n}{r_k N} < \frac{2}{r_k} \leq \frac{1}{2}$ (using $r_k \geq 4$). If $|\rho| \geq 2$, the distance from $u/r_k$ to the nearest bad arc of $v$ is at least $\frac{2}{r_k v} - \frac{1}{Nv} = \frac{2N-r_k}{r_k Nv} \geq \frac{N+s_k}{r_k N n} > \frac{1}{r_k N} \geq \frac{s_k}{br_k N} > \delta$.
+\item For other accelerated $w_j = m_j r_j$ ($1 \leq j < k$): let $D_j = r_k - r_j > 0$, so $w_j t = m_j u - \frac{m_j D_j u}{r_k} - w_j\delta$. Write $m_j D_j u \equiv \rho_j \pmod{r_k}$ with $-r_k/2 < \rho_j \leq r_k/2$. Since $r_k - r_j \geq 1$ and $m_k s_k - 1 \geq 1$, \eqref{eq:thm4-hyp} gives $2m_j < r_k$, so $m_j \leq \frac{r_k - 1}{2} \leq \frac{N - 2}{2}$ and hence $w_j\delta < \frac{m_j r_j s_k}{br_k N} < \frac{m_j}{N} \leq \frac{1}{2} - \frac{1}{N}$.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item If $\rho_j = 0$, then $r_k \mid w_j$; by minimality of $m_k$, $w_j \geq m_k r_k$, so $\frac{1}{N} < w_j\delta < \frac{1}{2}$.
+\item If $\rho_j \geq 1$, then $\frac{1}{N} < \frac{1}{r_k} < \frac{\rho_j}{r_k} + w_j\delta < \frac{1}{2} + \bigl(\frac{1}{2} - \frac{1}{N}\bigr) = 1 - \frac{1}{N}$.
+\item If $\rho_j = -c$ with $1 \leq c < r_k/2$, then $w_j t \equiv \frac{c}{r_k} - w_j\delta \pmod 1$. If $\norm{w_j t} \leq 1/N$ for some $\delta \in J$, then $\frac{c}{r_k} - w_j\delta_{\max} \leq \frac{1}{N}$, giving $c \leq \frac{r_k}{N} + \frac{m_j r_j s_k}{bN} < 1 + m_j$, hence $c \leq m_j$. Multiplying $m_j D_j u \equiv -c \pmod{r_k}$ by $b$ yields $r_k \mid (m_j D_j + cb)$, so $r_k \leq m_j D_j + cb \leq m_j((r_k - r_j) + (m_k s_k - 1))$, contradicting~\eqref{eq:thm4-hyp}.
+\end{itemize}
+\end{enumerate}
+Hence $\norm{vt} > 1/N$ for all $v \in V$ and $t \in J$, contradicting $\ML(V) = 1/N$.
+\end{proof}
+
+\subsection{Theorem 5: Top-End-Window Resolution of Zhang Question 5.2 for $k = 2$}
+
+\begin{theorem}[Top-End-Window Resolution of Zhang Q5.2 for $k = 2$]\label{thm:thm5}
+Let $n \geq 6$ ($N = n+1$), let $1 \leq r_1 < r_2 \leq n$ with $s_1 = N - r_1$, $s_2 = N - r_2$, $\Delta = r_2 - r_1 = s_1 - s_2 > 0$, and let $m_1, m_2 \geq 2$ satisfy $m_1 r_1, m_2 r_2 > n$ and $m_1 r_1 \neq m_2 r_2$. Assume the top-end window hypotheses
+\begin{equation}\label{eq:thm5-win}
+m_1(\Delta + m_2 s_2 - 1) < r_2 \qquad \text{and} \qquad (m_1 + m_2)s_1 \leq r_1.
+\end{equation}
+If $V = ([1..n]\setminus\{r_1, r_2\})\cup\{m_1 r_1, m_2 r_2\}$ is tight ($\ML(V) = 1/N$), then \emph{both} $(r_1, m_1)$ and $(r_2, m_2)$ satisfy the Goddyn-Wong criterion~\eqref{eq:gw}.
+\end{theorem}
+
+\begin{remark}[Scope]
+Condition~\eqref{eq:thm5-win} holds automatically for every fixed multiplier cap $M$ and fixed shift cap $S = N - r_1$ once $N$ is sufficiently large. Theorem~\ref{thm:thm5} does \emph{not} resolve Zhang Question~5.2 unconditionally for arbitrary $k \geq 3$ or for small $r_1$ outside~\eqref{eq:thm5-win}, which remain open.
+\end{remark}
+
+\begin{proof}
+Since $(m_1+m_2)s_1 \leq r_1 < r_2$ and $m_1, m_2 \geq 2$, we have $r_2 > r_1 \geq 4s_1 > n/2$, and Theorem~\ref{thm:thm4} forces $(r_2, m_2)$ to satisfy~\eqref{eq:gw}. Let $P_2 = \{p \text{ prime} : p \mid r_2\}$. Then every prime $q \in [s_2, m_2 s_2 - 1]$ lies in $P_2$, and every prime $p \leq m_2$ has a prime power $p^e \in [s_2, m_2 s_2 - 1]$ (take minimal $e$ with $p^e \geq s_2$; then $p^{e-1} < s_2 \implies p^e < ps_2 \leq m_2 s_2$), so $p \in P_2$.
+
+Suppose for contradiction that $B_1 := \{b \in \{s_1,\dots,m_1 s_1 - 1\} : \gcd(b, r_1) = 1\} \neq \emptyset$. Pick any $b \in B_1$ and $u \in \{1,\dots,r_1-1\}$ with $bu \equiv 1 \pmod{r_1}$. As in Theorem~\ref{thm:thm4}, no speed in $V\setminus\{m_2 r_2\}$ touches the open interval $J(b) = \bigl(\frac{u}{r_1} - \frac{s_1}{br_1 N},\, \frac{u}{r_1} - \frac{1}{m_1 r_1 N}\bigr)$. Since consecutive closed bad arcs of $w_2 = m_2 r_2$ are separated by $\frac{N-2}{Nw_2} > 0$, $J(b)$ lies inside a single closed bad arc $\bigl[\frac{q-1/N}{w_2}, \frac{q+1/N}{w_2}\bigr]$. Writing $w_2 u = qr_1 + \rho$, the endpoints of $J(b)$ force
+\[
+-\frac{r_1}{N} + \frac{m_2 r_2 s_1}{bN} \leq \rho \leq \frac{r_1}{N} + \frac{m_2 r_2}{m_1 N} < 1 + \frac{m_2}{m_1}.
+\]
+Thus $\rho \geq 0$. Because $0 < m_2\Delta < m_2 s_1 < r_1$, we have $\rho \neq 0$, so $1 \leq \rho < 1 + m_2/m_1$. Multiplying $\rho \equiv m_2\Delta u \pmod{r_1}$ by $b$ yields $b\rho \equiv m_2\Delta \pmod{r_1}$. Since $0 < m_2\Delta < r_1$ and $0 < b\rho < m_1 s_1(1 + m_2/m_1) = (m_1 + m_2)s_1 \leq r_1$, exact integer equality $b\rho = m_2\Delta$ holds. Substituting $\rho = m_2\Delta/b$ into the left bound gives
+\[
+r_1 b \geq m_2(r_2 s_1 - \Delta N) = m_2\bigl((N-s_2)(s_2+\Delta) - \Delta N\bigr) = m_2 s_2 r_1 \implies b \geq m_2 s_2.
+\]
+Hence every $b \in B_1$ satisfies $b \geq m_2 s_2$, $b \mid m_2\Delta$, and $m_2\Delta/b < 1 + m_2/m_1 \leq 1 + m_2/2$.
+
+Define $g = \prod_{p \in P_2,\, p\mid\Delta} p^{v_p(\Delta)}$ and $P_1^{\mathrm{forb}} = \{p \in P_2 : p \nmid \Delta\}$. Every $p \in P_1^{\mathrm{forb}}$ divides $r_2$ but not $\Delta$, hence $p \nmid r_1 = r_2 - \Delta$. Any $P_1^{\mathrm{forb}}$-smooth integer $x$ satisfies $\gcd(x,\Delta) = 1$; if $x \in [s_1, 2s_1-1] \subseteq [s_1, m_1 s_1-1]$, then $x \in B_1$, forcing $x \geq m_2 s_2$ and $x \mid m_2\Delta$, whence $x \mid m_2$, contradicting $x \geq m_2 s_2 \geq 2m_2$. \emph{Therefore $[s_1, 2s_1 - 1]$ contains no $P_1^{\mathrm{forb}}$-smooth integer.}
+
+Picking $b_0 \in B_1$, we have $\gcd(b_0, g) = 1$, so $g \mid (m_2\Delta/b_0) < 1 + m_2/2$, giving $g \leq \lfloor (m_2+1)/2\rfloor$. Since $2 \in P_2$, if $2 \nmid g$ then $2 \in P_1^{\mathrm{forb}}$ and the unique power $2^f \in [s_1, 2s_1-1]$ yields a contradiction; hence $2 \mid g$ and $m_2 \geq 3$. Furthermore $s_1 > m_2 s_2/2$: otherwise Bertrand's postulate gives a prime $q \in [s_1, 2s_1-1] \subseteq (s_2, m_2 s_2-1] \subset P_2$ with $q \geq s_1 > \Delta \geq g$, so $q \in P_1^{\mathrm{forb}}$, contradiction. Because $b_0 \geq s_1 > \Delta$ and $b_0 \mid m_2\Delta$, we have $\gcd(b_0, m_2) > 1$; any prime factor $q$ of $\gcd(b_0, m_2)$ satisfies $q \leq m_2$ (so $q \in P_2$) and $q \mid b_0$ (so $q \nmid r_1$, hence $q \nmid \Delta$, so $q \in P_1^{\mathrm{forb}}$). Thus $P_1^{\mathrm{forb}} \neq \emptyset$ and $p_0 := \min(P_1^{\mathrm{forb}})$ satisfies $3 \leq p_0 \leq m_2$. Put $P^* = \prod_{q < p_0} q$. Every prime $q < p_0 \leq m_2$ lies in $P_2 \setminus P_1^{\mathrm{forb}}$, so $P^* \mid g \leq \lfloor (m_2+1)/2\rfloor$; in particular $P^* \leq (m_2+1)/2$, and no prime $q > (m_2+1)/(2P^*)$ divides $g/P^*$.
+
+\emph{Finite base cases ($s_2 \leq 50$ and $m_2 \leq 50$).} Note that $P_1^{\mathrm{forb}}$ depends only on $(s_2, m_2)$ and the squarefree radical of $g$. In \texttt{reproduce\_all.py}, exact verification over all $7{,}448$ unique squarefree even supports $g \leq \lfloor(m_2+1)/2\rfloor$ with $s_2 \in [2..50], m_2 \in [3..50]$ finds a sorted subset $y_0 < \dots < y_r$ of $P_1^{\mathrm{forb}}$-smooth integers satisfying $s_{\mathrm{start}} \leq y_0 \leq 2s_{\mathrm{start}}-1$, $y_r \geq p_0 s_{\mathrm{start}}$, and $y_{i+1} \leq 2y_i - 1$ for all $y_i < p_0 s_{\mathrm{start}}$, where $s_{\mathrm{start}} = \lfloor m_2 s_2/2\rfloor + 1$. Scaling by $p_0^k$ tiles every integer $s_1 \geq s_{\mathrm{start}}$, guaranteeing a $P_1^{\mathrm{forb}}$-smooth integer in $[s_1, 2s_1-1]$ ($0$ failures), contradiction.
+
+\emph{Asymptotic cases ($\max(s_2, m_2) > 50$).} Recall Nagura's theorem~\cite{Nagura1952}: every interval $[x, \frac{6}{5}x]$ with $x \geq 25$ contains a prime.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Case I ($s_2 \leq m_2$, so $m_2 \geq 51$).} Since $s_2 \leq m_2$, the sets $[2, m_2]$ and $[s_2, m_2 s_2-1]$ cover all of $[2, m_2 s_2-1]$, so every prime in $[2, m_2 s_2-1]$ belongs to $P_2$. Set $B = m_2 s_2 - 1 \geq 101$ and
+\[
+A = \max\!\left(\left\lfloor \frac{m_2+1}{2P^*}\right\rfloor + 1,\;\; p_0\right) \geq 3.
+\]
+Every prime $q \in [A, B]$ satisfies $q \geq p_0$ (so $q \nmid P^*$) and $q > (m_2+1)/(2P^*)$ (so $q \nmid g/P^*$), hence $q \in P_1^{\mathrm{forb}}$. We verify $p_0 A \leq \frac{2}{3}B$: for $p_0 = 3$ ($P^* = 2$), $A \geq 14 > 3$ and $3(\frac{m_2+1}{4}+1) \leq \frac{2}{3}(2m_2-1)$ for all $m_2 \geq 8$; for $p_0 = 5$ ($P^* = 6$), $A \geq 5$ and $5(\frac{m_2+1}{12}+1) \leq \frac{2}{3}(2m_2-1)$ for all $m_2 \geq 7$; for $p_0 = 7$ ($P^* = 30$), $m_2+1 \geq 2P^* = 60$, so $7(\frac{m_2+1}{60}+1) \leq \frac{2}{3}(2m_2-1)$ and $p_0^2 = 49 < 78 \leq \frac{2}{3}B$; for $p_0 \geq 11$, Bertrand's postulate yields inductively $P^* \geq \max(15p_0, p_0^2)$ (base $2\cdot 3\cdot 5\cdot 7 = 210 \geq \max(165, 121)$; step $p_0' < 2p_0$ gives $p_0 P^* > 4p_0^2 > (p_0')^2$ and $p_0 P^* > 30p_0 > 15p_0'$), so using $m_2+1 \geq 2P^*$ we obtain both $p_0(\frac{m_2+1}{2P^*}+1) \leq \frac{m_2+1}{15} < \frac{2}{3}B$ and $p_0^2 \leq \frac{m_2+1}{2} < \frac{2}{3}B$.
+
+Since $s_1 > \frac{B+1}{2} > \frac{2}{9}B \geq A$, pick $k \geq 0$ with $X := s_1/p_0^k \in [A, p_0 A)$. If $X \leq B/2$, then because $X \geq A \geq 3$, applying Bertrand's postulate to $n_0 = \lceil X\rceil - 1 \geq 2$ yields a prime $q \in [n_0+1, 2n_0-1] \subseteq [X, 2X - 1] \subseteq [A, B]$ (since $2n_0 - 1 = 2(\lceil X\rceil - 1) - 1 < 2X - 1 \leq B - 1$). If $X > B/2$, then $X > 50.5 > 25$ and $\frac{6}{5}X < \frac{6}{5}\cdot\frac{2}{3}B = \frac{4}{5}B < B$, so Nagura's theorem gives a prime $q \in [X, \frac{6}{5}X] \subseteq [A, B]$ (note $\frac{6}{5}X < 2X - 1 \leq 2X - p_0^{-k}$). In both cases $p_0^k q \in [s_1, 2s_1-1]$ is $P_1^{\mathrm{forb}}$-smooth, contradiction.
+
+\item \emph{Case II ($s_2 > m_2$, so $s_2 \geq 51$).} Set $A = s_2 \geq 51$ and $B = m_2 s_2 - 1$. Every prime $q \in [A, B]$ lies in $P_2$ and satisfies $q \geq s_2 > m_2 > g$, so $q \in P_1^{\mathrm{forb}}$. Since $s_1 > \frac{m_2 s_2}{2} > s_2 = A$, pick $k \geq 0$ with $X := s_1/p_0^k \in [A, p_0 A)$. If $X \leq \frac{p_0}{\sqrt{2}}A$, then $X \geq 51 > 25$ and $\frac{6}{5}X \leq \frac{6}{5\sqrt{2}}m_2 s_2 < 0.85 m_2 s_2 < B$ (as $m_2 s_2 \geq 153$), so Nagura's theorem gives a prime $q \in [X, \frac{6}{5}X] \subseteq [A, B]$, whence $p_0^k q \in [s_1, 2s_1-1]$. If $X > \frac{p_0}{\sqrt{2}}A$, then $\frac{2X - p_0^{-k}}{p_0} > \sqrt{2}A - \frac{1}{p_0} > \frac{6}{5}A$ (as $A \geq 51$), so Nagura's theorem gives a prime $q \in [A, \frac{6}{5}A] \subseteq [A, (2s_1-1)/p_0^{k+1}]$, whence $p_0^{k+1}q \in [s_1, 2s_1-1]$. Contradiction in every case. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Theorem 6: Sharp $\frac{1}{2}n\ln n$ Height Envelope on $\mathcal{T}_1(n)\cup\mathcal{T}_{\mathrm{gw}}(n)$}
+
+\begin{theorem}[Sharp $\frac{1}{2}n\ln n$ Envelope and Lower Bound for Zhang Q5.4]\label{thm:thm6}
+Let $\mathcal{T}_1(n)$ be the set of all tight single-speed modifications $([1..n]\setminus\{r\})\cup\{w\}$ ($w > n$), and let $\mathcal{T}_{\mathrm{gw}}(n)$ be the set of all tight accelerated baselines whose replaced runners $(r_i, m_i)$ all satisfy~\eqref{eq:gw}. (By Theorem~\ref{thm:thm3}, $\mathcal{T}_1(n) \subseteq \mathcal{T}_{\mathrm{gw}}(n)$ for all $n \geq 6$, and by Theorem~\ref{thm:thm5}, $\mathcal{T}_{\mathrm{gw}}(n)$ contains every top-end tight $2$-speed accelerated baseline.) Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{(Explicit bound for all $n \geq 6$):} Every $V \in \mathcal{T}_1(n) \cup \mathcal{T}_{\mathrm{gw}}(n)$ satisfies
+\[
+\max V < n\ln n,
+\]
+with global maximum ratio $\frac{\max V}{n\ln n} = \frac{1050}{211\ln 211} \approx 0.92983$ attained at $(n, r, w) = (211, 210, 1050)$ ($m = 5$). (For $n = 6$, $\mathcal{T}_1(6) = \mathcal{T}_{\mathrm{gw}}(6) = \emptyset$.)
+\item \textbf{(Exact asymptotic constant $\frac{1}{2}$):}
+\[
+\limsup_{n\to\infty} \frac{\max_{V\in\mathcal{T}_1(n)} \max V}{n\ln n} = \frac{1}{2}.
+\]
+In particular, any universal height bound $B(n)$ with $\max V \leq B(n)$ for all tight $n$-speed sets (Zhang Question~5.4~\cite{Zhang2026}) must satisfy $\limsup_{n\to\infty} B(n)/(n\ln n) \geq \frac{1}{2}$, sharpening Zhang's Proposition~1.9 (which ruled out $B(n) = 2N$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope]
+Theorem~\ref{thm:thm6} establishes the exact envelope on $\mathcal{T}_1(n)\cup\mathcal{T}_{\mathrm{gw}}(n)$ and the unconditional $\frac{1}{2}n\ln n$ lower bound on any $B(n)$. Whether arbitrary non-accelerated tight sets also obey $\max V \leq O(n\ln n)$ remains open.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_thm6_envelope.pdf}
+\caption{Normalized maximum speed $\max V/(n\ln n)$ across minimal Goddyn-Wong pairs $(s, m, r_{\min})$ ($n = r_{\min} + s - 1$), highlighting the primorial ridge $n = P_k + 1$ approaching $\frac{1}{2}$, Zhang's Proposition~1.9 example $(n=31, w=90)$, and the global maximum $1050/(211\ln 211) \approx 0.92983$ at $n = 211$.}
+\label{fig:thm6}
+\end{figure}
+
+\begin{proof}
+\emph{Lower bound ($\geq \frac{1}{2}$).} For $k \geq 2$, let $P_k = \prod_{i=1}^k p_i$ be the $k$-th primorial, set $n = P_k + 1$, $r = P_k$ ($s = 2$), and $m = (p_{k+1}-1)/2$. Since $c_1(P_k) = p_{k+1}$ is odd, Theorem~\ref{thm:thm1} (Regime~1) implies $V_{n,m} \in \mathcal{T}_1(n)$ with $\max V_{n,m} = \frac{p_{k+1}-1}{2}(n-1)$. By the Prime Number Theorem, $\ln n = \vartheta(p_k) + o(1) = (1+o(1))p_k = (1+o(1))p_{k+1}$, where $\vartheta(x) = \sum_{p\leq x}\ln p$ is Chebyshev's first function, yielding $\frac{\max V_{n,m}}{n\ln n} = \frac{1}{2} + o(1)$.
+
+\emph{Upper bounds.} Let $(r, m)$ satisfy~\eqref{eq:gw} with $m \geq 2$ and $s = n + 1 - r$. Note $s \geq 2$ (since $b = 1 \in [1, m-1]$ violates $\gcd(r, b) > 1$ when $s = 1$). Every prime $p \leq m$ has a prime power $p^e \in [s, ms-1]$, and every prime $q \in [s, ms-1]$ divides $r$. For $n = 6$, checking $s \in \{2,3\}$ shows no $(r,m)$ satisfies~\eqref{eq:gw}, so $\mathcal{T}_{\mathrm{gw}}(6) = \emptyset$.
+
+\emph{Asymptotic bound ($\leq \frac{1}{2} + o(1)$).} If $s = 2$, every prime $p \leq 2m-1$ divides $r$, so $\ln n > \ln r \geq \vartheta(2m-1) = (2+o(1))m$, giving $m \leq (\frac{1}{2}+o(1))\ln n$. If $s \geq 3$ and $m \geq 5$, pick $X_0$ by the Prime Number Theorem so that $0.95x \leq \vartheta(x) \leq 1.05x$ for all $x \geq X_0$. Whenever $s > X_0$, $\ln n > \vartheta(ms-1) - \vartheta(s-1) \geq (0.95m - 1.05)s - 0.95 \geq 2.85m - 4.10 > 2m$; whenever $s \leq X_0$ and $ms - 1 \geq X_0$, $\ln n > 0.95(ms-1) - \vartheta(X_0) \geq (2.85 - o(1))m > 2m$. (For $m \leq 4$, $mr < 4n = o(n\ln n)$.) Thus $\max V < mr < mn \leq (\frac{1}{2}+o(1))n\ln n$ uniformly over all $s \geq 2$.
+
+\emph{Explicit bound ($\max V < n\ln n$ for all $n \geq 6$).} Recall two explicit bounds from Rosser-Schoenfeld~\cite{RosserSchoenfeld1962}. Theorem~9~(3.32) gives $\vartheta(x) < 1.01624\,x$ for all $x > 0$, and Theorem~10 gives $\vartheta(x) > 0.84\,x$ for all $x \geq 101$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item If $ms - 1 \geq 101$ and $s \leq m$: every prime $p \leq ms-1$ divides $r$, so $\ln n > \vartheta(ms-1) > 0.84(ms-1) \geq 0.84(2m-1) > m$ for all $m \geq 2$.
+\item If $ms - 1 \geq 101$ and $s > m$ (so $s \geq m+1$): $\ln n > \vartheta(ms-1) - \vartheta(s-1) > 0.84(ms-1) - 1.01624(s-1) = (0.84m - 1.01624)s + 0.17624$. For $m \geq 3$, $0.84m - 1.01624 > 0.501m$ (at $m=3$: $1.50376 > 1.503$), so $(0.84m - 1.01624)s > 0.501m(m+1) > m$; for $m = 2$, $s \geq 51$, so $0.66376s + 0.17624 > 34 > 2$.
+\item If $ms - 1 < 101$: zero-float verification in \texttt{reproduce\_all.py} over all $481$ pairs $(s \geq 2, m \geq 2)$ with $ms \leq 150$ compares $n_{\min} = r_{\min}(s,m) + s - 1$ against a certified rational upper bound on $e^m$ (where $r_{\min}(s,m) = \prod_{p:\exists p^e\in[s,ms-1]} p$). Every pair except $(s,m) = (2,2)$ satisfies $n_{\min} > e^m$, hence $mr < mn < n\ln n$ for all multiples $r = k r_{\min}$. For the sole exception $(s,m) = (2,2)$ ($r = 6k, n = 6k+1$): $k = 1$ gives $n = 7, w = 12$ with $e^{12} < 7^7$ (i.e.\ $12/(7\ln 7) \approx 0.88097 < 1$), while $k \geq 2$ gives $n \geq 13 > e^2$. Exact integer-power comparisons over all $481$ pairs confirm the global maximum ratio $1050/(211\ln 211) \approx 0.92983$ at $(s,m,r,n) = (2,5,210,211)$ (Figure~\ref{fig:thm6}). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Exact Multi-Speed Exclusions (Zhang Questions 5.2 and 5.3)}
+
+All multi-speed exclusion searches use exact signed \texttt{\_\_int128} rational cross-products and 640-bit candidate masks with zero floating-point arithmetic, compiled with OpenMP across 16 cores.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Zero-float multi-speed exclusions toward Zhang Open Questions~5.2 and~5.3 (C++20 reference solvers \texttt{c7\_zhang\_q52\_deep\_hunt.cpp} and \texttt{c5\_zhang\_q53\_5speed\_and\_3speed\_blr.cpp} in \texttt{src/}).}
+\label{tab:exclusions}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Search & Range & Tested / Tasks & Tight Hits & Violations / Non-Accel & Time \\
+\midrule
+Q5.2, $2$-speed accel. & $N = 7\text{-}250$, mult $\leq 8$ & $72{,}024{,}902$ & $1$ (valid)$^*$ & $0$ violations & $4.70$s \\
+Q5.2, $3$-speed accel. & $N = 7\text{-}65$, mult $\leq 5$ & $13{,}485{,}254$ & $0$ & $0$ violations & $0.43$s \\
+\midrule
+Q5.3, $2$-speed tight & $n = 7\text{-}42$, $w \leq 14n$ & $12{,}306$ tasks & $1$ & $1$ ($U_3$ unique) & $0.08$s \\
+Q5.3, $3$-speed tight & $n = 7\text{-}28$, $w \leq 10n$ & $23{,}716$ tasks & $0$ & $0$ non-accel. & $0.08$s \\
+Q5.3, $4$-speed tight & $n = 7\text{-}18$, $w \leq 6n$ & $11{,}607$ tasks & $0$ & $0$ non-accel. & $0.02$s \\
+Q5.3, $5$-speed tight & $n = 7\text{-}14$, $w \leq 4n$ & $4{,}998$ tasks & $0$ & $0$ non-accel. & $0.01$s \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\footnotesize{$^*$Unique valid Goddyn-Wong pair in range: $N = 74$, $R = \{70, 72\} \mapsto W = \{140, 144\}$.}
+\end{table}
+
+Table~\ref{tab:exclusions} shows our Q5.2 scan covers $3.1\times$ Zhang's runner limit for pairs plus the first systematic $3$-speed scan ($85.51$M baselines, $0$ violations). For Q5.3, our exact uncovered-arc sweep covers $3.5\times$ Zhang's inserted-speed bound for $2$-speed modifications ($U_3 = \{1,4,5,6,7,11,13\}$ uniquely recovered), with zero tight modifications (accelerated or non-accelerated) across $3$-, $4$-, and $5$-speed modifications. Non-multiple $2$-speed scans ($n = 8\text{-}20, w \leq 4n$) found $4$ non-accelerated barely-lonely sets. Non-multiple $3$-speed scans ($n = 8\text{-}18, w \leq 4n$) found $14$ more; all $20$ combined hits are dual-verified in \texttt{data/verified\_blr\_dataset.json}.
+
+\section{Unbroken 14-Dimension Exact Census ($n = 8\text{-}21$)}
+
+To extend exhaustive primitive barely-lonely runner enumeration beyond $n = 8, H \leq 256$~\cite{Yi2026}, we built a zero-float exact bitset hitting-set solver (\texttt{c1\_blr\_exact\_census.cpp} and the 512-clause transposed-bitmap solver \texttt{c9\_n8\_past320\_and\_n21.cpp} in \texttt{src/}). The solver combines minimum-remaining-values clause branching, disjoint-clause packing lower bounds, and exact \texttt{int64\_t} open-interval sweep-line checks. Before expanding the search range, every run verified full recovery of known published sets ($E_7$: $27/27$, $E_8$: $17/17$). Every discovered set was independently re-verified with zero floats by \texttt{verify\_blr\_independent.py} using both opposite-slope breakpoint enumeration and open-interval sweep-line upper-bound certification.
+
+Table~\ref{tab:census} and Figure~\ref{fig:census} summarize the unbroken 14-dimension census ($331{,}964{,}164{,}632$ exact search nodes total). For $n = 8$ we certify $H \in [257, 321]$ ($+65$ / $+25.4\%$ beyond~\cite{Yi2026}), finding exactly the $24$ family members $U_i \cup \{8s\}$ ($8s \in \{264, 272, 280, 288, 296, 304, 312, 320\}$) and zero new sporadic octuples in $[81, 321]$. Across $n = 9\text{-}21$ ($10$ to $22$ runners), we discover $99$ trivial sets $[1..n-1]\cup\{kn\}$ ($k \geq 2$) and exactly $45$ non-trivial barely-lonely sets:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{Tight sets:} For $n \in \{8,9,10,11,12,14,15,16,17,18,20,21\}$, $[1..n]$ is the unique primitive tight set up to the certified bound $H$. For $n = 13$ and $n = 19$, there is exactly one additional tight set: $E_{13}$\#2 $= V_{13,2}$ ($\ML = 1/14$) and $E_{19}$\#1 $= V_{19,2}$ ($\ML = 1/20$), both from Theorem~\ref{thm:thm1} (Regime~1, $c_1(n-1)=5$).
+\item \textbf{Non-unit spectral gaps:} Exactly two sets exhibit spectral gap $g = q - np > 1$: $E_{13}$\#4 $= V_{13,3}$ ($\ML = 3/41$, $g = 2$) and $E_{19}$\#2 $= V_{19,3}$ ($\ML = 3/59$, $g = 2$), both predicted by Theorem~\ref{thm:thm1} (Regime~2).
+\item \textbf{Distinct Schur triples (Conjecture~1.20 of~\cite{Yi2026}):} Every single set among the $45$ new non-trivial sets, $99$ trivial sets, $24$ new $n=8$ family sets, and $17$ published $E_8$ sporadic sets contains three \emph{distinct} elements $a < b < c$ with $a + b = c$ ($0$ counterexamples).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\caption{Unbroken 14-dimension zero-float exact census ($n = 8\text{-}21$, $9$ to $22$ runners; $3.32 \times 10^{11}$ nodes total).}
+\label{tab:census}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$n$ & Runners & Certified $H$ & Nodes & Fam./Triv. & Non-Triv. & Notable Hits / Tight Uniqueness \\
+\midrule
+$8$  & $9$  & $257\text{-}321$ & $212{,}872{,}697{,}783$ & $24$ & $0$ & $+65$ past~\cite{Yi2026}; $[1..8]$ unique tight \\
+$9$  & $10$ & $9\text{-}200$   & $67{,}618{,}678{,}989$  & $22$ & $7$ & $1$-free $E_9$\#2; Thm.~\ref{thm:thm2} $E_9$\#5 \\
+$10$ & $11$ & $10\text{-}138$  & $17{,}009{,}602{,}950$  & $13$ & $3$ & $1$-free $E_{10}$\#1; Thm.~\ref{thm:thm2} $E_{10}$\#3 \\
+$11$ & $12$ & $11\text{-}120$  & $13{,}426{,}803{,}451$  & $10$ & $2$ & $[1..11]$ unique tight \\
+$12$ & $13$ & $12\text{-}99$   & $1{,}493{,}374{,}303$   & $8$  & $2$ & $2$-speed $E_{12}$\#1; Thm.~\ref{thm:thm2} $E_{12}$\#2 \\
+$13$ & $14$ & $13\text{-}94$   & $997{,}406{,}524$       & $7$  & $9$ & Tight $V_{13,2}$; gap-$2$ $V_{13,3}$; $E_{13}$\#8 \\
+$14$ & $15$ & $14\text{-}95$   & $1{,}708{,}603{,}586$   & $6$  & $9$ & Thm.~\ref{thm:thm2} $E_{14}$\#7,\#8; $3$-spd $E_{14}$\#4 \\
+$15$ & $16$ & $15\text{-}101$  & $5{,}620{,}183{,}392$   & $6$  & $2$ & Thm.~\ref{thm:thm1} $E_{15}$\#1; Thm.~\ref{thm:thm2} $E_{15}$\#2 \\
+$16$ & $17$ & $16\text{-}95$   & $1{,}839{,}529{,}552$   & $5$  & $1$ & Thm.~\ref{thm:thm2} $E_{16}$\#1 ($W_{15}\cup\{48\}$) \\
+$17$ & $18$ & $17\text{-}95$   & $1{,}661{,}104{,}008$   & $5$  & $1$ & Thm.~\ref{thm:thm1} $E_{17}$\#1 ($V_{17,2}$) \\
+$18$ & $19$ & $18\text{-}94$   & $2{,}113{,}824{,}024$   & $5$  & $1$ & Thm.~\ref{thm:thm2} $E_{18}$\#1 ($W_{17}\cup\{54\}$) \\
+$19$ & $20$ & $19\text{-}91$   & $1{,}826{,}398{,}169$   & $4$  & $3$ & Tight $V_{19,2}$; gap-$2$ $V_{19,3}$; $V_{19,4}$ \\
+$20$ & $21$ & $20\text{-}89$   & $2{,}134{,}390{,}675$   & $4$  & $4$ & $W_{19}\cup\{40,60,80\}$; $E_{20}$\#1 \\
+$21$ & $22$ & $21\text{-}85$   & $1{,}641{,}567{,}226$   & $4$  & $1$ & Thm.~\ref{thm:thm1} $E_{21}$\#1 ($V_{21,2}$) \\
+\midrule
+Total & $9\text{-}22$ & - & $331{,}964{,}164{,}632$ & $123$ & $45$ & $0$ Schur-free; $0$ verification errors \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_census_coverage.pdf}
+\caption{(a) Certified exact exhaustive ceiling $H$ across $n = 8\text{-}21$ ($N = 9\text{-}22$ runners), highlighting the $+65$ ($+25.4\%$) extension past~\cite{Yi2026} at $n = 8$. (b) Counts of the $45$ newly discovered non-trivial barely-lonely sets $E_n$ across $n = 9\text{-}21$.}
+\label{fig:census}
+\end{figure}
+
+Table~\ref{tab:e9-e21} lists all $45$ newly discovered non-trivial barely-lonely sets across $n = 9\text{-}21$ with their exact $\ML(V)$, spectral gap $g$, attaining rational witness $t^*$, distinct Schur triple, and structural classification.
+
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{4.8cm}rccl>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\caption{All $45$ non-trivial primitive barely-lonely sets discovered in the exact censuses for $n = 9\text{-}21$ (ordered by $(H, V)$ within each $n$). Notation $[a..b]$ denotes consecutive integers.}
+\label{tab:e9-e21}\\
+\toprule
+ID & Speed Set $V$ & $\ML(V)$ & $g$ & $t^*$ & Schur & Classification \\
+\midrule
+\endfirsthead
+\toprule
+ID & Speed Set $V$ & $\ML(V)$ & $g$ & $t^*$ & Schur & Classification \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$E_{9}$\#1  & $\{[1..7],9,16\}$ & $2/19$ & $1$ & $7/19$ & $(1,2,3)$ & Thm.~\ref{thm:thm1}: $V_{9,2}$ \\
+$E_{9}$\#2  & $\{2,5,6,8,9,11,13,14,17\}$ & $2/19$ & $1$ & $1/19$ & $(2,6,8)$ & $1$-free, $k=4$ mod \\
+$E_{9}$\#3  & $\{1,2,3,5,7,8,11,13,18\}$ & $2/19$ & $1$ & $2/19$ & $(1,2,3)$ & $3$-spd: $\{4,6,9\}\!\to\!\{11,13,18\}$ \\
+$E_{9}$\#4  & $\{1,2,3,[5..9],30\}$ & $4/37$ & $1$ & $10/37$ & $(1,2,3)$ & Thm.~\ref{thm:thm3}: $r=4,w=30$ \\
+$E_{9}$\#5  & $\{[1..5],7,8,12,45\}$ & $5/46$ & $1$ & $5/46$ & $(1,2,3)$ & Thm.~\ref{thm:thm2}: $(k,d,c_1,a)=(2,3,5,1)$ \\
+$E_{9}$\#6  & $\{1,2,[5..8],11,13,54\}$ & $6/55$ & $1$ & $6/55$ & $(1,5,6)$ & $3$-spd: $\{3,4,9\}\!\to\!\{11,13,54\}$ \\
+$E_{9}$\#7  & $\{1,[5..8],11,13,19,54\}$ & $8/73$ & $1$ & $35/73$ & $(1,5,6)$ & $k=4$ mod \\
+\midrule
+$E_{10}$\#1 & $\{2,6,[8..11],13,14,17,19\}$ & $3/31$ & $1$ & $2/31$ & $(2,6,8)$ & $1$-free, $k=5$ mod \\
+$E_{10}$\#2 & $\{1,[5..8],11,13,19,20,27\}$ & $3/31$ & $1$ & $11/31$ & $(1,5,6)$ & $k=5$ mod \\
+$E_{10}$\#3 & $\{[1..7],9,16,30\}$ & $3/31$ & $1$ & $3/31$ & $(1,2,3)$ & Thm.~\ref{thm:thm2}: $W_9\cup\{30\}$ \\
+\midrule
+$E_{11}$\#1 & $\{1,4,6,7,[9..11],13,16,17,19\}$ & $2/23$ & $1$ & $3/23$ & $(1,6,7)$ & $k=4$ mod \\
+$E_{11}$\#2 & $\{[1..9],11,20\}$ & $2/23$ & $1$ & $7/23$ & $(1,2,3)$ & Thm.~\ref{thm:thm1}: $V_{11,2}$ \\
+\midrule
+$E_{12}$\#1 & $\{1,2,3,5,[7..12],17,19\}$ & $2/25$ & $1$ & $6/25$ & $(1,2,3)$ & $2$-spd: $\{4,6\}\!\to\!\{17,19\}$ \\
+$E_{12}$\#2 & $\{[1..9],11,20,36\}$ & $3/37$ & $1$ & $3/37$ & $(1,2,3)$ & Thm.~\ref{thm:thm2}: $W_{11}\cup\{36\}$ \\
+\midrule
+$E_{13}$\#1 & $\{[1..9],[11..13],20\}$ & $2/27$ & $1$ & $8/27$ & $(1,2,3)$ & $1$-accel: $10\!\to\!20$ \\
+$E_{13}$\#2 & $\{[1..11],13,24\}$ & $1/14$ & $1$ & $1/14$ & $(1,2,3)$ & Thm.~\ref{thm:thm1} \textbf{tight}: $V_{13,2}$ \\
+$E_{13}$\#3 & $\{[1..9],11,13,20,24\}$ & $2/27$ & $1$ & $8/27$ & $(1,2,3)$ & $2$-spd: $\{10,12\}\!\to\!\{20,24\}$ \\
+$E_{13}$\#4 & $\{[1..11],13,36\}$ & $3/41$ & $\mathbf{2}$ & $17/41$ & $(1,2,3)$ & Thm.~\ref{thm:thm1} \textbf{gap-2}: $V_{13,3}$ \\
+$E_{13}$\#5 & $\{[1..9],11,13,20,36\}$ & $2/27$ & $1$ & $8/27$ & $(1,2,3)$ & $2$-spd: $\{10,12\}\!\to\!\{20,36\}$ \\
+$E_{13}$\#6 & $\{[1..11],13,48\}$ & $4/53$ & $1$ & $22/53$ & $(1,2,3)$ & Thm.~\ref{thm:thm1}: $V_{13,4}$ \\
+$E_{13}$\#7 & $\{[1..9],11,13,20,48\}$ & $4/53$ & $1$ & $22/53$ & $(1,2,3)$ & $2$-spd: $\{10,12\}\!\to\!\{20,48\}$ \\
+$E_{13}$\#8 & $\{[1..5],[7..13],69\}$ & $3/40$ & $1$ & $7/40$ & $(1,2,3)$ & Thm.~\ref{thm:thm3}: $r=6,w=69$ \\
+$E_{13}$\#9 & $\{[1..5],7,8,9,[11..13],20,69\}$ & $3/40$ & $1$ & $7/40$ & $(1,2,3)$ & $2$-spd: $\{6,10\}\!\to\!\{20,69\}$ \\
+\midrule
+$E_{14}$\#1 & $\{[1..11],13,14,24\}$ & $2/29$ & $1$ & $12/29$ & $(1,2,3)$ & $1$-accel: $12\!\to\!24$ \\
+$E_{14}$\#2 & $\{[1..11],13,24,28\}$ & $2/29$ & $1$ & $2/29$ & $(1,2,3)$ & $V_{13,2}\cup\{28\}$ \\
+$E_{14}$\#3 & $\{[1..11],13,24,42\}$ & $3/43$ & $1$ & $3/43$ & $(1,2,3)$ & $V_{13,2}\cup\{42\}$ \\
+$E_{14}$\#4 & $\{1,[3..5],[7..13],17,25,42\}$ & $3/43$ & $1$ & $3/43$ & $(1,3,4)$ & $3$-spd: $\{2,6,14\}\!\to\!\{17,25,42\}$ \\
+$E_{14}$\#5 & $\{1,[3..5],[7..9],[11..13],17,20,25,42\}$ & $3/43$ & $1$ & $3/43$ & $(1,3,4)$ & $k=4$ mod ($10\!\to\!20$ on \#4) \\
+$E_{14}$\#6 & $\{[1..11],13,24,56\}$ & $4/57$ & $1$ & $4/57$ & $(1,2,3)$ & $V_{13,2}\cup\{56\}$ \\
+$E_{14}$\#7 & $\{[1..11],13,24,70\}$ & $5/71$ & $1$ & $5/71$ & $(1,2,3)$ & Thm.~\ref{thm:thm2}: $(k,d,c_1,a)=(2,2,5,1)$ \\
+$E_{14}$\#8 & $\{[1..11],13,36,70\}$ & $5/71$ & $1$ & $5/71$ & $(1,2,3)$ & Thm.~\ref{thm:thm2}: $(k,d,c_1,a)=(3,2,5,1)$ \\
+$E_{14}$\#9 & $\{[1..11],13,24,84\}$ & $6/85$ & $1$ & $6/85$ & $(1,2,3)$ & $V_{13,2}\cup\{84\}$ \\
+\midrule
+$E_{15}$\#1 & $\{[1..13],15,28\}$ & $2/31$ & $1$ & $11/31$ & $(1,2,3)$ & Thm.~\ref{thm:thm1}: $V_{15,2}$ \\
+$E_{15}$\#2 & $\{[1..11],13,14,24,75\}$ & $5/76$ & $1$ & $5/76$ & $(1,2,3)$ & Thm.~\ref{thm:thm2}: $(k,d,c_1,a)=(2,3,5,1)$ \\
+\midrule
+$E_{16}$\#1 & $\{[1..13],15,28,48\}$ & $3/49$ & $1$ & $3/49$ & $(1,2,3)$ & Thm.~\ref{thm:thm2}: $W_{15}\cup\{48\}$ \\
+\midrule
+$E_{17}$\#1 & $\{[1..15],17,32\}$ & $2/35$ & $1$ & $11/35$ & $(1,2,3)$ & Thm.~\ref{thm:thm1}: $V_{17,2}$ \\
+\midrule
+$E_{18}$\#1 & $\{[1..15],17,32,54\}$ & $3/55$ & $1$ & $3/55$ & $(1,2,3)$ & Thm.~\ref{thm:thm2}: $W_{17}\cup\{54\}$ \\
+\midrule
+$E_{19}$\#1 & $\{[1..17],19,36\}$ & $1/20$ & $1$ & $1/20$ & $(1,2,3)$ & Thm.~\ref{thm:thm1} \textbf{tight}: $V_{19,2}$ \\
+$E_{19}$\#2 & $\{[1..17],19,54\}$ & $3/59$ & $\mathbf{2}$ & $23/59$ & $(1,2,3)$ & Thm.~\ref{thm:thm1} \textbf{gap-2}: $V_{19,3}$ \\
+$E_{19}$\#3 & $\{[1..17],19,72\}$ & $4/77$ & $1$ & $30/77$ & $(1,2,3)$ & Thm.~\ref{thm:thm1}: $V_{19,4}$ \\
+\midrule
+$E_{20}$\#1 & $\{[1..17],19,20,36\}$ & $2/41$ & $1$ & $16/41$ & $(1,2,3)$ & $1$-accel: $18\!\to\!36$ \\
+$E_{20}$\#2 & $\{[1..17],19,36,40\}$ & $2/41$ & $1$ & $2/41$ & $(1,2,3)$ & $V_{19,2}\cup\{40\}$ \\
+$E_{20}$\#3 & $\{[1..17],19,36,60\}$ & $3/61$ & $1$ & $3/61$ & $(1,2,3)$ & $V_{19,2}\cup\{60\}$ \\
+$E_{20}$\#4 & $\{[1..17],19,36,80\}$ & $4/81$ & $1$ & $4/81$ & $(1,2,3)$ & $V_{19,2}\cup\{80\}$ \\
+\midrule
+$E_{21}$\#1 & $\{[1..19],21,40\}$ & $2/43$ & $1$ & $15/43$ & $(1,2,3)$ & Thm.~\ref{thm:thm1}: $V_{21,2}$ \\
+\end{longtable}
+}
+
+\section{Reproducibility and Zero-Float Verification}
+
+The accompanying bundle (\texttt{reproduce\_all.py}, \texttt{data/verified\_blr\_dataset.json}, and C++20 reference solvers in \texttt{src/}) independently re-verifies every theorem, witness, sharp boundary failure, and census set using pure Python \texttt{Fraction} and integer arithmetic. Executing \texttt{python3 reproduce\_all.py} completes all $8$ verification suites in under $20$ seconds with $0$ errors (summarized in Table~\ref{tab:verify}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Zero-float verification summary recorded in \texttt{data/theorem\_verification\_summary.json} ($0$ errors across all suites; total wall time $19.21$\,s on Python~3.12).}
+\label{tab:verify}
+\begin{tabular}{@{}lrp{6.6cm}@{}}
+\toprule
+Verification Suite & Errors & Scope Verified Exact \\
+\midrule
+Published benchmarks & $0$ & $9/9$ sets from~\cite{Zhang2026,Yi2026} (incl.\ $n=31, w=90$) \\
+Theorem~\ref{thm:thm1} & $0$ & $194/194$ non-vacuous pairs ($44$ tight, $150$ barely lonely, $n=5\text{-}215$, max gap $5$); even-$n$ vacuity $n=6\text{-}40$; $u^*$ check at $n=5$ \\
+Theorem~\ref{thm:thm2} & $0$ & $421/421$ tuples ($n\leq 216$); even-$n$ $6\text{-}200$ ($98$); $3\bmod 6$ $9\text{-}195$ ($32$); $E_8$ \#1,\#2; $19/19$ sharp boundary failures \\
+Theorem~\ref{thm:thm3} & $0$ & Unbounded $n=4\text{-}13$ ($w \leq 87$): exact $12$ barely lonely / $2$ tight; $468{,}820$ analytic $(u,\pm)$ checks ($n=14\text{-}210$) \\
+Theorem~\ref{thm:thm4} & $0$ & $166/166$ multi-speed open-interval $J$ audits ($k=2,3,4$, $n \leq 211$) \\
+Theorem~\ref{thm:thm5} & $0$ & $7{,}448/7{,}448$ unique squarefree even $g$ supports ($s_2\in[2..50], m_2\in[3..50]$) via $p_0$-tiling; $45/45$ Case~I prime $p_0$ margins \\
+Theorem~\ref{thm:thm6} & $0$ & $481/481$ pairs $ms\leq 150$ via rational $e^m$ bound; sole exception $(2,2)$; zero-float peak proof at $(211,210,1050)$ \\
+Census dataset & $0$ & $45$ new $E_9\text{-}E_{21}$, $99$ trivial, $24$ $n=8$ ($H\in[257,321]$), $17$ $E_8$ ref., $20$ non-mult.\ hits; $0$ distinct Schur-free sets \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Remaining Open Problems}
+
+Four sharply delineated problems remain open:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Zhang Q5.2 outside the top-end window:} Remove condition~\eqref{eq:thm5-win} in Theorem~\ref{thm:thm5} to decide whether every tight $k$-speed accelerated baseline ($k = 2$ with small $r_1$, and arbitrary $k \geq 3$) must satisfy the Goddyn-Wong criterion~\eqref{eq:gw}.
+\item \textbf{Zhang Q5.3 globally:} Determine whether $U_3 = \{1,4,5,6,7,11,13\}$ is the unique primitive tight set that is not an accelerated baseline for all $n \geq 7$ and all heights.
+\item \textbf{Zhang Q5.4 for non-accelerated tight sets:} Establish an explicit upper bound $B(n)$ on $\max V$ for arbitrary tight $n$-speed sets (necessarily satisfying $\limsup B(n)/(n\ln n) \geq 1/2$ by Theorem~\ref{thm:thm6}).
+\item \textbf{Distinct Schur triples (Conjecture~1.20 of~\cite{Yi2026}):} Prove or refute that every barely-lonely $n$-speed set ($n \geq 4$) contains distinct elements $a < b < c$ with $a + b = c$ (now verified for $n \leq 7$ unconditionally, $n = 8$ to $H \leq 321$, and $n = 9\text{-}21$ to the bounds in Table~\ref{tab:census}).
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Barajas2008}
+J.~Barajas and O.~Serra, \emph{The lonely runner with seven runners}, Electron.\ J.\ Combin.\ \textbf{15} (2008), \#R48.
+
+\bibitem{Bienia1998}
+W.~Bienia, L.~Goddyn, P.~Gvozdjak, A.~Seb\H{o}, and M.~Tarsi, \emph{Flows, view obstructions, and the lonely runner}, J.\ Combin.\ Theory Ser.\ B \textbf{72} (1998), 1-9.
+
+\bibitem{Bohman2001}
+T.~Bohman, R.~Holzman, and D.~Kleitman, \emph{Six lonely runners}, Electron.\ J.\ Combin.\ \textbf{8} (2001), no.~2, \#R3.
+
+\bibitem{Cusick1973}
+T.~W.~Cusick, \emph{View-obstruction problems}, Aequationes Math.\ \textbf{9} (1973), 165-170.
+
+\bibitem{GiriKravitz2026}
+V.~Giri and N.~Kravitz, \emph{The structure of Lonely Runner spectra}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{180} (2026), 343-361, \texttt{arXiv:2304.01462}.
+
+\bibitem{GoddynWong2006}
+L.~Goddyn and E.~B.~Wong, \emph{Tight instances of the lonely runner}, Integers \textbf{6} (2006), \#A38.
+
+\bibitem{Kravitz2021}
+N.~Kravitz, \emph{Barely lonely runners and very lonely runners: a refined approach to the Lonely Runner Problem}, Combinatorial Theory \textbf{1} (2021), Paper~17.
+
+\bibitem{Nagura1952}
+J.~Nagura, \emph{On the interval containing at least one prime number}, Proc.\ Japan Acad.\ \textbf{28} (1952), no.~4, 177-181.
+
+\bibitem{PerarnauSerra2025}
+G.~Perarnau and O.~Serra, \emph{The Lonely Runner Conjecture turns 60}, Comput.\ Sci.\ Rev.\ \textbf{58} (2025), 100798, \texttt{arXiv:2409.20160}.
+
+\bibitem{Rosenfeld2025}
+M.~Rosenfeld, \emph{The lonely runner conjecture holds for eight runners}, \texttt{arXiv:2509.14111} (2025).
+
+\bibitem{RosserSchoenfeld1962}
+J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ \textbf{6} (1962), 64-94.
+
+\bibitem{Sungkawichai2026}
+T.~Sungkawichai and T.~Trakulthongchai, \emph{Eleven, twelve, and thirteen lonely runners}, preprint (2026), \texttt{arXiv:2604.23906}.
+
+\bibitem{Trakulthongchai2026}
+T.~Trakulthongchai, \emph{Nine and ten lonely runners}, Electron.\ J.\ Combin.\ \textbf{33} (2026), P2.46, \texttt{arXiv:2511.22427}.
+
+\bibitem{Wills1967}
+J.~M.~Wills, \emph{Zwei S\"atze \"uber inhomogene diophantische Approximation von Irrationalzahlen}, Monatsh.\ Math.\ \textbf{71} (1967), 263-269.
+
+\bibitem{Yi2026}
+H.~Yi, K.~Gill, R.~Kim, and B.~Bu, \emph{Barely lonely runners: four to seven speeds and short odd relations}, preprint (03~Dec.\ 2026), \texttt{arXiv:2610.40694v3}.
+
+\bibitem{Zhang2026}
+Y.~Zhang, \emph{Single-speed modifications of the tight Lonely Runner instance: an effective bound and the complete classification for $r = 2$}, preprint (01~Aug.\ 2026), \texttt{arXiv:2608.13599v1}.
+
+\end{thebibliography}
+
+\end{document}

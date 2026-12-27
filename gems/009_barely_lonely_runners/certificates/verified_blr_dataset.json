@@ -1,0 +1,5053 @@
+{
+  "schema_version": "1.0.0",
+  "project": "barely_lonely_runners",
+  "generated_date": "2026-12-26",
+  "notation": "n = number of speeds (N = n + 1 runners); ML(V) = max_t min_{v in V} ||v t||; barely lonely means ML(V) < 1/n; tight means ML(V) = 1/(n+1); spectral gap = q - n p for ML(V) = p/q in lowest terms.",
+  "prior_art_baselines": {
+    "zhang_2026": "arXiv:2608.13599v1 (01 Aug 2026), Yuhan Zhang",
+    "yi_gill_kim_bu_2026": "arXiv:2610.40694v3 (03 Dec 2026), Hyunjun Yi, Karam Gill, Rayoon Kim, Bryan Bu"
+  },
+  "census_coverage_n8_to_n21": [
+    {
+      "n": 8,
+      "runners": 9,
+      "H_lo": 257,
+      "H_hi": 321,
+      "nodes": 212872697783,
+      "new_non_trivial": 0,
+      "family_hits_in_range": 24,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": 256
+    },
+    {
+      "n": 9,
+      "runners": 10,
+      "H_lo": 9,
+      "H_hi": 200,
+      "nodes": 67618678989,
+      "new_non_trivial": 7,
+      "trivial_hits_in_range": 22,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 10,
+      "runners": 11,
+      "H_lo": 10,
+      "H_hi": 138,
+      "nodes": 17009602950,
+      "new_non_trivial": 3,
+      "trivial_hits_in_range": 13,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 11,
+      "runners": 12,
+      "H_lo": 11,
+      "H_hi": 120,
+      "nodes": 13426803451,
+      "new_non_trivial": 2,
+      "trivial_hits_in_range": 10,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 12,
+      "runners": 13,
+      "H_lo": 12,
+      "H_hi": 99,
+      "nodes": 1493374303,
+      "new_non_trivial": 2,
+      "trivial_hits_in_range": 8,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 13,
+      "runners": 14,
+      "H_lo": 13,
+      "H_hi": 94,
+      "nodes": 997406524,
+      "new_non_trivial": 9,
+      "trivial_hits_in_range": 7,
+      "unique_tight_base": false,
+      "extra_tight_sets": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          24
+        ]
+      ],
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 14,
+      "runners": 15,
+      "H_lo": 14,
+      "H_hi": 95,
+      "nodes": 1708603586,
+      "new_non_trivial": 9,
+      "trivial_hits_in_range": 6,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 15,
+      "runners": 16,
+      "H_lo": 15,
+      "H_hi": 101,
+      "nodes": 5620183392,
+      "new_non_trivial": 2,
+      "trivial_hits_in_range": 6,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 16,
+      "runners": 17,
+      "H_lo": 16,
+      "H_hi": 95,
+      "nodes": 1839529552,
+      "new_non_trivial": 1,
+      "trivial_hits_in_range": 5,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 17,
+      "runners": 18,
+      "H_lo": 17,
+      "H_hi": 95,
+      "nodes": 1661104008,
+      "new_non_trivial": 1,
+      "trivial_hits_in_range": 5,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 18,
+      "runners": 19,
+      "H_lo": 18,
+      "H_hi": 94,
+      "nodes": 2113824024,
+      "new_non_trivial": 1,
+      "trivial_hits_in_range": 5,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 19,
+      "runners": 20,
+      "H_lo": 19,
+      "H_hi": 91,
+      "nodes": 1826398169,
+      "new_non_trivial": 3,
+      "trivial_hits_in_range": 4,
+      "unique_tight_base": false,
+      "extra_tight_sets": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          36
+        ]
+      ],
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 20,
+      "runners": 21,
+      "H_lo": 20,
+      "H_hi": 89,
+      "nodes": 2134390675,
+      "new_non_trivial": 4,
+      "trivial_hits_in_range": 4,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    },
+    {
+      "n": 21,
+      "runners": 22,
+      "H_lo": 21,
+      "H_hi": 85,
+      "nodes": 1641567226,
+      "new_non_trivial": 1,
+      "trivial_hits_in_range": 4,
+      "unique_tight_base": true,
+      "schur_free_count": 0,
+      "prior_published_H": null
+    }
+  ],
+  "total_census_nodes": 331964164632,
+  "n8_gt256_family_hits_24": [
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        264
+      ],
+      "H": 264,
+      "ml": "33/265",
+      "t_star": "33/265",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        264
+      ],
+      "H": 264,
+      "ml": "33/265",
+      "t_star": "33/265",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13,
+        264
+      ],
+      "H": 264,
+      "ml": "33/265",
+      "t_star": "33/265",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        272
+      ],
+      "H": 272,
+      "ml": "34/273",
+      "t_star": "34/273",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        272
+      ],
+      "H": 272,
+      "ml": "34/273",
+      "t_star": "34/273",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13,
+        272
+      ],
+      "H": 272,
+      "ml": "34/273",
+      "t_star": "34/273",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        280
+      ],
+      "H": 280,
+      "ml": "35/281",
+      "t_star": "35/281",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        280
+      ],
+      "H": 280,
+      "ml": "35/281",
+      "t_star": "35/281",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13,
+        280
+      ],
+      "H": 280,
+      "ml": "35/281",
+      "t_star": "35/281",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        288
+      ],
+      "H": 288,
+      "ml": "36/289",
+      "t_star": "36/289",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        288
+      ],
+      "H": 288,
+      "ml": "36/289",
+      "t_star": "36/289",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13,
+        288
+      ],
+      "H": 288,
+      "ml": "36/289",
+      "t_star": "36/289",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        296
+      ],
+      "H": 296,
+      "ml": "37/297",
+      "t_star": "37/297",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        296
+      ],
+      "H": 296,
+      "ml": "37/297",
+      "t_star": "37/297",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13,
+        296
+      ],
+      "H": 296,
+      "ml": "37/297",
+      "t_star": "37/297",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        304
+      ],
+      "H": 304,
+      "ml": "38/305",
+      "t_star": "38/305",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        304
+      ],
+      "H": 304,
+      "ml": "38/305",
+      "t_star": "38/305",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13,
+        304
+      ],
+      "H": 304,
+      "ml": "38/305",
+      "t_star": "38/305",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        312
+      ],
+      "H": 312,
+      "ml": "39/313",
+      "t_star": "39/313",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        312
+      ],
+      "H": 312,
+      "ml": "39/313",
+      "t_star": "39/313",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13,
+        312
+      ],
+      "H": 312,
+      "ml": "39/313",
+      "t_star": "39/313",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        320
+      ],
+      "H": 320,
+      "ml": "40/321",
+      "t_star": "40/321",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        320
+      ],
+      "H": 320,
+      "ml": "40/321",
+      "t_star": "40/321",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13,
+        320
+      ],
+      "H": 320,
+      "ml": "40/321",
+      "t_star": "40/321",
+      "spectral_gap": 1,
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    }
+  ],
+  "n8_sporadic_17_ref": [
+    {
+      "index": 1,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        18,
+        40
+      ],
+      "H": 40,
+      "ml": "5/41",
+      "t_star": "5/41",
+      "spectral_gap": 1,
+      "classification": "Thm2(d=2,k=3,c1=5,a=1,s=5)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "index": 2,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        18,
+        80
+      ],
+      "H": 80,
+      "ml": "10/81",
+      "t_star": "10/81",
+      "spectral_gap": 1,
+      "classification": "Thm2(d=2,k=3,c1=5,a=2,s=10)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "index": 3,
+      "V": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13
+      ],
+      "H": 13,
+      "ml": "2/17",
+      "t_star": "6/17",
+      "spectral_gap": 1,
+      "classification": "TwoSpeedMod(R=[3, 4],W=[11, 13])",
+      "schur_triple_distinct": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 4,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        32
+      ],
+      "H": 32,
+      "ml": "4/33",
+      "t_star": "4/33",
+      "spectral_gap": 1,
+      "classification": "TwoSpeedMod(R=[2, 8],W=[11, 32])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 5,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        11,
+        12,
+        32
+      ],
+      "H": 32,
+      "ml": "4/33",
+      "t_star": "4/33",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 6, 8],W=[11, 12, 32])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 6,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        11,
+        13,
+        24
+      ],
+      "H": 24,
+      "ml": "3/25",
+      "t_star": "3/25",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 6, 8],W=[11, 13, 24])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 7,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        11,
+        18,
+        32
+      ],
+      "H": 32,
+      "ml": "4/33",
+      "t_star": "4/33",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 6, 8],W=[11, 18, 32])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 8,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        11,
+        24,
+        62
+      ],
+      "H": 62,
+      "ml": "9/73",
+      "t_star": "34/73",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 6, 8],W=[11, 24, 62])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 9,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        11,
+        30,
+        56
+      ],
+      "H": 56,
+      "ml": "7/57",
+      "t_star": "7/57",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 6, 8],W=[11, 30, 56])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 10,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        13,
+        18,
+        40
+      ],
+      "H": 40,
+      "ml": "5/41",
+      "t_star": "5/41",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 6, 8],W=[13, 18, 40])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 11,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        13,
+        24,
+        29
+      ],
+      "H": 29,
+      "ml": "3/25",
+      "t_star": "3/25",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 6, 8],W=[13, 24, 29])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 12,
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        32
+      ],
+      "H": 32,
+      "ml": "4/33",
+      "t_star": "4/33",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 3, 8],W=[10, 11, 32])",
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "index": 13,
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        23,
+        32
+      ],
+      "H": 32,
+      "ml": "4/33",
+      "t_star": "4/33",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 3, 8],W=[11, 23, 32])",
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "index": 14,
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        26,
+        32
+      ],
+      "H": 32,
+      "ml": "4/33",
+      "t_star": "4/33",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 3, 8],W=[11, 26, 32])",
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "index": 15,
+      "V": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        11,
+        32,
+        36
+      ],
+      "H": 36,
+      "ml": "4/33",
+      "t_star": "4/33",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 3, 8],W=[11, 32, 36])",
+      "schur_triple_distinct": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "index": 16,
+      "V": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13,
+        19
+      ],
+      "H": 19,
+      "ml": "3/25",
+      "t_star": "12/25",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 3, 4],W=[11, 13, 19])",
+      "schur_triple_distinct": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 17,
+      "V": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13,
+        21
+      ],
+      "H": 21,
+      "ml": "2/17",
+      "t_star": "6/17",
+      "spectral_gap": 1,
+      "classification": "ThreeSpeedMod(R=[2, 3, 4],W=[11, 13, 21])",
+      "schur_triple_distinct": [
+        1,
+        5,
+        6
+      ]
+    }
+  ],
+  "new_non_trivial_E9_to_E21_45": [
+    {
+      "id": "E_9#1",
+      "n": 9,
+      "index": 1,
+      "runners": 10,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        16
+      ],
+      "H": 16,
+      "ml_num": 2,
+      "ml_den": 19,
+      "ml": "2/19",
+      "t_star": "7/19",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=2,c1=3,g=1)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_9#2",
+      "n": 9,
+      "index": 2,
+      "runners": 10,
+      "V": [
+        2,
+        5,
+        6,
+        8,
+        9,
+        11,
+        13,
+        14,
+        17
+      ],
+      "H": 17,
+      "ml_num": 2,
+      "ml_den": 19,
+      "ml": "2/19",
+      "t_star": "1/19",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "MultiMod(k=4)",
+      "schur_triple_distinct": [
+        2,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "E_9#3",
+      "n": 9,
+      "index": 3,
+      "runners": 10,
+      "V": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        11,
+        13,
+        18
+      ],
+      "H": 18,
+      "ml_num": 2,
+      "ml_den": 19,
+      "ml": "2/19",
+      "t_star": "2/19",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "ThreeSpeedMod(R=[4, 6, 9],W=[11, 13, 18])",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_9#4",
+      "n": 9,
+      "index": 4,
+      "runners": 10,
+      "V": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        30
+      ],
+      "H": 30,
+      "ml_num": 4,
+      "ml_den": 37,
+      "ml": "4/37",
+      "t_star": "10/37",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "SingleNonMult(r=4,w=30)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_9#5",
+      "n": 9,
+      "index": 5,
+      "runners": 10,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        12,
+        45
+      ],
+      "H": 45,
+      "ml_num": 5,
+      "ml_den": 46,
+      "ml": "5/46",
+      "t_star": "5/46",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm2(d=3,k=2,c1=5,a=1,s=5)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_9#6",
+      "n": 9,
+      "index": 6,
+      "runners": 10,
+      "V": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13,
+        54
+      ],
+      "H": 54,
+      "ml_num": 6,
+      "ml_den": 55,
+      "ml": "6/55",
+      "t_star": "6/55",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "ThreeSpeedMod(R=[3, 4, 9],W=[11, 13, 54])",
+      "schur_triple_distinct": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "E_9#7",
+      "n": 9,
+      "index": 7,
+      "runners": 10,
+      "V": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13,
+        19,
+        54
+      ],
+      "H": 54,
+      "ml_num": 8,
+      "ml_den": 73,
+      "ml": "8/73",
+      "t_star": "35/73",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "MultiMod(k=4)",
+      "schur_triple_distinct": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "E_10#1",
+      "n": 10,
+      "index": 1,
+      "runners": 11,
+      "V": [
+        2,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        17,
+        19
+      ],
+      "H": 19,
+      "ml_num": 3,
+      "ml_den": 31,
+      "ml": "3/31",
+      "t_star": "2/31",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "MultiMod(k=5)",
+      "schur_triple_distinct": [
+        2,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "E_10#2",
+      "n": 10,
+      "index": 2,
+      "runners": 11,
+      "V": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13,
+        19,
+        20,
+        27
+      ],
+      "H": 27,
+      "ml_num": 3,
+      "ml_den": 31,
+      "ml": "3/31",
+      "t_star": "11/31",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "MultiMod(k=5)",
+      "schur_triple_distinct": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "E_10#3",
+      "n": 10,
+      "index": 3,
+      "runners": 11,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        16,
+        30
+      ],
+      "H": 30,
+      "ml_num": 3,
+      "ml_den": 31,
+      "ml": "3/31",
+      "t_star": "3/31",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm2(d=2,k=2,c1=3,a=1,s=3)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_11#1",
+      "n": 11,
+      "index": 1,
+      "runners": 12,
+      "V": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        16,
+        17,
+        19
+      ],
+      "H": 19,
+      "ml_num": 2,
+      "ml_den": 23,
+      "ml": "2/23",
+      "t_star": "3/23",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "MultiMod(k=4)",
+      "schur_triple_distinct": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "E_11#2",
+      "n": 11,
+      "index": 2,
+      "runners": 12,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        20
+      ],
+      "H": 20,
+      "ml_num": 2,
+      "ml_den": 23,
+      "ml": "2/23",
+      "t_star": "7/23",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=2,c1=3,g=1)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_12#1",
+      "n": 12,
+      "index": 1,
+      "runners": 13,
+      "V": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        17,
+        19
+      ],
+      "H": 19,
+      "ml_num": 2,
+      "ml_den": 25,
+      "ml": "2/25",
+      "t_star": "6/25",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TwoSpeedMod(R=[4, 6],W=[17, 19])",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_12#2",
+      "n": 12,
+      "index": 2,
+      "runners": 13,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        20,
+        36
+      ],
+      "H": 36,
+      "ml_num": 3,
+      "ml_den": 37,
+      "ml": "3/37",
+      "t_star": "3/37",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm2(d=2,k=2,c1=3,a=1,s=3)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#1",
+      "n": 13,
+      "index": 1,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        20
+      ],
+      "H": 20,
+      "ml_num": 2,
+      "ml_den": 27,
+      "ml": "2/27",
+      "t_star": "8/27",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "SingleAccel(r=10,m=2)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#2",
+      "n": 13,
+      "index": 2,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        24
+      ],
+      "H": 24,
+      "ml_num": 1,
+      "ml_den": 14,
+      "ml": "1/14",
+      "t_star": "1/14",
+      "spectral_gap": 1,
+      "is_tight": true,
+      "classification": "Thm1_tight(k=2,c1=5)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#3",
+      "n": 13,
+      "index": 3,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        20,
+        24
+      ],
+      "H": 24,
+      "ml_num": 2,
+      "ml_den": 27,
+      "ml": "2/27",
+      "t_star": "8/27",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TwoSpeedMod(R=[10, 12],W=[20, 24])",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#4",
+      "n": 13,
+      "index": 4,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        36
+      ],
+      "H": 36,
+      "ml_num": 3,
+      "ml_den": 41,
+      "ml": "3/41",
+      "t_star": "17/41",
+      "spectral_gap": 2,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=3,c1=5,g=2)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#5",
+      "n": 13,
+      "index": 5,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        20,
+        36
+      ],
+      "H": 36,
+      "ml_num": 2,
+      "ml_den": 27,
+      "ml": "2/27",
+      "t_star": "8/27",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TwoSpeedMod(R=[10, 12],W=[20, 36])",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#6",
+      "n": 13,
+      "index": 6,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        48
+      ],
+      "H": 48,
+      "ml_num": 4,
+      "ml_den": 53,
+      "ml": "4/53",
+      "t_star": "22/53",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=4,c1=5,g=1)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#7",
+      "n": 13,
+      "index": 7,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        20,
+        48
+      ],
+      "H": 48,
+      "ml_num": 4,
+      "ml_den": 53,
+      "ml": "4/53",
+      "t_star": "22/53",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TwoSpeedMod(R=[10, 12],W=[20, 48])",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#8",
+      "n": 13,
+      "index": 8,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        69
+      ],
+      "H": 69,
+      "ml_num": 3,
+      "ml_den": 40,
+      "ml": "3/40",
+      "t_star": "7/40",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "SingleNonMult(r=6,w=69)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_13#9",
+      "n": 13,
+      "index": 9,
+      "runners": 14,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        20,
+        69
+      ],
+      "H": 69,
+      "ml_num": 3,
+      "ml_den": 40,
+      "ml": "3/40",
+      "t_star": "7/40",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TwoSpeedMod(R=[6, 10],W=[20, 69])",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_14#1",
+      "n": 14,
+      "index": 1,
+      "runners": 15,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        24
+      ],
+      "H": 24,
+      "ml_num": 2,
+      "ml_den": 29,
+      "ml": "2/29",
+      "t_star": "12/29",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "SubdimThm1_keep_n(m=12,k=2)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_14#2",
+      "n": 14,
+      "index": 2,
+      "runners": 15,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        24,
+        28
+      ],
+      "H": 28,
+      "ml_num": 2,
+      "ml_den": 29,
+      "ml": "2/29",
+      "t_star": "2/29",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TightParent+sn(d=2,k=2,s=2)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_14#3",
+      "n": 14,
+      "index": 3,
+      "runners": 15,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        24,
+        42
+      ],
+      "H": 42,
+      "ml_num": 3,
+      "ml_den": 43,
+      "ml": "3/43",
+      "t_star": "3/43",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TightParent+sn(d=2,k=2,s=3)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_14#4",
+      "n": 14,
+      "index": 4,
+      "runners": 15,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        17,
+        25,
+        42
+      ],
+      "H": 42,
+      "ml_num": 3,
+      "ml_den": 43,
+      "ml": "3/43",
+      "t_star": "3/43",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "ThreeSpeedMod(R=[2, 6, 14],W=[17, 25, 42])",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "E_14#5",
+      "n": 14,
+      "index": 5,
+      "runners": 15,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        17,
+        20,
+        25,
+        42
+      ],
+      "H": 42,
+      "ml_num": 3,
+      "ml_den": 43,
+      "ml": "3/43",
+      "t_star": "3/43",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "MultiMod(k=4)",
+      "schur_triple_distinct": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "E_14#6",
+      "n": 14,
+      "index": 6,
+      "runners": 15,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        24,
+        56
+      ],
+      "H": 56,
+      "ml_num": 4,
+      "ml_den": 57,
+      "ml": "4/57",
+      "t_star": "4/57",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TightParent+sn(d=2,k=2,s=4)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_14#7",
+      "n": 14,
+      "index": 7,
+      "runners": 15,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        24,
+        70
+      ],
+      "H": 70,
+      "ml_num": 5,
+      "ml_den": 71,
+      "ml": "5/71",
+      "t_star": "5/71",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm2(d=2,k=2,c1=5,a=1,s=5)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_14#8",
+      "n": 14,
+      "index": 8,
+      "runners": 15,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        36,
+        70
+      ],
+      "H": 70,
+      "ml_num": 5,
+      "ml_den": 71,
+      "ml": "5/71",
+      "t_star": "5/71",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm2(d=2,k=3,c1=5,a=1,s=5)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_14#9",
+      "n": 14,
+      "index": 9,
+      "runners": 15,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        24,
+        84
+      ],
+      "H": 84,
+      "ml_num": 6,
+      "ml_den": 85,
+      "ml": "6/85",
+      "t_star": "6/85",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TightParent+sn(d=2,k=2,s=6)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_15#1",
+      "n": 15,
+      "index": 1,
+      "runners": 16,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        28
+      ],
+      "H": 28,
+      "ml_num": 2,
+      "ml_den": 31,
+      "ml": "2/31",
+      "t_star": "11/31",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=2,c1=3,g=1)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_15#2",
+      "n": 15,
+      "index": 2,
+      "runners": 16,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        24,
+        75
+      ],
+      "H": 75,
+      "ml_num": 5,
+      "ml_den": 76,
+      "ml": "5/76",
+      "t_star": "5/76",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm2(d=3,k=2,c1=5,a=1,s=5)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_16#1",
+      "n": 16,
+      "index": 1,
+      "runners": 17,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        28,
+        48
+      ],
+      "H": 48,
+      "ml_num": 3,
+      "ml_den": 49,
+      "ml": "3/49",
+      "t_star": "3/49",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm2(d=2,k=2,c1=3,a=1,s=3)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_17#1",
+      "n": 17,
+      "index": 1,
+      "runners": 18,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        32
+      ],
+      "H": 32,
+      "ml_num": 2,
+      "ml_den": 35,
+      "ml": "2/35",
+      "t_star": "11/35",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=2,c1=3,g=1)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_18#1",
+      "n": 18,
+      "index": 1,
+      "runners": 19,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        32,
+        54
+      ],
+      "H": 54,
+      "ml_num": 3,
+      "ml_den": 55,
+      "ml": "3/55",
+      "t_star": "3/55",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm2(d=2,k=2,c1=3,a=1,s=3)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_19#1",
+      "n": 19,
+      "index": 1,
+      "runners": 20,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        36
+      ],
+      "H": 36,
+      "ml_num": 1,
+      "ml_den": 20,
+      "ml": "1/20",
+      "t_star": "1/20",
+      "spectral_gap": 1,
+      "is_tight": true,
+      "classification": "Thm1_tight(k=2,c1=5)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_19#2",
+      "n": 19,
+      "index": 2,
+      "runners": 20,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        54
+      ],
+      "H": 54,
+      "ml_num": 3,
+      "ml_den": 59,
+      "ml": "3/59",
+      "t_star": "23/59",
+      "spectral_gap": 2,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=3,c1=5,g=2)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_19#3",
+      "n": 19,
+      "index": 3,
+      "runners": 20,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        72
+      ],
+      "H": 72,
+      "ml_num": 4,
+      "ml_den": 77,
+      "ml": "4/77",
+      "t_star": "30/77",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=4,c1=5,g=1)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_20#1",
+      "n": 20,
+      "index": 1,
+      "runners": 21,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        36
+      ],
+      "H": 36,
+      "ml_num": 2,
+      "ml_den": 41,
+      "ml": "2/41",
+      "t_star": "16/41",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "SubdimThm1_keep_n(m=18,k=2)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_20#2",
+      "n": 20,
+      "index": 2,
+      "runners": 21,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        36,
+        40
+      ],
+      "H": 40,
+      "ml_num": 2,
+      "ml_den": 41,
+      "ml": "2/41",
+      "t_star": "2/41",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TightParent+sn(d=2,k=2,s=2)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_20#3",
+      "n": 20,
+      "index": 3,
+      "runners": 21,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        36,
+        60
+      ],
+      "H": 60,
+      "ml_num": 3,
+      "ml_den": 61,
+      "ml": "3/61",
+      "t_star": "3/61",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TightParent+sn(d=2,k=2,s=3)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_20#4",
+      "n": 20,
+      "index": 4,
+      "runners": 21,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        36,
+        80
+      ],
+      "H": 80,
+      "ml_num": 4,
+      "ml_den": 81,
+      "ml": "4/81",
+      "t_star": "4/81",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "TightParent+sn(d=2,k=2,s=4)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "E_21#1",
+      "n": 21,
+      "index": 1,
+      "runners": 22,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        40
+      ],
+      "H": 40,
+      "ml_num": 2,
+      "ml_den": 43,
+      "ml": "2/43",
+      "t_star": "15/43",
+      "spectral_gap": 1,
+      "is_tight": false,
+      "classification": "Thm1_blr(k=2,c1=3,g=1)",
+      "schur_triple_distinct": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "trivial_sets_by_n": {
+    "9": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        18
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        27
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        36
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        45
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        54
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        63
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        72
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        81
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        90
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        99
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        108
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        117
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        126
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        135
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        144
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        153
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        162
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        171
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        180
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        189
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        198
+      ]
+    ],
+    "10": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        20
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        30
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        40
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        50
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        60
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        70
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        80
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        90
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        100
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        110
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        120
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        130
+      ]
+    ],
+    "11": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        22
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        33
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        44
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        55
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        66
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        77
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        88
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        99
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        110
+      ]
+    ],
+    "12": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        24
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        36
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        48
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        60
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        72
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        84
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        96
+      ]
+    ],
+    "13": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        26
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        52
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        65
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        78
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        91
+      ]
+    ],
+    "14": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        28
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        42
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        56
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        70
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        84
+      ]
+    ],
+    "15": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        30
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        45
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        60
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        75
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        90
+      ]
+    ],
+    "16": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        32
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        48
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        64
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        80
+      ]
+    ],
+    "17": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        34
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        51
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        68
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        85
+      ]
+    ],
+    "18": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        36
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        54
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        72
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        90
+      ]
+    ],
+    "19": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        38
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        57
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        76
+      ]
+    ],
+    "20": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        60
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        80
+      ]
+    ],
+    "21": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        42
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        63
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        84
+      ]
+    ]
+  },
+  "theorem3_finite_12_sets": [
+    {
+      "n": 4,
+      "N_runners": 5,
+      "r": 2,
+      "w": 5,
+      "V": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "ml": "2/9",
+      "t_star": "4/9",
+      "is_tight": false
+    },
+    {
+      "n": 4,
+      "N_runners": 5,
+      "r": 2,
+      "w": 7,
+      "V": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "ml": "1/5",
+      "t_star": "1/5",
+      "is_tight": true
+    },
+    {
+      "n": 4,
+      "N_runners": 5,
+      "r": 2,
+      "w": 14,
+      "V": [
+        1,
+        3,
+        4,
+        14
+      ],
+      "ml": "4/17",
+      "t_star": "7/17",
+      "is_tight": false
+    },
+    {
+      "n": 5,
+      "N_runners": 6,
+      "r": 2,
+      "w": 7,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "ml": "2/11",
+      "t_star": "5/11",
+      "is_tight": false
+    },
+    {
+      "n": 5,
+      "N_runners": 6,
+      "r": 2,
+      "w": 9,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        9
+      ],
+      "ml": "1/6",
+      "t_star": "1/6",
+      "is_tight": true
+    },
+    {
+      "n": 5,
+      "N_runners": 6,
+      "r": 2,
+      "w": 11,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        11
+      ],
+      "ml": "3/16",
+      "t_star": "7/16",
+      "is_tight": false
+    },
+    {
+      "n": 5,
+      "N_runners": 6,
+      "r": 2,
+      "w": 18,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        18
+      ],
+      "ml": "2/11",
+      "t_star": "5/11",
+      "is_tight": false
+    },
+    {
+      "n": 5,
+      "N_runners": 6,
+      "r": 2,
+      "w": 27,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        27
+      ],
+      "ml": "6/31",
+      "t_star": "14/31",
+      "is_tight": false
+    },
+    {
+      "n": 6,
+      "N_runners": 7,
+      "r": 2,
+      "w": 9,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "ml": "2/13",
+      "t_star": "6/13",
+      "is_tight": false
+    },
+    {
+      "n": 7,
+      "N_runners": 8,
+      "r": 2,
+      "w": 11,
+      "V": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11
+      ],
+      "ml": "2/15",
+      "t_star": "7/15",
+      "is_tight": false
+    },
+    {
+      "n": 9,
+      "N_runners": 10,
+      "r": 4,
+      "w": 30,
+      "V": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        30
+      ],
+      "ml": "4/37",
+      "t_star": "10/37",
+      "is_tight": false
+    },
+    {
+      "n": 13,
+      "N_runners": 14,
+      "r": 6,
+      "w": 69,
+      "V": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        69
+      ],
+      "ml": "3/40",
+      "t_star": "7/40",
+      "is_tight": false
+    }
+  ],
+  "non_multiple_blr_scan_hits": {
+    "2speed": [
+      {
+        "kind": "tight_2speed",
+        "n": 7,
+        "R": [
+          2,
+          3
+        ],
+        "W": [
+          11,
+          13
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          11,
+          13
+        ],
+        "ml": "1/8",
+        "t_star": "1/8",
+        "is_tight": true
+      },
+      {
+        "kind": "blr_2speed",
+        "n": 8,
+        "R": [
+          2,
+          3
+        ],
+        "W": [
+          11,
+          13
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          13
+        ],
+        "ml": "2/17",
+        "t_star": "6/17",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_2speed",
+        "n": 8,
+        "R": [
+          2,
+          8
+        ],
+        "W": [
+          11,
+          32
+        ],
+        "V": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          32
+        ],
+        "ml": "4/33",
+        "t_star": "4/33",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_2speed",
+        "n": 8,
+        "R": [
+          3,
+          4
+        ],
+        "W": [
+          11,
+          13
+        ],
+        "V": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          11,
+          13
+        ],
+        "ml": "2/17",
+        "t_star": "6/17",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_2speed",
+        "n": 12,
+        "R": [
+          4,
+          6
+        ],
+        "W": [
+          17,
+          19
+        ],
+        "V": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          17,
+          19
+        ],
+        "ml": "2/25",
+        "t_star": "6/25",
+        "is_tight": false
+      }
+    ],
+    "3speed": [
+      {
+        "kind": "tight_2speed",
+        "n": 7,
+        "R": [
+          2,
+          3
+        ],
+        "W": [
+          11,
+          13
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          11,
+          13
+        ],
+        "ml": "1/8",
+        "t_star": "1/8",
+        "is_tight": true
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          3,
+          4
+        ],
+        "W": [
+          11,
+          13,
+          19
+        ],
+        "V": [
+          1,
+          5,
+          6,
+          7,
+          8,
+          11,
+          13,
+          19
+        ],
+        "ml": "3/25",
+        "t_star": "12/25",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          3,
+          4
+        ],
+        "W": [
+          11,
+          13,
+          21
+        ],
+        "V": [
+          1,
+          5,
+          6,
+          7,
+          8,
+          11,
+          13,
+          21
+        ],
+        "ml": "2/17",
+        "t_star": "6/17",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          3,
+          8
+        ],
+        "W": [
+          10,
+          11,
+          32
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          32
+        ],
+        "ml": "4/33",
+        "t_star": "4/33",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          3,
+          8
+        ],
+        "W": [
+          11,
+          13,
+          16
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          11,
+          13,
+          16
+        ],
+        "ml": "2/17",
+        "t_star": "2/17",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          3,
+          8
+        ],
+        "W": [
+          11,
+          13,
+          24
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          11,
+          13,
+          24
+        ],
+        "ml": "3/25",
+        "t_star": "3/25",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          3,
+          8
+        ],
+        "W": [
+          11,
+          13,
+          32
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          11,
+          13,
+          32
+        ],
+        "ml": "4/33",
+        "t_star": "4/33",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          3,
+          8
+        ],
+        "W": [
+          11,
+          23,
+          32
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          11,
+          23,
+          32
+        ],
+        "ml": "4/33",
+        "t_star": "4/33",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          3,
+          8
+        ],
+        "W": [
+          11,
+          26,
+          32
+        ],
+        "V": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          11,
+          26,
+          32
+        ],
+        "ml": "4/33",
+        "t_star": "4/33",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          6,
+          8
+        ],
+        "W": [
+          11,
+          12,
+          32
+        ],
+        "V": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          11,
+          12,
+          32
+        ],
+        "ml": "4/33",
+        "t_star": "4/33",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          6,
+          8
+        ],
+        "W": [
+          11,
+          13,
+          24
+        ],
+        "V": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          11,
+          13,
+          24
+        ],
+        "ml": "3/25",
+        "t_star": "3/25",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          6,
+          8
+        ],
+        "W": [
+          11,
+          18,
+          32
+        ],
+        "V": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          11,
+          18,
+          32
+        ],
+        "ml": "4/33",
+        "t_star": "4/33",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 8,
+        "R": [
+          2,
+          6,
+          8
+        ],
+        "W": [
+          13,
+          24,
+          29
+        ],
+        "V": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          13,
+          24,
+          29
+        ],
+        "ml": "3/25",
+        "t_star": "3/25",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 9,
+        "R": [
+          4,
+          6,
+          9
+        ],
+        "W": [
+          11,
+          13,
+          18
+        ],
+        "V": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          8,
+          11,
+          13,
+          18
+        ],
+        "ml": "2/19",
+        "t_star": "2/19",
+        "is_tight": false
+      },
+      {
+        "kind": "blr_3speed",
+        "n": 14,
+        "R": [
+          2,
+          6,
+          14
+        ],
+        "W": [
+          17,
+          25,
+          42
+        ],
+        "V": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17,
+          25,
+          42
+        ],
+        "ml": "3/43",
+        "t_star": "3/43",
+        "is_tight": false
+      }
+    ]
+  },
+  "multi_speed_exclusions": {
+    "zhang_q52": {
+      "2speed": {
+        "N_range": "7..250",
+        "mult_cap": 8,
+        "tested": 72024902,
+        "gw_both_ok": 1,
+        "gw_pair": {
+          "N": 74,
+          "R": [
+            70,
+            72
+          ],
+          "W": [
+            140,
+            144
+          ]
+        },
+        "violations": 0,
+        "wall_sec": 4.7
+      },
+      "3speed": {
+        "N_range": "7..65",
+        "mult_cap": 5,
+        "tested": 13485254,
+        "gw_all_ok": 0,
+        "violations": 0,
+        "wall_sec": 0.43
+      }
+    },
+    "zhang_q53_tight": {
+      "2speed": {
+        "n_range": "7..42",
+        "w_cap": "14n",
+        "tasks": 12306,
+        "leaves": 39,
+        "accel": 0,
+        "non_accel": 1,
+        "unique_set": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          11,
+          13
+        ],
+        "wall_sec": 0.08
+      },
+      "3speed": {
+        "n_range": "7..28",
+        "w_cap": "10n",
+        "tasks": 23716,
+        "leaves": 1440,
+        "accel": 0,
+        "non_accel": 0,
+        "wall_sec": 0.08
+      },
+      "4speed": {
+        "n_range": "7..18",
+        "w_cap": "6n",
+        "tasks": 11607,
+        "leaves": 18487,
+        "accel": 0,
+        "non_accel": 0,
+        "wall_sec": 0.02
+      },
+      "5speed": {
+        "n_range": "7..14",
+        "w_cap": "4n",
+        "tasks": 4998,
+        "leaves": 62151,
+        "accel": 0,
+        "non_accel": 0,
+        "wall_sec": 0.01
+      }
+    },
+    "non_multiple_blr_scans": {
+      "2speed": {
+        "n_range": "8..20",
+        "w_cap": "4n",
+        "tasks": 1274,
+        "leaves": 46,
+        "non_accel": 4,
+        "source": "c4_hits/q53_and_2speed_blr.json"
+      },
+      "3speed": {
+        "n_range": "8..18",
+        "w_cap": "4n",
+        "tasks": 3806,
+        "leaves": 58,
+        "non_accel": 14,
+        "source": "c5_hits/q53_5speed_and_3speed_blr.json"
+      }
+    }
+  }
+}

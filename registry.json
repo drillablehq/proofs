@@ -203,6 +203,30 @@
         "finite-fields",
         "extremal-combinatorics"
       ]
+    },
+    {
+      "id": "PRF-009",
+      "slug": "009_barely_lonely_runners",
+      "title": "Primorial Spectral Gaps, Zhang Question 5.1, and Barely Lonely Runners",
+      "short_result": "Unconditional resolution of Zhang Q5.1 (N >= 7), primorial spectral-gap & dual-modification families (identifying E_8 #1/#2), multi-runner & k=2 top-end Q5.2 necessity, sharp (1/2) n ln n envelope, and 45 new E_9..E_21 sets (331.96B exact nodes, 0 Schur-free)",
+      "domain": "Combinatorial Number Theory",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-27",
+      "path": "gems/009_barely_lonely_runners",
+      "readme": "gems/009_barely_lonely_runners/README.md",
+      "audit_summary": "gems/009_barely_lonely_runners/AUDIT.md",
+      "lean_file": "gems/009_barely_lonely_runners/PrimorialBarelyLonely.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 60,
+      "verify_script": "gems/009_barely_lonely_runners/verify.py",
+      "tags": [
+        "lean4",
+        "lonely-runner-conjecture",
+        "barely-lonely-runners",
+        "diophantine-approximation",
+        "primorials",
+        "combinatorial-number-theory"
+      ]
     }
   ]
 }
