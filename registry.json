@@ -289,14 +289,13 @@
       "committee_verdict": {
         "verdict": "PASS",
         "committee_mode": "panel",
-        "timestamp_utc": "2026-12-27T10:54:58Z",
+        "timestamp_utc": "2026-12-27T23:12:23Z",
         "seat_verdicts": {
           "Anthropic": "PASS",
-          "OpenAI": "ADJUDICATED_PASS",
-          "Google": "PASS",
-          "Adjudicator_Qwen": "DISMISS_TO_PASS"
+          "OpenAI": "PASS",
+          "Google": "PASS"
         },
-        "verdict_sha256": "146a5e0ee6a5a54b1c8b57e9b75ad73328b03dafd93c100df2d373cfa48ec8bc"
+        "verdict_sha256": "6a5d43c54d799fe6e9686063cf0a33308e76ca934db279f5d5c6febbf8dcc41c"
       }
     },
     {
