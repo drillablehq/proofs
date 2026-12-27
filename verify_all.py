@@ -13,8 +13,10 @@ from __future__ import annotations
 
 import argparse
 import ast
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -290,6 +292,103 @@ def count_typographic_dashes(path: Path) -> int:
     return count
 
 
+def _check_gem_static(g: Dict[str, Any]) -> Dict[str, Any]:
+    """Run fast static README-binding, STE, Mailroom ratchet, and committee metadata checks for one gem."""
+    gid = g["id"]
+    if g.get("lean_mode") == "mathlib_lake":
+        gem_lean_files = sorted((ROOT / g["lean_project_dir"]).rglob("*.lean"))
+    else:
+        gem_lean_files = [ROOT / g["lean_file"]]
+
+    readme_path = ROOT / g["readme"]
+    audit_path = ROOT / g["audit_summary"] if g.get("audit_summary") else None
+    bind_res = verify_readme_bindings(readme_path, gem_lean_files)
+    ste_res = measure_ste_prose(readme_path)
+    max_over25 = GRANDFATHERED_STE_OVER25.get(gid, 0)
+    ste_ok = ste_res["over_25_words"] <= max_over25
+    ste_res["max_allowed_over_25"] = max_over25
+    ste_res["passed"] = ste_ok
+
+    ratchet_ok = True
+    dash_count = 0
+    audit_ste_over25 = 0
+    if gid not in GRANDFATHERED_PRE_MAILROOM_RATCHET:
+        dash_count += count_typographic_dashes(readme_path)
+        if audit_path and audit_path.is_file():
+            dash_count += count_typographic_dashes(audit_path)
+            audit_ste_over25 = measure_ste_prose(audit_path)["over_25_words"]
+        ratchet_ok = (dash_count == 0) and (audit_ste_over25 == 0)
+
+    committee_ok = True
+    if gid not in GRANDFATHERED_PRE_COMMITTEE_META:
+        cv = g.get("committee_verdict")
+        committee_ok = (
+            isinstance(cv, dict)
+            and cv.get("verdict") == "PASS"
+            and cv.get("committee_mode") == "panel"
+            and isinstance(cv.get("verdict_sha256"), str)
+            and len(cv.get("verdict_sha256", "")) == 64
+        )
+
+    static_ok = bind_res["passed"] and ste_ok and ratchet_ok and committee_ok
+    return {
+        "bind_res": bind_res,
+        "ste_res": ste_res,
+        "max_over25": max_over25,
+        "ste_ok": ste_ok,
+        "ratchet_ok": ratchet_ok,
+        "dash_count": dash_count,
+        "audit_ste_over25": audit_ste_over25,
+        "committee_ok": committee_ok,
+        "static_ok": static_ok,
+    }
+
+
+def _receipt_entry_fresh(g: Dict[str, Any], prev: Dict[str, Any] | None) -> tuple[bool, str]:
+    """Verify whether a prior VERIFICATION_RECEIPT.json entry cryptographically matches disk."""
+    if not isinstance(prev, dict) or prev.get("passed") is not True:
+        return False, "missing or failed in receipt"
+    lean_path = ROOT / g["lean_file"]
+    script_path = ROOT / g["verify_script"]
+    if not lean_path.is_file() or not script_path.is_file():
+        return False, "lean_file or verify_script missing on disk"
+    if prev.get("lean", {}).get("sha256") != sha256_file(lean_path):
+        return False, "lean_file sha256 changed"
+    if prev.get("verifier", {}).get("sha256") != sha256_file(script_path):
+        return False, "verify_script sha256 changed"
+    expected_thms = g.get("expected_theorems")
+    if expected_thms is not None and prev.get("lean", {}).get("theorem_count") != expected_thms:
+        return False, "expected_theorems changed"
+    return True, "fresh"
+
+
+def _verify_one_gem(g: Dict[str, Any], lean_bin: str, st: Dict[str, Any]) -> Dict[str, Any]:
+    gid = g["id"]
+    if g.get("lean_mode") == "mathlib_lake":
+        lean_res = verify_lean_lake_project(ROOT / g["lean_file"], ROOT / g["lean_project_dir"])
+    else:
+        lean_res = verify_lean(lean_bin, ROOT / g["lean_file"])
+    expected_thms = g.get("expected_theorems")
+    thms_ok = (expected_thms is None) or (lean_res["theorem_count"] == expected_thms)
+    script_res = verify_script(ROOT / g["verify_script"])
+    g_ok = lean_res["passed"] and thms_ok and st["static_ok"] and script_res["passed"]
+    return {
+        "id": gid,
+        "slug": g["slug"],
+        "passed": g_ok,
+        "thms_ok": thms_ok,
+        "lean": lean_res,
+        "readme_binding": st["bind_res"],
+        "ste_prose": st["ste_res"],
+        "mailroom_ratchet": {
+            "passed": st["ratchet_ok"],
+            "dashes": st["dash_count"],
+            "audit_over_25w": st["audit_ste_over25"],
+        },
+        "verifier": script_res,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Zero-trust verifier for Drillable public proofs.")
     parser.add_argument(
@@ -300,6 +399,23 @@ def main() -> int:
         help="Verify only the specified gem ID(s), e.g. --gem PRF-007 (repeatable).",
     )
     parser.add_argument(
+        "--changed",
+        action="store_true",
+        help="Verify only gems missing or drifted from VERIFICATION_RECEIPT.json (implies --update-receipt unless --no-receipt).",
+    )
+    parser.add_argument(
+        "--update-receipt",
+        action="store_true",
+        help="Merge verified gem(s) into VERIFICATION_RECEIPT.json after verifying SHA-256 freshness of all carried-over gems.",
+    )
+    parser.add_argument(
+        "--jobs",
+        "-j",
+        type=int,
+        default=1,
+        help="Parallel worker count for independent gems (default: 1; 0 = auto).",
+    )
+    parser.add_argument(
         "--hygiene-only",
         action="store_true",
         help="Run only static leak, Python hygiene, binding, and prose gates (skip Lean and scripts).",
@@ -307,22 +423,35 @@ def main() -> int:
     parser.add_argument(
         "--no-receipt",
         action="store_true",
-        help="Do not overwrite VERIFICATION_RECEIPT.json (implied by --gem or --hygiene-only).",
+        help="Do not overwrite VERIFICATION_RECEIPT.json.",
     )
     args = parser.parse_args()
 
     reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     all_gems = reg.get("gems", [])
+    prev_by_id: Dict[str, Dict[str, Any]] = {}
+    if RECEIPT_PATH.is_file():
+        try:
+            prev_receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
+            prev_by_id = {x["id"]: x for x in prev_receipt.get("gems", []) if isinstance(x, dict) and "id" in x}
+        except Exception:
+            prev_by_id = {}
+
     if args.gems:
         wanted = set(args.gems)
         gems = [g for g in all_gems if g["id"] in wanted]
         unknown = sorted(wanted - {g["id"] for g in gems})
         if unknown:
             raise SystemExit(f"ERROR: Unknown gem ID(s): {', '.join(unknown)}")
+    elif args.changed:
+        gems = [g for g in all_gems if not _receipt_entry_fresh(g, prev_by_id.get(g["id"]))[0]]
     else:
         gems = all_gems
 
-    lean_bin = None if args.hygiene_only else find_lean_bin()
+    want_update_receipt = (not args.no_receipt) and (not args.hygiene_only) and (
+        args.update_receipt or args.changed or (not args.gems)
+    )
+    lean_bin = None if (args.hygiene_only or not gems) else find_lean_bin()
 
     print("=" * 72)
     print("  DRILLABLE PUBLIC PROOFS - ZERO-TRUST VERIFICATION")
@@ -353,118 +482,127 @@ def main() -> int:
         print(f"  PY_ISSUE: {iss}")
 
     all_ok = (len(leaks) == 0) and (len(py_issues) == 0)
-    total_thms = 0
-    gem_results: List[Dict[str, Any]] = []
 
-    for g in gems:
-        gid = g["id"]
-        print(f"\n[{gid}] {g['title']}")
-        if g.get("lean_mode") == "mathlib_lake":
-            gem_lean_files = sorted((ROOT / g["lean_project_dir"]).rglob("*.lean"))
-        else:
-            gem_lean_files = [ROOT / g["lean_file"]]
-
-        readme_path = ROOT / g["readme"]
-        audit_path = ROOT / g["audit_summary"] if g.get("audit_summary") else None
-        bind_res = verify_readme_bindings(readme_path, gem_lean_files)
-        ste_res = measure_ste_prose(readme_path)
-        max_over25 = GRANDFATHERED_STE_OVER25.get(gid, 0)
-        ste_ok = ste_res["over_25_words"] <= max_over25
-        ste_res["max_allowed_over_25"] = max_over25
-        ste_res["passed"] = ste_ok
-
-        # PRF-007+ Mailroom public_doc ratchet: 0 em/en-dashes in README/AUDIT and 0 >25w sentences in AUDIT.md
-        ratchet_ok = True
-        dash_count = 0
-        audit_ste_over25 = 0
-        if gid not in GRANDFATHERED_PRE_MAILROOM_RATCHET:
-            dash_count += count_typographic_dashes(readme_path)
-            if audit_path and audit_path.is_file():
-                dash_count += count_typographic_dashes(audit_path)
-                audit_ste_over25 = measure_ste_prose(audit_path)["over_25_words"]
-            ratchet_ok = (dash_count == 0) and (audit_ste_over25 == 0)
-
-        print(
-            f"  [Bind  ] {bind_res['readme']} -> passed={bind_res['passed'] and ratchet_ok} "
-            f"(matched={bind_res['matched_count']}, missing={len(bind_res['missing'])}; "
-            f"STE >25w={ste_res['over_25_words']}/{ste_res['prose_sentences']} max={max_over25} ok={ste_ok}; "
-            f"dashes={dash_count}, audit_>25w={audit_ste_over25})"
-        )
-
-        # PRF-010+ Stage-4 Committee metadata ratchet in registry.json
-        committee_ok = True
-        if gid not in GRANDFATHERED_PRE_COMMITTEE_META:
-            cv = g.get("committee_verdict")
-            committee_ok = (
-                isinstance(cv, dict)
-                and cv.get("verdict") == "PASS"
-                and cv.get("committee_mode") == "panel"
-                and isinstance(cv.get("verdict_sha256"), str)
-                and len(cv.get("verdict_sha256", "")) == 64
+    # Static checks run on every gem we will execute, plus ALL gems whenever updating VERIFICATION_RECEIPT.json.
+    static_scope = all_gems if want_update_receipt else gems
+    static_by_id: Dict[str, Dict[str, Any]] = {}
+    for g in static_scope:
+        st = _check_gem_static(g)
+        static_by_id[g["id"]] = st
+        if args.hygiene_only or g in gems:
+            bind_res = st["bind_res"]
+            ste_res = st["ste_res"]
+            print(f"\n[{g['id']}] {g['title']}")
+            print(
+                f"  [Bind  ] {bind_res['readme']} -> passed={bind_res['passed'] and st['ratchet_ok']} "
+                f"(matched={bind_res['matched_count']}, missing={len(bind_res['missing'])}; "
+                f"STE >25w={ste_res['over_25_words']}/{ste_res['prose_sentences']} max={st['max_over25']} ok={st['ste_ok']}; "
+                f"dashes={st['dash_count']}, audit_>25w={st['audit_ste_over25']})"
             )
-            if not committee_ok:
+            if not st["committee_ok"]:
                 print(
-                    f"  [Gate  ] {gid}: FAIL — missing passing Stage-4 panel committee_verdict in registry.json "
+                    f"  [Gate  ] {g['id']}: FAIL — missing passing Stage-4 panel committee_verdict in registry.json "
                     "(run bin/dissertation_defense.py and bin/publish_precheck.py first)"
                 )
+        if not st["static_ok"]:
+            all_ok = False
 
-        if args.hygiene_only:
-            g_ok = bind_res["passed"] and ste_ok and ratchet_ok and committee_ok
-            all_ok = all_ok and g_ok
-            continue
-
-        assert lean_bin is not None
-        if g.get("lean_mode") == "mathlib_lake":
-            lean_res = verify_lean_lake_project(ROOT / g["lean_file"], ROOT / g["lean_project_dir"])
+    if args.hygiene_only:
+        print("\n" + "=" * 72)
+        if all_ok:
+            print(f"  HYGIENE PASSED FOR {len(gems)} GEMS!")
         else:
-            lean_res = verify_lean(lean_bin, ROOT / g["lean_file"])
-        total_thms += lean_res["theorem_count"]
-        expected_thms = g.get("expected_theorems")
-        thms_ok = (expected_thms is None) or (lean_res["theorem_count"] == expected_thms)
-        print(
-            f"  [Lean 4] {lean_res['file']} -> passed={lean_res['passed'] and thms_ok} | "
-            f"{lean_res['theorem_count']} theorems | 0 sorry={lean_res['banned']['sorry']==0} | "
-            f"warnings={lean_res['warnings_count']} | axioms={lean_res['axioms_used']} ({lean_res['elapsed_s']}s)"
-        )
-        script_res = verify_script(ROOT / g["verify_script"])
-        print(
-            f"  [Exact ] {script_res['file']} -> passed={script_res['passed']} "
-            f"(rc={script_res['returncode']}, {script_res['elapsed_s']}s)"
-        )
-        g_ok = lean_res["passed"] and thms_ok and bind_res["passed"] and ste_ok and ratchet_ok and committee_ok and script_res["passed"]
-        all_ok = all_ok and g_ok
-        gem_results.append({
-            "id": gid,
-            "slug": g["slug"],
-            "passed": g_ok,
-            "lean": lean_res,
-            "readme_binding": bind_res,
-            "ste_prose": ste_res,
-            "mailroom_ratchet": {"passed": ratchet_ok, "dashes": dash_count, "audit_over_25w": audit_ste_over25},
-            "verifier": script_res,
-        })
+            print("  VERIFICATION FAILED - check output above")
+        print("=" * 72)
+        return 0 if all_ok else 1
 
-    write_receipt = (not args.no_receipt) and (not args.gems) and (not args.hygiene_only)
-    if write_receipt:
-        receipt = {
-            "schema_version": "2.2.0",
-            "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "all_passed": all_ok,
-            "python_hygiene_passed": len(py_issues) == 0,
-            "total_gems": len(gems),
-            "total_lean_theorems": total_thms,
-            "gems": gem_results,
-        }
-        RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    workers = args.jobs
+    if workers <= 0:
+        workers = max(1, min(os.cpu_count() or 4, max(1, len(gems))))
+    else:
+        workers = min(workers, max(1, len(gems)))
+
+    fresh_results: Dict[str, Dict[str, Any]] = {}
+    if gems:
+        assert lean_bin is not None
+        if workers > 1 and len(gems) > 1:
+            print(f"\n[Runner ] Executing {len(gems)} gem(s) in parallel (jobs={workers})...")
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                futs = {ex.submit(_verify_one_gem, g, lean_bin, static_by_id[g["id"]]): g for g in gems}
+                for g in gems:
+                    fut = next(f for f, gg in futs.items() if gg["id"] == g["id"])
+                    fresh_results[g["id"]] = fut.result()
+        else:
+            for g in gems:
+                fresh_results[g["id"]] = _verify_one_gem(g, lean_bin, static_by_id[g["id"]])
+
+        for g in gems:
+            res = fresh_results[g["id"]]
+            lean_res = res["lean"]
+            script_res = res["verifier"]
+            print(f"\n[{g['id']}] Verified Results:")
+            print(
+                f"  [Lean 4] {lean_res['file']} -> passed={lean_res['passed'] and res['thms_ok']} | "
+                f"{lean_res['theorem_count']} theorems | 0 sorry={lean_res['banned']['sorry']==0} | "
+                f"warnings={lean_res['warnings_count']} | axioms={lean_res['axioms_used']} ({lean_res['elapsed_s']}s)"
+            )
+            print(
+                f"  [Exact ] {script_res['file']} -> passed={script_res['passed']} "
+                f"(rc={script_res['returncode']}, {script_res['elapsed_s']}s)"
+            )
+            all_ok = all_ok and res["passed"]
+
+    merged_results: List[Dict[str, Any]] = []
+    total_thms = 0
+    if want_update_receipt:
+        for g in all_gems:
+            gid = g["id"]
+            if gid in fresh_results:
+                entry = {k: v for k, v in fresh_results[gid].items() if k != "thms_ok"}
+                merged_results.append(entry)
+                total_thms += entry["lean"]["theorem_count"]
+            else:
+                prev = prev_by_id.get(gid)
+                ok_fresh, reason = _receipt_entry_fresh(g, prev)
+                st = static_by_id[gid]
+                if not ok_fresh or not st["static_ok"]:
+                    print(f"  [FAIL  ] Cannot carry over {gid} into VERIFICATION_RECEIPT.json ({reason}; static_ok={st['static_ok']})")
+                    all_ok = False
+                else:
+                    assert prev is not None
+                    carried = dict(prev)
+                    carried["readme_binding"] = st["bind_res"]
+                    carried["ste_prose"] = st["ste_res"]
+                    carried["mailroom_ratchet"] = {
+                        "passed": st["ratchet_ok"],
+                        "dashes": st["dash_count"],
+                        "audit_over_25w": st["audit_ste_over25"],
+                    }
+                    merged_results.append(carried)
+                    total_thms += carried["lean"]["theorem_count"]
+                    print(f"  [Cached] {gid} -> SHA-256 verified unchanged against VERIFICATION_RECEIPT.json ({carried['lean']['theorem_count']} theorems)")
+
+        if all_ok:
+            receipt = {
+                "schema_version": "2.2.0",
+                "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "all_passed": all_ok,
+                "python_hygiene_passed": len(py_issues) == 0,
+                "total_gems": len(merged_results),
+                "total_lean_theorems": total_thms,
+                "gems": merged_results,
+            }
+            RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    else:
+        for g in gems:
+            total_thms += fresh_results[g["id"]]["lean"]["theorem_count"]
 
     print("\n" + "=" * 72)
     if all_ok:
-        if args.hygiene_only:
-            print(f"  HYGIENE PASSED FOR {len(gems)} GEMS!")
-        else:
-            print(f"  VERIFIED {len(gems)}/{len(gems)} GEM(S)! ({total_thms} Lean 4 theorems, 0 sorry, standard axioms only)")
-            if write_receipt:
-                print(f"  Receipt written -> {RECEIPT_PATH}")
+        n_count = len(merged_results) if want_update_receipt else len(gems)
+        print(f"  VERIFIED {n_count}/{n_count} GEM(S)! ({total_thms} Lean 4 theorems, 0 sorry, standard axioms only)")
+        if want_update_receipt:
+            print(f"  Receipt written -> {RECEIPT_PATH}")
     else:
         print("  VERIFICATION FAILED - check output above")
     print("=" * 72)

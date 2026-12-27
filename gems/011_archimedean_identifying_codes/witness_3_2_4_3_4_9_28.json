@@ -1,0 +1,36 @@
+{
+  "grid": "snub_square_3^2.4.3.4",
+  "hnf": [
+    14,
+    7,
+    1
+  ],
+  "n_verts": 56,
+  "n_codewords": 18,
+  "density": "9/28",
+  "density_float": 0.32142857,
+  "verified_infinite": true,
+  "beats_incumbent": false,
+  "codewords": [
+    0,
+    5,
+    6,
+    9,
+    11,
+    13,
+    19,
+    23,
+    27,
+    28,
+    34,
+    36,
+    37,
+    41,
+    47,
+    49,
+    51,
+    54
+  ],
+  "status": "FOUND",
+  "sec": 2.59
+}

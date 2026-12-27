@@ -1,0 +1,29 @@
+{
+  "grid": "rhombitrihex_3.4.6.4",
+  "hnf": [
+    5,
+    1,
+    1
+  ],
+  "n_verts": 30,
+  "n_codewords": 11,
+  "density": "11/30",
+  "density_float": 0.36666667,
+  "verified_infinite": true,
+  "beats_incumbent": false,
+  "codewords": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8,
+    12,
+    13,
+    19,
+    25,
+    26
+  ],
+  "status": "FOUND",
+  "sec": 0.093
+}

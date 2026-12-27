@@ -262,6 +262,42 @@
         },
         "verdict_sha256": "7a1abb7bb4e7923046b25e5bccfd99e250ba9ff54d8c6f1498c1facc8c1e1fd1"
       }
+    },
+    {
+      "id": "PRF-011",
+      "slug": "011_archimedean_identifying_codes",
+      "title": "Compact Exact Discharging Certificates for Identifying Codes on Archimedean Grids",
+      "short_result": "Exact d*(3.4.6.4) = 11/30 (199 integer rules, Q=60, pure-kernel Lean 4.34.0 proof with 0 native_decide), 7/22 <= d*(3^2.4.3.4) <= 9/28 (90.9% of Sampaio v4 gap closed, 674 QQ rules), 89/207 <= d*(4.6.12) <= 13/30 (5.2 KB, 81 rules, int64 cyclic DP over 2^36 patterns), and 6^3 B_3 benchmark >= 17/41",
+      "domain": "Combinatorics / Graph Theory",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-27",
+      "path": "gems/011_archimedean_identifying_codes",
+      "readme": "gems/011_archimedean_identifying_codes/README.md",
+      "audit_summary": "gems/011_archimedean_identifying_codes/AUDIT.md",
+      "lean_file": "gems/011_archimedean_identifying_codes/Rhombitrihexagonal11_30.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 117,
+      "verify_script": "gems/011_archimedean_identifying_codes/verify_all_archimedean_standalone.py",
+      "tags": [
+        "lean4",
+        "graph-theory",
+        "identifying-codes",
+        "archimedean-grids",
+        "discharging",
+        "dynamic-programming"
+      ],
+      "committee_verdict": {
+        "verdict": "PASS",
+        "committee_mode": "panel",
+        "timestamp_utc": "2026-12-27T10:54:58Z",
+        "seat_verdicts": {
+          "Anthropic": "PASS",
+          "OpenAI": "ADJUDICATED_PASS",
+          "Google": "PASS",
+          "Adjudicator_Qwen": "DISMISS_TO_PASS"
+        },
+        "verdict_sha256": "146a5e0ee6a5a54b1c8b57e9b75ad73328b03dafd93c100df2d373cfa48ec8bc"
+      }
     }
   ]
 }

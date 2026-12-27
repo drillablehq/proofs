@@ -1,0 +1,475 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfauthor={Drillable},
+  pdftitle={Compact Exact Rational Discharging Certificates for Identifying Codes of Archimedean Grids},
+  pdfcreator={Drillable},
+  pdfproducer={Drillable}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ch}{\mathrm{chg}}
+\newcommand{\canon}{\mathrm{canon}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Stab}{\mathrm{Stab}}
+
+\title{\textbf{Compact Exact Rational Discharging Certificates for Identifying Codes of Archimedean Grids}}
+\author{Drillable (AI-Assisted Research Report)\\[3pt]
+\small\textit{Automated search, exact rational certification, and Lean 4 formalization.}}
+\date{December 27, 2026}
+
+\begin{document}
+\emergencystretch=2em
+\maketitle
+
+\begin{abstract}
+We present compact, zero-float, independently verifiable rational discharging certificates for identifying codes on infinite Archimedean grids.
+Our baseline is Sampaio (\texttt{arXiv:2610.32192v4}, 19 November 2026), which solved five semiregular grids and left four Archimedean grids open.
+We prove four certified results using maximal-overlap shift-invariant antisymmetric discharging and exact cyclic dynamic programming.
+First, the exact minimum density of the rhombitrihexagonal grid $3.4.6.4$ is $d^*(3.4.6.4) = 11/30$.
+This certificate uses $199$ integer rules with common denominator $Q = 60$ over $6{,}016$ local patterns.
+We pair it with a $30$-vertex periodic witness and a pure-kernel Lean~4.34.0 proof without \texttt{sorry} or \texttt{native\_decide}.
+Second, the snub square grid satisfies $7/22 \le d^*(3^2.4.3.4) \le 9/28$, closing $90.9\%$ of Sampaio's gap.
+This certificate uses $674$ exact rational rules over $101{,}217$ patterns and a $56$-vertex witness.
+Third, the truncated trihexagonal grid satisfies $89/207 \le d^*(4.6.12) \le 13/30$, closing $29.0\%$ of Sampaio's gap.
+This $5.2$\,KB certificate uses only $81$ nonzero rational rules ($Q = 89{,}424$).
+A zero-float \texttt{int64\_t} 6-step cyclic dynamic program certifies it over all $2^{36}$ closed 12-gon ring assignments.
+Fourth, as an automated benchmark on the hexagonal grid $6^3$, a $B_3$ certificate gives $d^*(6^3) \ge 17/41$.
+That beats Cranston and Yu ($12/29$) but stays below Cukierman and Yu ($5/12$).
+All certificates pass a torus-free, standard-library Python verifier on unbounded Bravais lattices.
+We also explicitly document concurrent 2026 preprints and repositories on these same grids.
+\end{abstract}
+
+\section{Introduction and Prior-Art Calibration}
+
+Let $G = (V, E)$ be a simple, locally finite graph.
+Write $N[v] = \{v\} \cup N(v)$ for the closed neighborhood of a vertex $v \in V$.
+A subset $C \subseteq V$ is an \emph{identifying code} of $G$ if all $I(v) = N[v] \cap C$ are nonempty.
+These sets must also be pairwise distinct across all $v \in V$.
+Karpovsky, Chakrabarty, and Levitin~\cite{KCL1998} introduced identifying codes for fault diagnosis in multiprocessor networks.
+Hudry, Junnila, and Lobstein~\cite{HJL2024} survey the subsequent literature.
+
+For infinite planar grids, the objective is the minimum asymptotic density $d^*(G)$ of an identifying code.
+Before Sampaio~\cite{Sampaio2026}, exact values were known for two of the eleven Archimedean grids.
+The triangular grid satisfies $d^*(3^6) = 1/4$~\cite{KCL1998}.
+The square grid satisfies $d^*(4^4) = 7/20$~\cite{Cohen1999,BenHaim2005}.
+The hexagonal grid $6^3$ remains open in $[5/12, 53/126]$~\cite{Cohen2000,CranstonYu2009,CukiermanYu2013,SaloTorma2024}.
+Sampaio~\cite{Sampaio2026} (19 November 2026) resolved five more Archimedean grids by discharging.
+He proved $d^* = 1/3$ for $3.6.3.6$, $3^3.4^2$, and $3^4.6$.
+He also proved $d^*(3.12.12) = 2/3$ and $d^*(4.8.8) = 3/7$.
+That left four open grids: $3.4.6.4$, $3^2.4.3.4$, $4.6.12$, and $6^3$.
+
+Sampaio~\cite[Theorem~10, p.~18]{Sampaio2026} bounded the three non-regular open grids by:
+\[
+  \frac{1}{3} \le d^*(3.4.6.4) \le \frac{11}{30}, \qquad
+  \frac{2}{7} \le d^*(3^2.4.3.4) \le \frac{9}{28}, \qquad
+  \frac{3}{7} \le d^*(4.6.12) \le \frac{13}{30}.
+\]
+He noted that 1-hop rules depending only on $N[v] \cap C$ looked stuck.
+They appeared unable to exceed $1/3$ on $3.4.6.4$ or $3/10$ on $3^2.4.3.4$.
+
+\paragraph{Concurrent 2026 prior art.}
+We calibrate explicitly against both Sampaio~\cite{Sampaio2026} and concurrent 2026 computer-assisted work.
+Automated prior-art checks surfaced two related 2026 sources:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item Tsujimura~\cite{Tsujimura2026} studies radius-one identifying codes on $4.6.12$ and $6^3$.
+  That note reports $[1829/4263, 45/104]$ on $4.6.12$ and a lower bound above $18/43$ on $6^3$.
+  \item The repository \texttt{TimurAutomation/\allowbreak identifying-codes-\allowbreak archimedean} (Bakhodirkhodzhaev~\cite{Timur2026}) reports $11/30$ on $3.4.6.4$.
+  It reports $3183418181817/10^{13}$ on $3^2.4.3.4$ and $3560438128069/\allowbreak 8276688000000$ on $4.6.12$.
+  It also reports $41094989009/\allowbreak 98155651209$ on $6^3$.
+\end{itemize}
+We make no global priority claim over concurrent 2026 preprints or repositories.
+Instead, this report contributes independent, compact, zero-float exact certificates and a torus-free verifier.
+Table~\ref{tab:summary} and Figure~\ref{fig:bounds} summarize all certified results relative to Sampaio~\cite{Sampaio2026}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Grid & Sampaio v4 & Certified Result & Gap Closed & Certificate Size \\
+\midrule
+$3.4.6.4$ & $[1/3,\; 11/30]$ & $d^* = 11/30$ (exact) & $100.0\%$ & $199$ rules, $Q=60$, Lean~4 \\
+$3^2.4.3.4$ & $[2/7,\; 9/28]$ & $7/22 \le d^* \le 9/28$ & $90.9\%$ & $674$ rules, exact $\QQ$ \\
+$4.6.12$ & $[3/7,\; 13/30]$ & $89/207 \le d^* \le 13/30$ & $29.0\%$ & $81$ rules, $Q=89{,}424$ ($5.2$\,KB) \\
+$6^3$ (bench) & $[5/12,\; 53/126]$ & $d^* \ge 17/41$ & Below $5/12$ & $975$ rules, exact $\QQ$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of exact rational certificates relative to Sampaio (\texttt{arXiv:2610.32192v4}, 19 Nov 2026). Percentage closed is computed against Sampaio's stated intervals. See text for concurrent 2026 work by Tsujimura and Bakhodirkhodzhaev.}
+\label{tab:summary}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_summary_bounds.pdf}
+\caption{Density intervals across the four open Archimedean grids from Sampaio~\cite{Sampaio2026}. Gray bars show Sampaio intervals; blue bars show remaining open intervals after our exact certificates. Red dashed lines mark reported 1-hop ceilings ($1/3$, $3/10$) and Cranston-Yu ($12/29$). Dotted markers show concurrent 2026 bounds reported by Tsujimura (\texttt{Tsuj.}) and Bakhodirkhodzhaev (\texttt{Timur*}, exact lower bound $3183418181817/10^{13}$).}
+\label{fig:bounds}
+\end{figure}
+
+\section{Soundness Framework and Grid Definitions}
+
+\subsection{Maximal-Overlap Antisymmetric Discharging}
+
+Let $G = (V, E)$ be an infinite, bounded-degree, vertex-transitive planar graph with the slow-growth property.
+By polynomial area growth of Archimedean lattices, $|B_r(w)| = \Theta(r^2)$, so $|B_{r+1}(w)| / |B_r(w)| \to 1$ as $r \to \infty$.
+Here $B_r(w) = \{z \in V : d_G(w, z) \le r\}$ denotes the closed graph ball of radius $r$.
+For any identifying code $C \subseteq V$, let $x \in \{0, 1\}^V$ be its indicator vector.
+
+Fix integers $R \ge 2$ and $1 \le d_{\max} \le R$.
+For any ordered pair $(u, v)$ with $1 \le d_G(u, v) \le d_{\max}$, define the overlap window
+\[
+  W(u, v) := B_R(u) \cap B_R(v).
+\]
+Notice that $W(u, v) \subseteq B_R(u)$ and $W(u, v) \subseteq B_R(v)$.
+Hence any function of $x|_{W(u, v)}$ depends only on $x|_{B_R(u)}$ and only on $x|_{B_R(v)}$.
+
+Let $\kappa(u, v; x)$ be a deterministic isomorphism invariant of $(G[W(u, v)], u, v, x|_{W(u, v)})$.
+Our verifier runs five rounds of 1-WL color refinement.
+Initial colors record $(u, v)$ membership, distances $d_G(u, w)$ and $d_G(v, w)$, and degree $\deg_W(w)$.
+It then minimizes the adjacency matrix and bit vector over all color-preserving permutations.
+
+\begin{lemma}[Exact Antisymmetry and Soundness]\label{lem:soundness}
+Let $\psi : \mathcal{K} \to \QQ$ be any finitely supported potential table.
+For every ordered pair $(u, v)$ with $1 \le d_G(u, v) \le d_{\max}$, define the directed flow
+\[
+  \phi(u \to v; x) := \psi(\kappa(u, v; x)) - \psi(\kappa(v, u; x)).
+\]
+Start every vertex $v \in V$ with initial charge $x_v \in \{0, 1\}$, and transfer $\phi(u \to v; x)$ from $u$ to $v$.
+Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $\phi(u \to v; x) + \phi(v \to u; x) = 0$ identically for every pair $\{u, v\}$ and every $x \in \{0, 1\}^V$.
+  \item Every transfer has distance at most $d_{\max}$ and magnitude at most $2 \max_k |\psi(k)|$.
+  \item Let $v_0 \in V$ be fixed, and define $\Omega(B_R(v_0))$ as all binary assignments $y$ on $B_R(v_0)$ obeying two rules.
+  First, $N[u] \cap \mathrm{supp}(y) \neq \emptyset$ for all $u$ with $N[u] \subseteq B_R(v_0)$.
+  Second, pick distinct $u, w$ with $d_G(u, w) \le 2$ and $N[u] \cup N[w] \subseteq B_R(v_0)$.
+  Then $N[u] \cap \mathrm{supp}(y) \neq N[w] \cap \mathrm{supp}(y)$.
+  Define the final charge
+  \[
+    \ch(v_0; y) := y_{v_0} + \sum_{1 \le d_G(u, v_0) \le d_{\max}} \phi(u \to v_0; y).
+  \]
+  If $\ch(v_0; y) \ge D$ for every $y \in \Omega(B_R(v_0))$, then $d^*(G) \ge D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Property (1) follows immediately by cancellation:
+\[
+  (\psi(\kappa(u,v;x)) - \psi(\kappa(v,u;x))) + (\psi(\kappa(v,u;x)) - \psi(\kappa(u,v;x))) = 0.
+\]
+This identity holds even if $\kappa$ fails to separate two non-isomorphic colored overlaps; incompleteness can only weaken the LP.
+Property (2) holds because $\psi$ has finite support.
+For property (3), let $C$ be any identifying code of $G$ and pick any vertex $v \in V$.
+By vertex-transitivity, choose $\sigma \in \Aut(G)$ with $\sigma(v) = v_0$.
+Because $\sigma$ preserves graph distances and induced subgraphs, it maps $x|_{B_R(v)}$ to a pattern $y \in \Omega(B_R(v_0))$.
+These two conditions are strictly necessary for $C$ to be an identifying code, since only fully contained closed neighborhoods are tested.
+Dropping any constraint on boundary vertices only enlarges $\Omega(B_R(v_0))$ and keeps the minimum conservative.
+By automorphism invariance of $\kappa$, $\ch(v; x) = \ch(v_0; y) \ge D$.
+Applying Sampaio's discharging theorem~\cite[Theorem~2]{Sampaio2026} (citing~\cite[Theorem~3.3]{SSW2024}) gives $d(C) \ge D$.
+\end{proof}
+
+\subsection{Unbounded Bravais Lattice Definitions and Vertex-Transitivity}
+
+To eliminate finite-torus wraparound errors, every check runs on unbounded integer coordinates $\ZZ^2 \times \{0, \dots, m-1\}$.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Rhombitrihexagonal $3.4.6.4$ ($m = 6$, degree $4$):}
+  Set $(dx_k, dy_k)$ for $k = 0, \dots, 5$ to:
+  \[
+    (1,0),\; (0,1),\; (-1,1),\; (-1,0),\; (0,-1),\; (1,-1).
+  \]
+  Vertex $(i, j, k)$ joins $(i, j, k \pm 1 \bmod 6)$ along its hexagon.
+  It also joins $(i + dx_k, j + dy_k, k + 4 \bmod 6)$ and $(i + dx_{k-1}, j + dy_{k-1}, k + 2 \bmod 6)$.
+  Bravais translations act transitively on $(i, j)$.
+  The rotation $(i, j, k) \mapsto (-j, i + j, k + 1 \bmod 6)$ preserves adjacency and cycles all six $k$.
+  Thus $3.4.6.4$ is vertex-transitive.
+
+  \item \textbf{Snub square $3^2.4.3.4$ ($m = 4$, degree $5$):}
+  Map $(i, j, k)$ to $(x, y) = (2i + (k \bmod 2), 2j + \lfloor k/2 \rfloor) \in \ZZ^2$.
+  Add unit-step edges $(x \pm 1, y)$ and $(x, y \pm 1)$.
+  For even $s_x + s_y$, add diagonal $(s_x, s_y)-(s_x+1, s_y+1)$ when $s_y$ is even.
+  When $s_y$ is odd, add $(s_x+1, s_y)-(s_x, s_y+1)$ instead.
+  Translations by $(2\ZZ)^2$ preserve these parity conditions.
+  The $90^\circ$ rotation $(x, y) \mapsto (y + 1, 2 - x)$ preserves adjacency.
+  Its orbit on $(0,0)$ is $(0,0), (1,2), (3,1), (2,0)$, covering all four parity types modulo $2$.
+  Thus $3^2.4.3.4$ is vertex-transitive.
+
+  \item \textbf{Hexagonal $6^3$ ($m = 2$, degree $3$):}
+  Vertex $(i, j, 0)$ connects to $(i, j, 1)$, $(i-1, j, 1)$, and $(i, j-1, 1)$.
+  Translations act transitively on $(i, j)$, and $(i, j, k) \mapsto (-i, -j, 1-k)$ swaps $k=0$ and $k=1$.
+
+  \item \textbf{Truncated trihexagonal $4.6.12$ ($m = 12$, degree $3$):}
+  Vertices are kagome ($3.6.3.6$) darts $(i, j, k, d)$ with $k \in \{0,1,2\}$ and $d \in \{0,1,2,3\}$.
+  Each dart joins $(i, j, k, d \pm 1 \bmod 4)$ along its 4-cycle and its reverse kagome dart.
+  This planar truncation has vertex figure $4.6.12$ and is vertex-transitive under $p6m$.
+\end{itemize}
+
+\subsection{Certificate Construction Pipeline}
+
+We solve a linear program to maximize $D$ subject to $\ch(v_0; y) \ge D$ for all $y \in \Omega(B_R(v_0))$.
+We use HiGHS interior-point and simplex solvers, followed by $L_1$-sparsification to shrink support.
+We then solve the active basis system over exact rationals $\QQ$ (SymPy \texttt{DomainMatrix}) or snap to a small integer grid $Q$.
+Verification never trusts the LP solver.
+Our standalone verifier replays every rule in pure exact \texttt{fractions.Fraction} (or \texttt{int64\_t} for $4.6.12$).
+
+\section{Theorem 1: Exact Density of the Rhombitrihexagonal Grid ($3.4.6.4$)}
+
+\begin{theorem}\label{thm:3464}
+The minimum density of an identifying code of the infinite rhombitrihexagonal grid $3.4.6.4$ is exactly
+\[
+  d^*(3.4.6.4) = \frac{11}{30}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound ($d^*(3.4.6.4) \ge 11/30$).}
+Take $R = 2$ and $d_{\max} = 1$.
+Every vertex $v_0$ of $3.4.6.4$ has $|B_2(v_0)| = 13$ with $5$ inner vertices whose closed neighborhoods lie inside $B_2(v_0)$.
+Exhaustive DFS over $2^{13} = 8{,}192$ masks yields exactly $|\Omega(B_2(v_0))| = 6{,}016$ locally valid patterns.
+The file \texttt{rhombitrihex\_\allowbreak 3.4.6.4\_\allowbreak exact\_11\_30.json} stores $199$ nonzero entries of $\psi$.
+Every entry is an integer multiple of $1/60$ ($Q = 60$).
+Pure \texttt{Fraction} evaluation over all $6{,}016$ patterns checks $60 \cdot \ch(v_0; y) \ge 22$ with zero violations.
+The standalone verifier repeats this check independently at all six root types $(0, 0, k)$ for $k \in \{0,\dots,5\}$.
+By Lemma~\ref{lem:soundness}, $d^*(3.4.6.4) \ge 22/60 = 11/30$.
+
+\emph{Upper bound ($d^*(3.4.6.4) \le 11/30$).}
+Consider the sublattice with Hermite normal form $H = \begin{pmatrix} 5 & 1 \\ 0 & 1 \end{pmatrix}$ on $\ZZ^2 \times \{0,\dots,5\}$.
+A fundamental domain has $30$ vertices indexed by $6q + k$, with $q = (i - j) \bmod 5$ and $k \in \{0,\dots,5\}$.
+Take codewords $\{0, 1, 2, 6, 7, 8, 12, 13, 19, 25, 26\}$ (\texttt{witness\_3\_4\_6\_4\_\allowbreak 11\_30.json}).
+Every vertex in the fundamental domain is dominated and separated from all distance-$\le 2$ neighbors on the unbounded infinite grid.
+Moreover, exact charge evaluation on the periodic code gives $\ch(v) = 11/30$ at all $30$ vertices, with sum $11$.
+Thus $d^*(3.4.6.4) \le 11/30$.
+\end{proof}
+
+\paragraph{Pure-kernel Lean 4.34.0 formalization and trust boundary.}
+The file \texttt{Rhombitrihexagonal11\_30.lean} has $1{,}584$ lines and $44$ public theorems ($117$ total).
+It imports \texttt{Init} only, with zero Mathlib, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}.
+It compiles in $8.09$\,s in Lean~4.34.0 with zero warnings, using only standard kernel axioms (\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}).
+It proves end-to-end on the infinite grid $V_{3464} = \ZZ^2 \times \mathrm{Fin}\,6$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item Infinite-grid 4-regularity, edge involution, symmetry, and Cayley action (\texttt{nbrs3464\_len}, \texttt{nbrAt\_\allowbreak revEdge}, \texttt{nbrs3464\_\allowbreak symm}, \texttt{fromRoot\_\allowbreak comp}, \texttt{fromRoot\_\allowbreak nbrAt}).
+  \item Full infinite-grid upper bound (\texttt{periodicCode\_\allowbreak isIdentifyingCode}) and exact strip density (\texttt{periodicCode\_\allowbreak strip30\_count}: $11$ of $30$ vertices).
+  \item Global antisymmetry and flow bounds (\texttt{dirFlow60\_antisym}, \texttt{dirFlow60\_bounds}: $|\phi| \le 28$).
+  \item Pure-kernel \texttt{decide} discharging check over all $8{,}192$ 13-bit masks (\texttt{countValidB2\_eq}, \texttt{all\_valid\_ge\_22}).
+  \item Full bridge from \texttt{IsIdentifyingCode} to pointwise lower bound (\texttt{identifyingCode\_\allowbreak validB2}, \texttt{globalCharge60\_\allowbreak eq\_local}, \texttt{every\_vertex\_\allowbreak charge\_ge\_22}).
+  \item Exact finite-region telescoping (\texttt{internalFlow60\_\allowbreak eq\_zero}, \texttt{finite\_region\_\allowbreak density\_bound}) and $N \times N$ cell-box lower bound (\texttt{boxN\_density\_\allowbreak lower\_bound}):
+  \[
+    132 N^2 \le 60 |C \cap \mathrm{box}_N| + 2688 N,
+  \]
+  giving $|C \cap \mathrm{box}_N| / |\mathrm{box}_N| \ge 11/30 - 112/(15N)$ for every identifying code $C$ and every $N \ge 1$.
+\end{itemize}
+\emph{Explicit scope boundary:} Lean proves exact integer inequalities over $\ZZ$ and $\NN$ without Mathlib \texttt{Real}.
+Passing from these finite-region inequalities to the real asymptotic limit $d^*(3.4.6.4) = 11/30$ uses the slow-growth argument above.
+
+\section{Theorem 2: Tight Lower Bound on the Snub Square Grid ($3^2.4.3.4$)}
+
+\begin{theorem}\label{thm:snub}
+The minimum density of an identifying code of the infinite snub square grid $3^2.4.3.4$ satisfies
+\[
+  \frac{7}{22} \le d^*(3^2.4.3.4) \le \frac{9}{28}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound ($d^*(3^2.4.3.4) \ge 7/22$).}
+Take $R = 2$ and $d_{\max} = 2$.
+Every vertex $v_0$ of $3^2.4.3.4$ has $|B_2(v_0)| = 17$ with $6$ inner vertices.
+Exhaustive DFS yields exactly $|\Omega(B_2(v_0))| = 101{,}217$ locally valid patterns.
+The file \texttt{snub\_square\_\allowbreak 3\^{}2.4.3.4\_\allowbreak QQ\_EXACT\_7\_22.json} has $674$ nonzero entries.
+They come from a full-rank SymPy $\QQ$ basis solve.
+Its least common denominator is the $25$-digit integer $2{,}367{,}592{,}596{,}575{,}466{,}786{,}738{,}872$.
+Exact \texttt{Fraction} replay handles this denominator without rounding error.
+It verifies $\ch(v_0; y) \ge 7/22$ across all $101{,}217$ patterns with zero violations.
+By Lemma~\ref{lem:soundness}, $d^*(3^2.4.3.4) \ge 7/22 \approx 0.318182$.
+
+\emph{Upper bound ($d^*(3^2.4.3.4) \le 9/28$).}
+On the $4$-vertex-per-cell lattice, the Hermite normal form $H = \begin{pmatrix} 14 & 7 \\ 0 & 1 \end{pmatrix}$ defines a $56$-vertex fundamental domain.
+File \texttt{witness\_3\_2\_4\_3\_4\_\allowbreak 9\_28.json} stores the $18$ codewords $\{0, 5, 6, 9, 11, 13, 19, 23, 27, 28, 34, 36, 37, 41, 47, 49, 51, 54\}$.
+These match Sampaio's $9/28$ density.
+Our verifier confirms domination, distance-$\le 2$ separation on the infinite grid, exact charge sum $18$, and minimum vertex charge $7/22$.
+\end{proof}
+
+Against Sampaio's $[2/7, 9/28]$, the gain is $7/22 - 2/7 = 5/154$.
+That closes $140/154 = 10/11 \approx 90.9\%$ of the gap.
+The remaining interval has width $9/28 - 7/22 = 1/308 \approx 0.00325$.
+In auxiliary campaign runs (not re-executed inside the standalone verifier), extending to $d_{\max} = 3$ or the 19-vertex patch $P_{19}$ ($382{,}991$ patterns) stayed at $7/22$.
+Auxiliary CaDiCaL SAT sweeps also reported $309$ lattice bases ($237$ with $V \le 144$ plus $72$ targeted, including all $12$ at $44$ vertices for $7/22$) as UNSAT below $9/28$.
+
+\section{Theorem 3: Breaking $3/7$ on Truncated Trihexagonal ($4.6.12$)}
+
+Local balls $B_3$ ($16$ vertices) and $P_{19}$ ($19$ vertices) do not close a 12-gon in $4.6.12$.
+Locally they match the truncated square grid $4.8.8$, whose exact optimum is $3/7$, so local ball discharging plateaus at $3/7$.
+Closing the full 12-gon and its adjacent 6-gons breaks $3/7$ with an extremely compact certificate.
+
+\begin{theorem}\label{thm:4612}
+The minimum density of an identifying code of the infinite truncated trihexagonal grid $4.6.12$ satisfies
+\[
+  \frac{89}{207} \le d^*(4.6.12) \le \frac{13}{30}.
+\]
+\end{theorem}
+
+\begin{proof}
+Every vertex of $4.6.12$ belongs to a unique 12-gon.
+Hence the family $\mathcal{F}_{12}$ of all 12-gons partitions $V(4.6.12)$ into disjoint $12$-vertex tiles.
+Fix $F = (v_0, \dots, v_{11}) \in \mathcal{F}_{12}$ with its six alternating 4-cycles $Q_0, \dots, Q_5$ and six adjacent 6-gons $H_0, \dots, H_5$.
+Let $y_r$ be the unique neighbor of $v_r$ outside $F$, and let $(z_m^{(1)}, z_m^{(2)})$ be the two remaining outer vertices of $H_m$ for $m \in \{0, \dots, 5\}$.
+This yields a $36$-vertex ring $R_{36}(F)$ in which all $24$ vertices of $F \cup Y$ are strictly inner.
+
+Partition $R_{36}(F)$ into six cyclic $6$-bit sectors:
+\[
+  S_m = (v_{2m}, v_{2m+1}, y_{2m}, y_{2m+1}, z_m^{(1)}, z_m^{(2)}), \qquad m \in \ZZ / 6\ZZ.
+\]
+Every domination and distance-$\le 2$ separation constraint involving $F$ or $Y$ touches at most three consecutive sectors $(S_{m-1}, S_m, S_{m+1})$.
+Pruning unreachable 2-sector states leaves exactly $2{,}566$ live states $(S_{m-1}, S_m)$ and $112{,}554$ valid 3-sector transitions $(S_{m-1}, S_m, S_{m+1})$.
+Closed 6-step walks in this directed graph correspond bijectively to all locally valid assignments on $R_{36}(F)$ among all $2^{36} = 68{,}719{,}476{,}736$ bit patterns.
+
+We assign initial charge $1/12$ per codeword in $F$ (so a tile contributes $|F \cap C|/12$ per vertex of $F$).
+We define two zero-sum tables in \texttt{truncated\_trihex\_4.6.12\_\allowbreak QQ\_EXACT\_89\_207.json} ($5{,}216$ bytes, $81$ nonzero entries, $Q = 89{,}424$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Pairwise 4-cycle flow $\phi_Q$ ($63$ nonzero rules):}
+  Each 4-cycle $Q_m$ is shared by exactly two 12-gons $F$ and $F'$.
+  Their rings overlap in $12$ vertices: a $6$-vertex arc $A$ on $F$ and a $6$-vertex arc $B$ on $F'$.
+  Both arcs lie inside $(S_{m-1}, S_m, S_{m+1})$.
+  Let $\kappa_Q(A, B) = \min((A, B), (\mathrm{rev}_6(A), \mathrm{rev}_6(B)))$, where $\mathrm{rev}_6$ reflects the 4-cycle ends.
+  Tile $F$ adds $\phi_Q(\kappa_Q(A, B)) - \phi_Q(\kappa_Q(B, A))$ across $Q_m$.
+  Because swapping $F$ and $F'$ swaps $(A, B)$ and $(B, A)$, the pair sum across every $Q_m$ equals zero identically.
+
+  \item \textbf{Three-way 6-gon flow $\psi_H$ ($18$ nonzero rules):}
+  Each 6-gon $H_m$ is shared by exactly three 12-gons $F_0, F_1, F_2$, contributing three disjoint 2-vertex edges $(e_0, e_1, e_2)$ visible in $(S_m, S_{m+1})$.
+  Let $\kappa_H(a, b, c) = \min((a, b, c), (a^{\mathrm{rev}}, c^{\mathrm{rev}}, b^{\mathrm{rev}}))$.
+  Tile $F_0$ adds
+  \[
+    2\psi_H(\kappa_H(e_0, e_1, e_2)) - \psi_H(\kappa_H(e_1, e_2, e_0)) - \psi_H(\kappa_H(e_2, e_0, e_1))
+  \]
+  across $H_m$.
+  Summing over $F_0, F_1, F_2$ gives coefficient $2 - 1 - 1 = 0$ on every orbit, so the triple sum equals zero identically.
+\end{enumerate}
+
+Both flows are uniformly bounded and cross only bounded graph distance.
+Scale every transition weight by $Q = 89{,}424$ ($Q/12 = 7{,}452$); every edge weight is an exact integer with $|w| \le 32{,}394$.
+Every 6-step walk sum has absolute value at most $194{,}364 \ll 2^{61}$, leaving ample headroom against \texttt{int64\_t} overflow.
+Running an exact zero-float C++17 \texttt{int64\_t} 6-step cyclic DP over all $2{,}566$ start states returns minimum cycle weight
+\[
+  38{,}448 / 89{,}424 = 89/207 \approx 0.429952,
+\]
+with $233$ tight start states.
+Hence every 12-gon tile finishes with average charge at least $89/207$ per vertex.
+By slow growth (analogous to Lemma~\ref{lem:soundness}), $d^*(4.6.12) \ge 89/207$.
+The upper bound $13/30$ is Sampaio's $120$-vertex periodic code~\cite[Figure~10]{Sampaio2026}.
+\end{proof}
+
+Compared against Sampaio's $[3/7, 13/30]$, the gain is $89/207 - 3/7 = 2/1449$, closing $20/69 \approx 29.0\%$ of the gap.
+(As disclosed in Section~1, Tsujimura~\cite{Tsujimura2026} reports $45/104 < 13/30$ as a tighter upper bound, and Bakhodirkhodzhaev~\cite{Timur2026} reports a larger-certificate lower bound near $0.430177$.)
+The distinguishing feature of our certificate is extreme compactness: $5{,}216$ bytes and $81$ rules total.
+In auxiliary runs, CaDiCaL SAT also reported $35$ lattice bases ($V \le 240$) UNSAT below $13/30$.
+
+\section{Automated Hexagonal ($6^3$) Benchmark}
+
+We also ran the automated maximal-overlap pipeline on the hexagonal grid $6^3$ with $R = 3$ and $d_{\max} = 2$.
+Every vertex has $|B_3(v_0)| = 19$, $10$ inner vertices, and exactly $|\Omega(B_3(v_0))| = 217{,}771$ locally valid patterns.
+The certificate \texttt{hexagonal\_6\^{}3\_\allowbreak QQ\_EXACT\_17\_41.json} contains $975$ exact rational rules with LCM denominator $8{,}567{,}576{,}639{,}244$.
+Exact \texttt{Fraction} verification confirms $d^*(6^3) \ge 17/41 \approx 0.414634$ with zero violations.
+This automated run beats Cohen et al.~\cite{Cohen2000} ($2/5$) and Cranston and Yu~\cite{CranstonYu2009} ($12/29 \approx 0.41379$).
+It stays $1/492 \approx 0.00203$ below Cukierman and Yu~\cite{CukiermanYu2013} ($5/12 \approx 0.41667$), logging an honest benchmark ceiling.
+
+\section{Reproducibility, Verification, and Hostile-Audit Checks}
+
+Every artifact in the standalone bundle is verified by two zero-flag commands:
+\begin{verbatim}
+  python3 -I -O verify_all_archimedean_standalone.py
+  lean Rhombitrihexagonal11_30.lean
+\end{verbatim}
+On December 27, 2026, the Python verifier completed in $63.51$\,s with exit code $0$ and zero errors.
+It uses only the Python standard library plus an inline C++17 \texttt{int64\_t} DP check, and replaces \texttt{assert} with explicit \texttt{RuntimeError} checks for \texttt{-O} safety.
+It also rejects duplicate JSON keys and floating-point literals, and checks conservation on three random periodic colorings of $4.6.12$ ($(3,3)$, $(4,5)$, $(5,2)$).
+Lean~4.34.0 compiled \texttt{Rhombitrihexagonal11\_30.lean} in $8.09$\,s with exit code $0$, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Artifact File & Bytes & SHA-256 Prefix (first 16 hex) \\
+\midrule
+\texttt{Rhombitrihexagonal11\_30.lean} & $88{,}692$ & \texttt{b074402fe67047db} \\
+\texttt{verify\_all\_archimedean\_standalone.py} & $36{,}145$ & \texttt{00c96881ce48c0da} \\
+\texttt{rhombitrihex\_3.4.6.4\_exact\_11\_30.json} & $34{,}718$ & \texttt{f8859768d0f67e15} \\
+\texttt{witness\_3\_4\_6\_4\_11\_30.json} & $360$ & \texttt{08302820ad651cec} \\
+\texttt{snub\_square\_3\^{}2.4.3.4\_QQ\_EXACT\_7\_22.json} & $153{,}013$ & \texttt{c4a61973ac2ac90d} \\
+\texttt{witness\_3\_2\_4\_3\_4\_9\_28.json} & $418$ & \texttt{e49b1cf8ba8a0761} \\
+\texttt{truncated\_trihex\_4.6.12\_QQ\_EXACT\_89\_207.json} & $5{,}216$ & \texttt{343215423312e282} \\
+\texttt{hexagonal\_6\^{}3\_QQ\_EXACT\_17\_41.json} & $311{,}836$ & \texttt{b3b0b0f815937440} \\
+\bottomrule
+\end{tabular}
+\caption{Standalone artifact inventory. Full 64-hex digests appear in \texttt{MANIFEST.sha256}.}
+\label{tab:manifest}
+\end{table}
+
+\paragraph{Remaining open tasks.}
+Two clean follow-ups remain open.
+First, closing the $1/308$ gap on $3^2.4.3.4$ between $7/22$ and $9/28$ requires larger factorized patches or a smaller-denominator certificate.
+Second, closing $[89/207, 13/30]$ (or Tsujimura's $[1829/4263, 45/104]$) on $4.6.12$ requires coupling multiple 12-gon rings.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{BenHaim2005}
+Y. Ben-Haim and S. Litsyn, Exact minimum density of codes identifying vertices in the square grid, \emph{J. Discrete Math.} (Society for Industrial and Applied Mathematics) 19 (2005), 69-82.
+
+\bibitem{Cohen1999}
+G. Cohen, S. Gravier, I. Honkala, A. Lobstein, M. Mollard, C. Payan, and G. Z\'emor, Improved identifying codes for the grid, \emph{Electron. J. Combin.} 6 (1999), R19.
+
+\bibitem{Cohen2000}
+G. D. Cohen, I. Honkala, A. Lobstein, and G. Z\'emor, Bounds for codes identifying vertices in the hexagonal grid, \emph{J. Discrete Math.} (Society for Industrial and Applied Mathematics) 13 (2000), 492-504.
+
+\bibitem{CranstonYu2009}
+D. W. Cranston and G. Yu, A new lower bound on the density of vertex identifying codes for the infinite hexagonal grid, \emph{Electron. J. Combin.} 16 (2009), R113.
+
+\bibitem{CukiermanYu2013}
+A. Cukierman and G. Yu, New bounds on the minimum density of an identifying code for the infinite hexagonal grid, \emph{Discrete Appl. Math.} 161 (2013), 2910-2924.
+
+\bibitem{HJL2024}
+O. Hudry, V. Junnila, and A. Lobstein, On Iiro Honkala's contributions to identifying codes, \emph{Fund. Inform.} 191 (2024), 165-196.
+
+\bibitem{KCL1998}
+M. G. Karpovsky, K. Chakrabarty, and L. B. Levitin, On a new class of codes for identifying vertices in graphs, \emph{IEEE Trans. Inform. Theory} 44 (1998), 599-611.
+
+\bibitem{SaloTorma2024}
+V. Salo and I. T\"orm\"a, Finding codes on infinite grids automatically, \emph{Fund. Inform.} 191 (2024), 331-349.
+
+\bibitem{Sampaio2026}
+R. M. Sampaio, Identifying codes of Archimedean grids, \texttt{arXiv:2610.32192v4}, 19 November 2026.
+
+\bibitem{SSW2024}
+R. M. Sampaio, G. A. G. Sobral, and Y. Wakabayashi, Density of identifying codes of hexagonal grids with finite number of rows, \emph{Oper. Res.} (Rech. Op\'er.) 58 (2024), 1633-1651.
+
+\bibitem{Timur2026}
+T. Bakhodirkhodzhaev, Computer-assisted certificates repository \texttt{TimurAutomation/\allowbreak identifying-codes-archimedean}, GitHub, 2026.
+
+\bibitem{Tsujimura2026}
+Y. Tsujimura, Density bounds for identifying codes in the hexagonal and truncated trihexagonal grids, research note, Universion Closure Logic, 2026.
+\end{thebibliography}
+
+\end{document}

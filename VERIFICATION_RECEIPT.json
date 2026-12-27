@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2.0",
-  "timestamp_utc": "2026-12-27T05:14:46Z",
+  "timestamp_utc": "2026-12-27T14:27:24Z",
   "all_passed": true,
   "python_hygiene_passed": true,
-  "total_gems": 10,
-  "total_lean_theorems": 1972,
+  "total_gems": 11,
+  "total_lean_theorems": 2089,
   "gems": [
     {
       "id": "PRF-001",
@@ -515,6 +515,57 @@
         "returncode": 0,
         "elapsed_s": 0.63,
         "stdout_tail": "+ 57/57 consecutive sizes n=4..60 (up to 7^5 = 16,807)\n  [PASS] Suite 4: Theorem 2(2) 256/256 smooth tuples + exact Def 1 rulers for 210, 420, 90\n  [PASS] Suite 5: Theorem 3 (10/10 PrunedSinger receipts + P7/P8^(3) || Erdos-Turan decoupling)\n  [PASS] Suite 6: All 9 notable witnesses verified + 100% CSV export parity\n  [PASS] Suite 7: All 4 explicit negative controls rejected as expected\n  [PASS] Suite 8: MANIFEST.sha256 verified (15 files)\nALL 8 VERIFICATION SUITES PASSED (0 errors, 0 floats).",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "PRF-011",
+      "slug": "011_archimedean_identifying_codes",
+      "passed": true,
+      "lean": {
+        "file": "gems/011_archimedean_identifying_codes/Rhombitrihexagonal11_30.lean",
+        "sha256": "b074402fe67047dbcb08077abc41e71c4dbc82f4f1a0b68240c397aefc70eb46",
+        "passed": true,
+        "theorem_count": 117,
+        "warnings_count": 0,
+        "banned": {
+          "sorry": 0,
+          "admit": 0,
+          "native_decide": 0,
+          "axiom": 0
+        },
+        "axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": {},
+        "elapsed_s": 18.35
+      },
+      "readme_binding": {
+        "readme": "gems/011_archimedean_identifying_codes/README.md",
+        "passed": true,
+        "matched_count": 15,
+        "missing": []
+      },
+      "ste_prose": {
+        "prose_sentences": 46,
+        "over_25_words": 0,
+        "max_allowed_over_25": 0,
+        "passed": true
+      },
+      "mailroom_ratchet": {
+        "passed": true,
+        "dashes": 0,
+        "audit_over_25w": 0
+      },
+      "verifier": {
+        "file": "gems/011_archimedean_identifying_codes/verify_all_archimedean_standalone.py",
+        "sha256": "dbceb0f93c9036304121698caf69789d5cbd08d88200983cf2426c8484c377bd",
+        "passed": true,
+        "returncode": 0,
+        "elapsed_s": 6.37,
+        "stdout_tail": "s exact min=7/22, witness sum(chg)=18, min=7/22)\n[PASS THM 3] d*(4.6.12) >= 89/207 (> 3/7, 29.0% of gap closed! 81 rules, Q=89424, exact int64 DP min=38448/89424 over 2^36 patterns in 3.966s)\n[PASS P1+P3] 6^3: ALL 2 root types symmetric, deg=3, (|B_3|, inner, |Omega|)=(19, 10, 217771) EXACT!\n[PASS THM 4] d*(6^3) >= 17/41 (217,771 pats exact min=17/41)\nALL TORUS-FREE P1-P4 + 4.6.12 EXACT-INT64 CHECKS PASSED (theorems=[1, 2, 3, 4], jobs=4) WITH 0 ERRORS IN 6.25s (stdlib-only, python3 -I -O safe)!",
         "stderr_tail": ""
       }
     }
