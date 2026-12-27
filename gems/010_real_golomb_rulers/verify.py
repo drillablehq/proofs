@@ -159,6 +159,31 @@ def verify_suite_1_theorem1() -> None:
     verify_unique_cert(
         p7, p7_basis, [Fraction(x) for x in [8, 4, 7, 6, 9, 8]], 2, "P7"
     )
+    # Notik (2026, Zenodo v5 doi:10.5281/zenodo.24918955) n = 7 strictly fractional-length witness.
+    p7_frac = [
+        Fraction(0),
+        Fraction(29, 2),
+        Fraction(47, 2),
+        Fraction(28),
+        Fraction(63, 2),
+        Fraction(34),
+        Fraction(105, 2),
+    ]
+    p7_frac_basis = [
+        [0, 0, 0, 1, -1, 0],
+        [0, 0, 1, -1, 0, 0],
+        [0, 1, -1, -1, 0, 0],
+        [1, -1, -1, 0, 0, 0],
+        [0, 1, 1, 1, 1, -1],
+        [-1, -1, 0, 1, 1, 1],
+    ]
+    verify_unique_cert(
+        p7_frac,
+        p7_frac_basis,
+        [Fraction(11), Fraction(25, 2), Fraction(19, 2), Fraction(15, 2), Fraction(11, 2), Fraction(13, 2)],
+        2,
+        "P7_frac_105_2",
+    )
     cur = p7[:]
     for n in range(7, 17):
         verify_def1(cur, f"P7_double_n{n}")
@@ -199,7 +224,7 @@ def verify_suite_1_theorem1() -> None:
     verify_unique_cert(
         p8_q2, p8_q2_basis, [Fraction(x, 2) for x in [21, 14, 21, 15, 4, 7, 9]], 2, "P8_q2"
     )
-    print("  [PASS] Suite 1: Theorem 1 chains (q=2 n=7..16, q=3 n=8..16) and P8^(3), P8^(2) certificates")
+    print("  [PASS] Suite 1: Theorem 1 chains (q=2 n=7..16, q=3 n=8..16), Notik P7_frac (105/2), and P8^(3), P8^(2) certificates")
 
 
 def verify_amplifier_block(name: str, b: dict) -> tuple[Fraction, Fraction, Fraction, int, list[Fraction], list[Fraction]]:

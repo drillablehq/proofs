@@ -134,7 +134,7 @@
       "id": "PRF-006",
       "slug": "006_qary_subspace_code_bounds",
       "title": "35 Lean 4 Kernel-Certified Non-Binary Hamming Block Code Upper Bounds (q = 3, 4, 5) via Linear-Subspace Coset Collisions",
-      "short_result": "35 individual Lean 4.34.0 kernel-certified bounds across Brouwer's q=3,4,5 tables (32 zero-external-assumption) + first-principles F_4^6 proof of A_4(6,3) <= 172 (was 176)",
+      "short_result": "35 individual Lean 4.34.0 kernel-certified bounds across Brouwer's q=3,4,5 tables (32 zero-external-assumption; calibrated vs. Vander Galien Zenodo:25161089: 14 strictly tighter, 1 unique A_3(10,4)<=887, 9 tied incl. first-principles F_4^6 proof of A_4(6,3)<=172, 11 VG tighter)",
       "domain": "Coding Theory",
       "status": "VERIFIED_PUBLIC",
       "date_published": "2026-12-24",
@@ -208,7 +208,7 @@
       "id": "PRF-009",
       "slug": "009_barely_lonely_runners",
       "title": "Primorial Spectral Gaps, Zhang Question 5.1, and Barely Lonely Runners",
-      "short_result": "Unconditional resolution of Zhang Q5.1 (N >= 7), primorial spectral-gap & dual-modification families (identifying E_8 #1/#2), multi-runner & k=2 top-end Q5.2 necessity, sharp (1/2) n ln n envelope, and 45 new E_9..E_21 sets (331.96B exact nodes, 0 Schur-free)",
+      "short_result": "Init-only Lean 4.34.0 formalization of Zhang Q5.1 (N >= 7) & primorial spectral-gap family (prior art calibrated vs. Haoqin Zhang Zenodo:25458894, 20 Dec 2026), plus novel dual-modification family (identifying E_8 #1/#2), multi-runner & k=2 top-end Q5.2 necessity, sharp (1/2) n ln n envelope, and 45 new E_9..E_21 sets (331.96B exact nodes, 0 Schur-free)",
       "domain": "Combinatorial Number Theory",
       "status": "VERIFIED_PUBLIC",
       "date_published": "2026-12-27",
@@ -231,8 +231,8 @@
     {
       "id": "PRF-010",
       "slug": "010_real_golomb_rulers",
-      "title": "Real Golomb Rulers: Exponential Denominators, Sharp n=8 Fractional Threshold, and Quadratic Non-Integral Chamber Optima",
-      "short_result": "Chamber-doubling lifting (non-integral optima for all n >= 7; fractional length L not in Z iff n >= 8), exponential denominators q_max(n) >= 7^floor((n-4)/11) & Nathanson dilation obstruction, exact 2^a 3^b 5^c 7^d realizability, quadratic decoupling limsup L_nonint(n)/G_Z(n) <= 2, 1.33M-LP census (0 < G_Z), & 71x C++17 B&B",
+      "title": "Real Golomb Rulers: Exponential Denominators, Sharp n=7 Fractional Threshold, and Quadratic Non-Integral Chamber Optima",
+      "short_result": "Erratum v1.1: unique chamber optima with fractional length L not in Z iff n >= 7 (Notik 105/2), persistent q = 3 family for all n >= 8 (154/3), exponential denominators q_max(n) >= 7^floor((n-4)/11) & Nathanson dilation obstruction, exact 2^a 3^b 5^c 7^d realizability, quadratic decoupling limsup L_nonint(n)/G_Z(n) <= 2, 1.33M-LP census (0 < G_Z), & 71x C++17 B&B (citing Eriksson Thm 1.4(a), Lu Thm 5.4, Notik v5)",
       "domain": "Discrete Geometry & Combinatorial Number Theory",
       "status": "VERIFIED_PUBLIC",
       "date_published": "2026-12-27",
@@ -254,13 +254,13 @@
       "committee_verdict": {
         "verdict": "PASS",
         "committee_mode": "panel",
-        "timestamp_utc": "2026-12-27T05:05:39Z",
+        "timestamp_utc": "2026-12-27T22:52:38Z",
         "seat_verdicts": {
           "Anthropic": "PASS",
           "OpenAI": "PASS",
           "Google": "PASS"
         },
-        "verdict_sha256": "7a1abb7bb4e7923046b25e5bccfd99e250ba9ff54d8c6f1498c1facc8c1e1fd1"
+        "verdict_sha256": "a544631688c33aec3fc25e346ca94ba08d163a9ef04c73eebaed740dec240b96"
       }
     },
     {

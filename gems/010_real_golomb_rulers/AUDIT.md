@@ -33,17 +33,30 @@ No custom axioms, `sorry`, `admit`, `native_decide`, or `ofReduceBool` tokens ap
 
 We separate published baselines from new contributions:
 
-1. **Notik (`arXiv:2611.22656v3`, December 2026):**
+1. **Notik (`arXiv:2611.22656v3`, Zenodo v5 `doi:10.5281/zenodo.24918955`):**
    - Prior work: proved `G_R(n) = G_Z(n)` for `n <= 10`, enumerated all feasible chamber vertices for `n <= 7`, and exhibited `P_7` (`L = 42`, `q = 2`) and a `12`-mark witness (`L = 121`).
+     Every feasible vertex for `n <= 6` is integral.
+     At `n = 7`, `76` of `84` non-integral vertices have integer length and `8` (`4` mirror classes: `105/2, 111/2, 119/2, 123/2` in `data/n7_nonintegral_chambers.json`) have strictly fractional half-integral length.
      Notik also posed Section 10 Question 4 asking how close non-integral chamber optima can come to `G_Z(n)`.
-   - New here: Theorem 1 lifts `P_7` to all `n >= 7` and `P_8^(3)` (`L = 154/3`) to prove strictly fractional lengths exist iff `n >= 8`.
+   - Erratum v1.1 (2026-12-27): our first release misread Notik Table 3 as having only integer lengths at `n = 7` and claimed `L not in Z` iff `n >= 8`.
+     Notik's peer-review report corrected this to `n >= 7`.
+     `verify.py` now independently certifies her `n = 7` witness `(0, 29/2, 47/2, 28, 63/2, 34, 105/2)` (`|det| = 2`).
+     The `30 s` `c0` descent sweep did not hit those `8` vertices, so the archived sweep CSV keeps `None` with an explicit note in the manuscript.
+   - New here: `P_8^(3)` (`L = 154/3`) yields exact denominator `3` for all `n >= 8` under doubling (`cor1_2_all_n_ge_8`, Lean file unchanged).
      Theorem 2 proves exponential denominator growth `7^floor((n - 4) / 11)` and simultaneous `2^a 3^b 5^c 7^d` realizability.
      Theorem 3 establishes quadratic-length non-integral chamber optima with `limsup L_nonint(n) / G_Z(n) <= 2`.
      The census finds a unique `n = 9` witness at `L = 52` (ratio `1.182`) and a unique `n = 12` witness at `L = 353/3 < 121`.
-2. **Nathanson (`arXiv:2608.07416`, 2026):**
+2. **Eriksson (29 Nov 2026, `doi:10.5281/zenodo.24731584`):**
+   - Prior work: Theorem 1.4(a) already proved the `2 L + 1` chamber-doubling lifting (our Theorem 1).
+     Section 7 asked when optimal length can be fractional (Q2) and whether arbitrarily large denominators occur (Q3).
+   - New here: our `P_8^(3)` family (`q = 3` for all `n >= 8`) and Theorem 2 (`q_max(n) >= 7^floor((n - 4) / 11)` and `2^a 3^b 5^c 7^d` realizability) answer parts of Q2 and Q3.
+3. **Lu (5 Dec 2026, `doi:10.5281/zenodo.24854542`):**
+   - Prior work: Theorem 5.4 already proved in Lean 4 that unique non-integral chamber optima exist for every `n >= 7`.
+   - Status here: `cor1_1_all_n_ge_7` is an independent `Init`-only Lean 4 formalization of the same existence statement.
+4. **Nathanson (`arXiv:2608.07416`, 2026):**
    - Prior work: defined `Delta`-separated Sidon sets, linked by Notik to real Golomb rulers on `(1 / Delta) Z`.
    - New here: `thm2_nathanson_dilation_bound` proves that capturing all `n`-mark chamber optima requires exponential dilation `Delta(n) >= 7^floor((n - 4) / 11)`.
-3. **Computational Equality Baselines (Genkin, Park-Ara, Tusar, Kyzlasov, Ma-Zhang, Levinstein, 2026):**
+5. **Computational Equality Baselines (Genkin, Park-Ara, Tusar, Kyzlasov, Ma-Zhang, Levinstein, 2026):**
    - Prior work: proved `G_R(n) = G_Z(n)` up to `n = 14` and local optimality of largest-gap Singer cuts.
    - New here: our C++17 dual-simplex solver with exact `__int128` Bareiss leaves runs `71x` faster than Notik Table 1 on arm64 (`n = 10` in `0.464 s`).
      We also log honest negative results for three candidate pruning and cut families.

@@ -12,7 +12,7 @@
   citecolor=blue!55!black,
   urlcolor=blue!55!black,
   pdfauthor={Drillable},
-  pdftitle={Exponential Denominators, Sharp Fractional Thresholds, and Quadratic-Length Non-Integral Chamber Optima for Real Golomb Rulers},
+  pdftitle={Exponential Denominators, Fractional-Length Thresholds, and Quadratic-Length Non-Integral Chamber Optima for Real Golomb Rulers},
   pdfcreator={Drillable},
   pdfproducer={Drillable}
 ]{hyperref}
@@ -39,22 +39,22 @@
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\concat}{\mathbin{\Vert}}
 
-\title{\textbf{Exponential Denominators, Sharp Fractional Thresholds, and Quadratic-Length Non-Integral Chamber Optima for Real Golomb Rulers}}
+\title{\textbf{Exponential Denominators, Fractional-Length Thresholds, and Quadratic-Length Non-Integral Chamber Optima for Real Golomb Rulers}}
 \author{Drillable (AI-Assisted Research Report)\\[3pt]
 \small\textit{Automated search, Lean 4 formalization, and exact rational verification; human review welcomed.}}
-\date{December 27, 2026}
+\date{December 27, 2026 (Erratum v1.1)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A real $1$-separated Golomb ruler with $n$ marks is a sequence $0 = x_1 < x_2 < \dots < x_n = L$ in $\RR^n$ whose $\binom{n}{2}$ pairwise differences are at least $1$ and pairwise separated by at least $1$. Fixing the total order of all pairwise differences partitions the feasible set into finitely many polyhedral \emph{chambers}. Answering open structural questions posed by Notik (\texttt{arXiv:2611.22656v3}, 7~December~2026) and characterizing the lattice obstruction for Nathanson's $\Delta$-separated Sidon sets (\texttt{arXiv:2608.07416}), we prove three self-contained theorems backed by exact rational certificates:
+A real $1$-separated Golomb ruler with $n$ marks is a sequence $0 = x_1 < x_2 < \dots < x_n = L$ in $\RR^n$ whose $\binom{n}{2}$ pairwise differences are at least $1$ and pairwise separated by at least $1$. Fixing the total order of all pairwise differences partitions the feasible set into finitely many polyhedral \emph{chambers}. We build on Notik~\cite{Notik2026,NotikV5}, Eriksson~\cite{Eriksson2026}, Lu~\cite{Lu2026}, and Nathanson~\cite{Nathanson2026}. We prove self-contained structural theorems backed by exact rational certificates:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Chamber-doubling lifting and sharp $n=8$ fractional-length threshold.} Appending a single mark at $2L_n + 1$ preserves uniqueness and basis determinant. Starting from Notik's $n=7$ half-integral witness yields unique non-integral chamber optima for all $n \ge 7$; starting from an explicit $n=8$ third-integral witness $P_8^{(3)}$ of length $154/3$ shows that unique chamber optima with \emph{strictly fractional length} ($L \notin \ZZ$) exist if and only if $n \ge 8$.
-  \item \textbf{Exponential denominator growth and simultaneous $2^a 3^b 5^c 7^d$ realizability.} Using six exact-certified fractional-slope amplifier blocks and block-triangular dual gluing, we prove that for every $n \ge 4$ there exists a unique chamber optimum whose reduced total-length denominator satisfies $\qmax(n) \ge 7^{\lfloor (n-4)/11 \rfloor} \approx 1.1935^n$ (forcing the minimal lattice dilation $\Delta(n)$ in Nathanson's equivalence to grow exponentially), and that every denominator $2^a 3^b 5^c 7^d$ with $a,b,c,d \in \ZZ_{\ge 0}$ is realized exactly as the reduced length denominator of a unique chamber optimum.
+  \item \textbf{Fractional-length threshold ($n \ge 7$) and persistent odd-denominator family ($n \ge 8$).} Appending a mark at $2L_n + 1$ preserves uniqueness and basis determinant. This was proved earlier by Eriksson (Theorem~1.4(a)). Our independent Lean~4 proof also recovers Lu's Theorem~5.4 for non-integral optima at all $n \ge 7$. Strictly fractional optimal lengths ($L \notin \ZZ$) exist if and only if $n \ge 7$. Erratum v1.1 corrects our earlier $n \ge 8$ claim using Notik's verified $n=7$ witness of length $105/2$. Starting from an explicit $n=8$ third-integral witness $P_8^{(3)}$ of length $154/3$ proves that unique chamber optima of exact reduced length denominator $3$ exist for every $n \ge 8$, partially answering Eriksson's Section~7 Q2.
+  \item \textbf{Exponential denominator growth and simultaneous $2^a 3^b 5^c 7^d$ realizability.} Using six exact-certified fractional-slope amplifier blocks and block-triangular dual gluing, we prove that for every $n \ge 4$ there exists a unique chamber optimum whose reduced total-length denominator satisfies $\qmax(n) \ge 7^{\lfloor (n-4)/11 \rfloor} \approx 1.1935^n$ (forcing the minimal lattice dilation $\Delta(n)$ in Nathanson's equivalence to grow exponentially), and that every denominator $2^a 3^b 5^c 7^d$ with $a,b,c,d \in \ZZ_{\ge 0}$ is realized exactly as the reduced length denominator of a unique chamber optimum, answering Eriksson's Section~7 Q3 (unbounded denominators) and parts of Q2.
   \item \textbf{Universal block-decoupling and quadratic-length ratio bound.} Gluing a unique non-integral prefix $A \in \{P_7, P_8^{(3)}\}$ onto a pruned Singer ruler yields, for every sufficiently large $n$, an $n$-mark chamber whose \emph{every} optimal vertex is non-integral with total length $\Lni(n) \le 2n^2 + O(n^{1.525})$, establishing $\limsup_{n\to\infty} \Lni(n)/\GZ(n) \le 2$.
 \end{enumerate}
-We supplement these proofs with an empirical census of $1{,}330{,}835$ LP solves across $n = 7,\dots,20$ ($13{,}356$ certified non-integral chamber optima in the main sweep, zero counterexamples below $\GZ(n)$), a self-contained C++17 zero-Phase-I dual-simplex branch-and-bound benchmark with exact \texttt{\_\_int128} Bareiss leaf certificates ($71\times$ faster than Notik's Table~1 on archived Apple arm64 runs; $n=10$ in $0.464$\,s), honest null results for three candidate pruning/cut families, a self-contained \texttt{Init}-only Lean~4.34.0 formalization (\texttt{RealGolombChamberGeometry.lean}, $150$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only), and a zero-dependency pure-Python verifier (\texttt{verify.py}) checking every certificate and theorem instance in exact \texttt{Fraction} arithmetic.
+We supplement these proofs with an empirical census of $1{,}330{,}835$ LP solves across $n = 7,\dots,20$ ($13{,}356$ certified non-integral chamber optima in the main sweep, zero counterexamples below $\GZ(n)$). Our C++17 zero-Phase-I dual-simplex branch-and-bound benchmark uses exact \texttt{\_\_int128} Bareiss leaf certificates ($71\times$ faster than Notik's Table~1 on archived Apple arm64 runs; $n=10$ in $0.464$\,s). We also log honest null results for three pruning and cut families. All core theorems reside in \texttt{Init}-only Lean~4.34.0 (\texttt{RealGolombChamberGeometry.lean}, $150$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms). A pure-Python script (\texttt{verify.py}) checks every certificate, Notik's $105/2$ witness, and theorem instances in exact \texttt{Fraction} arithmetic.
 \end{abstract}
 
 \section{Introduction and Prior-Art Calibration}
@@ -66,21 +66,28 @@ An integer Golomb ruler of $n$ marks is a set $0 = x_1 < x_2 < \dots < x_n$ in $
 \end{equation}
 Let $\GR(n) = \inf x_n$ over all such rulers. Because every integer Golomb ruler satisfies~\eqref{eq:def1}, we have $\GR(n) \le \GZ(n)$ for all $n \ge 2$. Classical counting arguments of Erd\H{o}s~\cite{Erdos1997} and Cilleruelo-Ruzsa~\cite{CillerueloRuzsa2004} (reproved in Notik~\cite[Theorem~3]{Notik2026}) give $n(\sqrt{n}-1)^2 \le \GR(n) \le \GZ(n) \le n^2 + o(n^2)$, so $\GR(n) \sim \GZ(n) \sim n^2$.
 
-\paragraph{Prior-art status (as of December 26, 2026).}
-Global equality $\GR(n) = \GZ(n)$ has been proved computationally up to $n = 14$: Notik~\cite{Notik2026} established $n \le 10$ via certified branch-and-bound and exhaustively enumerated all feasible chamber vertices for $n \le 7$; Genkin~\cite{Genkin2026} proved $n = 11, 12$; Park and Ara~\cite{ParkAra2026} claimed $n = 13$ ($106$); Tu\v{s}ar~\cite{Tusar2026} established $\GR(14) \ge 121$; and Kyzlasov~\cite{Kyzlasov2026} proved $\GR(14) = \GZ(14) = 127$ (using $\GR(13)=106$). Local chamber optimality of all largest-gap Singer cuts was conjectured by Notik and proved by Ma-Zhang~\cite{MaZhang2026} and Levinstein~\cite{Levinstein2026}.
+\paragraph{Prior-art status and erratum v1.1 (December 27, 2026).}
+Global equality $\GR(n) = \GZ(n)$ has been proved computationally up to $n = 14$. Notik~\cite{Notik2026} established $n \le 10$ via certified branch-and-bound and enumerated all feasible chamber vertices for $n \le 7$. Genkin~\cite{Genkin2026} proved $n = 11, 12$, Park and Ara~\cite{ParkAra2026} claimed $n = 13$ ($106$), and Tu\v{s}ar~\cite{Tusar2026} established $\GR(14) \ge 121$. Kyzlasov~\cite{Kyzlasov2026} proved $\GR(14) = \GZ(14) = 127$ (using $\GR(13)=106$). Local chamber optimality of all largest-gap Singer cuts was conjectured by Notik and proved by Ma-Zhang~\cite{MaZhang2026} and Levinstein~\cite{Levinstein2026}.
 
-On non-integral behavior, Notik proved exhaustively that every feasible chamber vertex for $n \le 6$ is integral, while at $n = 7$ there appear $84$ non-integral feasible vertices, all half-integral ($q = 2$) and all of \emph{integer} total length (shortest length $33$, non-unique; shortest unique length $42$, Proposition~1 of~\cite{Notik2026}). She also exhibited a single $12$-mark Singer-cut unique half-integral chamber optimum of integer length $121$ (Proposition~2 of~\cite{Notik2026}), ruled out universal floor/ceiling rounding, and asked in Section~10, Question~4:
+On non-integral behavior, Notik~\cite{Notik2026,NotikV5} proved exhaustively that every feasible chamber vertex for $n \le 6$ is integral, while at $n = 7$ there appear $84$ non-integral feasible vertices, all half-integral ($q = 2$). Of those $84$ vertices, $76$ have integer total length (shortest length $33$, non-unique; shortest unique integer length $42$, Proposition~1 of~\cite{Notik2026}) and $8$ ($4$ up to mirror image) have strictly fractional total length: $105/2$, $111/2$, $119/2$, and $123/2$ (stored in \texttt{data/n7\_nonintegral\_chambers.json} inside \texttt{Real\_Golomb\_rulers\_code\_data.zip} in Zenodo v5~\cite{NotikV5}). She also exhibited a single $12$-mark Singer-cut unique half-integral chamber optimum of integer length $121$ (Proposition~2 of~\cite{Notik2026}), ruled out universal floor/ceiling rounding, and asked in Section~10, Question~4:
 \begin{quote}
   \emph{``Non-integral chamber optima exist from $n = 7$ on, yet no global optimum found so far is non-integral. What keeps them away from the optimum? How close to $\GZ(n)$ can a non-integral chamber optimum come?''}
 \end{quote}
+Two earlier Zenodo preprints overlap our Section~3 results and must be credited explicitly:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Eriksson} (29~November~2026, \cite{Eriksson2026}): Theorem~1.4(a) already proved the $2L + 1$ chamber-doubling lifting (our Theorem~\ref{thm:doubling}). Section~7 asks when optimal length can be fractional (Q2) and whether arbitrarily large denominators occur (Q3).
+  \item \textbf{Lu} (5~December~2026, \cite{Lu2026}): Theorem~5.4 already proved in Lean~4 that unique non-integral chamber optima exist for every $n \ge 7$ (our Corollary~\ref{cor:q2}).
+\end{itemize}
+\emph{Erratum v1.1 (27~December~2026):} Our initial release misread Notik's Table~3 as having only integer lengths at $n = 7$ and incorrectly stated that strictly fractional length occurs if and only if $n \ge 8$; it also omitted citations to~\cite{Eriksson2026} and~\cite{Lu2026}. Following peer-review feedback from Esther Notik, we independently verified her $n = 7$, $L = 105/2$ counterexample in exact rational arithmetic (Table~\ref{tab:p7frac-cert} and \texttt{verify.py}), corrected the threshold to $n \ge 7$, and added the three Zenodo citations~\cite{NotikV5,Eriksson2026,Lu2026}. Our Lean~4 file is unchanged; \texttt{cor1\_2\_all\_n\_ge\_8} proves only sufficiency of exact denominator~$3$ for $n \ge 8$.
+
 She further observed~\cite[Section~9]{Notik2026} the exact equivalence with Nathanson's $\Delta$-separated Sidon sets~\cite{Nathanson2026}: letting $D_\Delta(n)$ be the least diameter of an $n$-element integer set whose pair sums $x_i + x_j$ ($i \le j$) are pairwise at least $\Delta$ apart, the rational real rulers with marks in $\frac{1}{\Delta}\ZZ$ are precisely $\frac{1}{\Delta}$ times such sets, so $\GR(n) = \min_{\Delta \ge 1} D_\Delta(n)/\Delta$.
 
-\paragraph{Our results.}
-We do not claim a counterexample to $\GR(n) = \GZ(n)$ (all $1.33\mathrm{M}$ LPs in our census satisfy $L \ge \GZ(n)$). Instead, we resolve the structural theory of non-integral chamber optima across all $n$:
+\paragraph{Our results (distinguished from prior work).}
+We do not claim a counterexample to $\GR(n) = \GZ(n)$ (all $1.33\mathrm{M}$ LPs in our census satisfy $L \ge \GZ(n)$). Separating prior results~\cite{Notik2026,NotikV5,Eriksson2026,Lu2026} from our new contributions:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \textbf{Theorem~\ref{thm:doubling} (Chamber-Doubling Lifting) \& Corollaries~\ref{cor:q2}-\ref{cor:n8}:} Unique non-integral chamber optima exist for all $n \ge 7$ (with $q=2$), and unique chamber optima of \emph{strictly fractional length} ($L \notin \ZZ$) exist if and only if $n \ge 8$ (with $q=3$).
-  \item \textbf{Theorem~\ref{thm:expdenom} (Exponential Denominators):} We prove $\qmax(n) \ge 7^{\lfloor (n-4)/11 \rfloor} \approx 1.1935^n$ for all $n \ge 4$ (implying exponential minimal lattice dilation $\Delta(n)$ for Nathanson's Sidon sets to capture all real Golomb chamber optima), and show that every $2^a 3^b 5^c 7^d$ ($a,b,c,d \in \ZZ_{\ge 0}$) occurs exactly as the reduced length denominator of a unique chamber optimum.
-  \item \textbf{Theorem~\ref{thm:quadratic} (Universal Block-Decoupling \& Quadratic Bound):} For both $q=2$ and $q=3$ and all large $n$, some $n$-mark chamber has only non-integral optima with prefix denominator $q$. Their total length obeys $\Lni(n) \le 2n^2 + O(n^{1.525})$, giving $\limsup_{n\to\infty} \Lni(n)/\GZ(n) \le 2$.
+  \item \textbf{Theorem~\ref{thm:doubling} \& Corollaries~\ref{cor:q2}-\ref{cor:n8} (Section~3):} Theorem~\ref{thm:doubling} (Eriksson~\cite[Theorem~1.4(a)]{Eriksson2026}) and Corollary~\ref{cor:q2} (Lu~\cite[Theorem~5.4]{Lu2026}) are independently formalized here in \texttt{Init}-only Lean~4. Strictly fractional lengths ($L \notin \ZZ$) exist if and only if $n \ge 7$ (via Notik's $105/2$ witness~\cite{NotikV5}). Our new \textbf{$q = 3$ family} starting from $P_8^{(3)}$ ($L = 154/3$) proves unconditionally that unique chamber optima with exact odd length denominator~$3$ exist for every $n \ge 8$ (partially answering Eriksson's Section~7 Q2).
+  \item \textbf{Theorem~\ref{thm:expdenom} (Exponential Denominators, new):} We prove $\qmax(n) \ge 7^{\lfloor (n-4)/11 \rfloor} \approx 1.1935^n$ for all $n \ge 4$ (implying exponential minimal lattice dilation $\Delta(n)$ for Nathanson's Sidon sets to capture all real Golomb chamber optima), and show that every $2^a 3^b 5^c 7^d$ ($a,b,c,d \in \ZZ_{\ge 0}$) occurs exactly as the reduced length denominator of a unique chamber optimum, answering Eriksson's Section~7 Q3 and parts of Q2.
+  \item \textbf{Theorem~\ref{thm:quadratic} (Universal Block-Decoupling \& Quadratic Bound, new):} For both $q=2$ and $q=3$ and all large $n$, some $n$-mark chamber has only non-integral optima with prefix denominator~$q$ and length at most $2n^2 + O(n^{1.525})$, so $\limsup_{n\to\infty} \Lni(n)/\GZ(n) \le 2$.
   \item \textbf{Census, Fast Exact B\&B, and Independent Checker (Section~\ref{sec:empirical}):} Across $n = 7,\dots,20$ we record certified non-integral chamber optima with gaps as small as $+8$ ($L=52$ vs.\ $\GZ(9)=44$, ratio $1.182$) and mark denominators up to $18$ ($n=18, 20$), report exact C++17 B\&B benchmarks with mandatory $T = \GZ(n)+1$ soundness tests and honest null ablations (Wall~\#1), and ship a zero-dependency \texttt{python3 -I -O} verifier.
 \end{itemize}
 
@@ -107,9 +114,9 @@ The $M$ inequalities in~\eqref{eq:chamber} imply all $\binom{M}{2}$ separation c
 
 Notice that by Cramer's rule, $|\det M_0| \cdot g^* \in \ZZ^k$, so the reduced denominator of any coordinate (and of the total length $L$) divides $|\det M_0|$. We write $\Lni(n)$ for the minimum total length of a non-integral chamber optimum ($g^* \in \QQ^k \setminus \ZZ^k$ minimizing $\one_k^T g$ over its chamber), and $\qmax(n)$ for the maximum reduced denominator of the \emph{total length} $L(P)$ among unique $n$-mark chamber optima. (Clearly the LCM denominator of the mark coordinates is always at least the reduced denominator of $L(P)$, so lower bounds on $\qmax(n)$ apply equally to mark denominators and to Nathanson's dilation $\Delta(n)$.)
 
-\section{Chamber-Doubling Lifting and the Sharp \texorpdfstring{$n=8$}{n=8} Threshold}
+\section{Chamber-Doubling Lifting and Fractional-Length Thresholds}
 
-\begin{theorem}[Chamber-doubling lifting]\label{thm:doubling}
+\begin{theorem}[Chamber-doubling lifting; prior: Eriksson~{\cite[Theorem~1.4(a)]{Eriksson2026}}]\label{thm:doubling}
   Let $P_n = (0 = x_1 < x_2 < \dots < x_n = L_n)$ be a real $1$-separated Golomb ruler that is the unique shortest point of its chamber $\mathcal{C}(P_n)$, certified by a nonsingular $k \times k$ tight-row basis $M_{n-1} g = \one_{n-1}$ ($k = n - 1$) with strictly positive dual multipliers $y = M_{n-1}^{-T}\one_{n-1} > 0$. Define the $(n+1)$-mark ruler
   \[
     P_{n+1} = (x_1, x_2, \dots, x_n, 2L_n + 1).
@@ -143,15 +150,21 @@ Notice that by Cramer's rule, $|\det M_0| \cdot g^* \in \ZZ^k$, so the reduced d
   Every entry of $y^{(n+1)}$ is strictly positive, and $\sum_{r=1}^n y_r^{(n+1)} = 2L_n + 1 = L_{n+1}$. Lemma~\ref{lem:dual-uniq} concludes the proof.
 \end{proof}
 
-\begin{corollary}[Unique non-integral chamber optima for all $n \ge 7$]\label{cor:q2}
-  Starting from Notik's Proposition~1 ruler $P_7 = (0, 9, 14, \frac{33}{2}, 20, 32, 42)$ ($L_7 = 42$, $|\det M_6| = 2$, $y = (8,4,7,6,9,8)^T$), iterated application of Theorem~\ref{thm:doubling} produces for every $n \ge 7$ a unique half-integral chamber optimum of integer length $L_n = 43 \cdot 2^{n-7} - 1$.
+\begin{corollary}[Unique non-integral chamber optima for all $n \ge 7$; prior: Lu~{\cite[Theorem~5.4]{Lu2026}}]\label{cor:q2}
+  Start from Notik's Proposition~1 ruler $P_7 = (0, 9, 14, \frac{33}{2}, 20, 32, 42)$, with $L_7 = 42$, $|\det M_6| = 2$, and $y = (8,4,7,6,9,8)^T$. Iterated Theorem~\ref{thm:doubling} gives, for every $n \ge 7$, a unique half-integral chamber optimum of integer length $L_n = 43 \cdot 2^{n-7} - 1$. (Lu~\cite[Theorem~5.4]{Lu2026} proved this in Lean~4 earlier. Our \textup{\texttt{Init}}-only theorem \textup{\texttt{cor1\_1\_all\_n\_ge\_7}} is an independent formalization.)
 \end{corollary}
 
-\begin{corollary}[Sharp $n=8$ threshold for strictly fractional length]\label{cor:n8}
-  For $n \le 7$, every chamber optimum has integer length. For every $n \ge 8$, there exists a unique chamber optimum of strictly fractional length ($L_n \notin \ZZ$) with exact denominator $3$.
+\begin{corollary}[Sharp $n=7$ fractional-length threshold and persistent $q=3$ family for $n \ge 8$]\label{cor:n8}
+  Unique chamber optima of strictly fractional length ($L_n \notin \ZZ$) exist if and only if $n \ge 7$. Moreover, for every $n \ge 8$, there exists a unique chamber optimum of strictly fractional length with exact reduced denominator~$3$.
 \end{corollary}
 \begin{proof}
-  For $n \le 7$, this follows from Notik's exhaustive enumeration of all feasible chamber vertices~\cite[Table~2 and Table~3]{Notik2026}. At $n = 8$, consider the third-integral ruler
+  For $n \le 6$, every feasible chamber vertex is integral by Notik's exhaustive enumeration~\cite[Table~2]{Notik2026}. At $n = 7$, Notik's Zenodo v5 archive~\cite{NotikV5} lists $8$ non-integral feasible vertices ($4$ mirror pairs). Their fractional lengths are $105/2$, $111/2$, $119/2$, and $123/2$. For the shortest witness,
+  \[
+    P_7^{\mathrm{frac}} = \left(0,\; \frac{29}{2},\; \frac{47}{2},\; 28,\; \frac{63}{2},\; 34,\; \frac{105}{2}\right),
+  \]
+  the gap vector is $g = (\frac{29}{2}, 9, \frac{9}{2}, \frac{7}{2}, \frac{5}{2}, \frac{37}{2})^T$. Table~\ref{tab:p7frac-cert} lists six tight adjacent chamber rows forming a basis $M_6$ with $|\det M_6| = 2$. Its positive dual vector $y = (11, \frac{25}{2}, \frac{19}{2}, \frac{15}{2}, \frac{11}{2}, \frac{13}{2})^T$ satisfies $M_6^T y = \one_6$ and $\sum y_r = \frac{105}{2}$. By Lemma~\ref{lem:dual-uniq}, $P_7^{\mathrm{frac}}$ is the unique shortest point of its chamber (verified directly in \texttt{verify.py}).
+
+  At $n = 8$, consider the third-integral ruler
   \[
     P_8^{(3)} = \left(0,\; \frac{7}{3},\; \frac{17}{3},\; \frac{31}{3},\; \frac{59}{3},\; \frac{79}{3},\; \frac{115}{3},\; \frac{154}{3}\right),
   \]
@@ -166,6 +179,27 @@ Notice that by Cramer's rule, $|\det M_0| \cdot g^* \in \ZZ^k$, so the reduced d
   \]
   since $\gcd(157 \cdot 2^{n-8}, 3) = 1$.
 \end{proof}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Exact $6$-row unique-optimality certificate at $n=7$ for Notik's fractional-length witness $P_7^{\mathrm{frac}} = (0, \frac{29}{2}, \frac{47}{2}, 28, \frac{63}{2}, 34, \frac{105}{2})$ ($L = 105/2$, $|\det M_6| = 2$; Zenodo v5~\cite{NotikV5}), verified in exact \texttt{Fraction} arithmetic in \texttt{verify.py}.}
+  \label{tab:p7frac-cert}
+  \small
+  \begin{tabular}{@{}lrc@{}}
+    \toprule
+    Adjacent chamber row & $y_r$ & Diffs at $P_7^{\mathrm{frac}}$ \\
+    \midrule
+    $g_4 - g_5 \ge 1$ & $11$ & $5/2 \to 7/2$ \\
+    $g_3 - g_4 \ge 1$ & $25/2$ & $7/2 \to 9/2$ \\
+    $g_2 - g_3 - g_4 \ge 1$ & $19/2$ & $8 \to 9$ \\
+    $g_1 - g_2 - g_3 \ge 1$ & $15/2$ & $27/2 \to 29/2$ \\
+    $g_2 + g_3 + g_4 + g_5 - g_6 \ge 1$ & $11/2$ & $37/2 \to 39/2$ \\
+    $-g_1 - g_2 + g_4 + g_5 + g_6 \ge 1$ & $13/2$ & $28 \to 29$ \\
+    \midrule
+    \multicolumn{3}{r}{$\sum y_r = 105/2$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \begin{table}[!htb]
   \centering
@@ -193,12 +227,12 @@ Notice that by Cramer's rule, $|\det M_0| \cdot g^* \in \ZZ^k$, so the reduced d
 \end{table}
 
 \begin{remark}
-  At $n = 8$, the shortest strictly fractional-length unique chamber optimum found in our census is $P_8^{(2)} = (0, 1, \frac{11}{2}, 12, 25, \frac{55}{2}, 42, \frac{91}{2})$, certified in Table~\ref{tab:p8-certs}(b) with length $L = \frac{91}{2}$ (gap $+\frac{23}{2}$ above $\GZ(8)=34$). Note, however, that doubling $P_8^{(2)}$ yields $2(91/2)+1 = 92 \in \ZZ$, so an odd denominator such as $P_8^{(3)}$ is essential for maintaining strictly fractional length under Theorem~\ref{thm:doubling}.
+  At $n = 8$, the shortest strictly fractional-length unique chamber optimum found in our census is $P_8^{(2)} = (0, 1, \frac{11}{2}, 12, 25, \frac{55}{2}, 42, \frac{91}{2})$, certified in Table~\ref{tab:p8-certs}(b) with length $L = \frac{91}{2}$ (gap $+\frac{23}{2}$ above $\GZ(8)=34$). Note, however, that doubling any half-integral length such as $P_7^{\mathrm{frac}}$ ($2(105/2)+1 = 106 \in \ZZ$) or $P_8^{(2)}$ ($2(91/2)+1 = 92 \in \ZZ$) yields an integer, so an odd denominator such as $P_8^{(3)}$ ($L = 154/3$) is essential for maintaining strictly fractional length under Theorem~\ref{thm:doubling}.
 \end{remark}
 
 \section{Exponential Denominator Growth and \texorpdfstring{$2^a 3^b 5^c 7^d$}{2\^{}a 3\^{}b 5\^{}c 7\^{}d} Realizability}\label{sec:expdenom}
 
-Chamber-doubling preserves $|\det M|$. To drive denominator growth exponentially in $n$, we replace single-mark doubling with parametric \emph{fractional-slope amplifier blocks} whose minimum difference floats with the incoming ruler length $L$.
+Chamber-doubling preserves $|\det M|$. To drive denominator growth exponentially in $n$ and answer Eriksson's Section~7 Q3 (whether arbitrarily large denominators occur) and parts of Q2~\cite{Eriksson2026}, we replace single-mark doubling with parametric \emph{fractional-slope amplifier blocks} whose minimum difference floats with the incoming ruler length $L$.
 
 \begin{definition}[Asymptotic fractional-slope amplifier block]\label{def:amp}
   Let $n_B \ge 2$, $k_B = n_B - 1$, and $M_B = \binom{n_B}{2}$. An \emph{$n_B$-mark amplifier block} with threshold $s_{\min} \ge 0$ and slope $y_0 = p/q \in \QQ_{>0}$ consists of a total ordering $\pi_B$ of the $M_B$ pairwise differences and a $k_B$-row submatrix $M_{\mathrm{sub}}$ of the adjacent chamber rows of $\pi_B$ containing the minimum-difference row $a_0$ ($d_{(1)} \ge 1$) as row~$0$, such that:
@@ -411,7 +445,7 @@ To chart the small-$n$ gap between $\Lni(n)$ and $\GZ(n)$ and locate small ampli
 
 \begin{table}[!htb]
   \centering
-  \caption{Exact-certified non-integral chamber optimum census across $n = 7,\dots,20$ combining \texttt{c0} ($591{,}005$ LPs) and \texttt{c4} ($739{,}830$ LPs). Column $q_{\mathrm{mark}}$ gives the largest certified mark LCM denominator ($= |\det M|$ on the corresponding example); entries marked $\dagger$ are non-unique optimal faces (the $n=10$ example $L=123$ has $q_{\mathrm{mark}}=4$ and is non-unique; all $n \ge 11$ max-$q$ examples are unique). Values of $\GZ(n)$ are taken from \texttt{OEIS A003022}.}
+  \caption{Exact-certified non-integral chamber optimum census across $n = 7,\dots,20$ combining \texttt{c0} ($591{,}005$ LPs) and \texttt{c4} ($739{,}830$ LPs). Column $q_{\mathrm{mark}}$ gives the largest certified mark LCM denominator ($= |\det M|$ on the corresponding example); entries marked $\dagger$ are non-unique optimal faces (the $n=10$ example $L=123$ has $q_{\mathrm{mark}}=4$ and is non-unique; all $n \ge 11$ max-$q$ examples are unique). Entry $\ddagger$: our $30$\,s randomized \texttt{c0} sweep sampled $12$ non-integral chambers at $n=7$ and did not hit the $8$ fractional-length vertices ($105/2, 111/2, 119/2, 123/2$) documented in Notik's Zenodo v5 archive~\cite{NotikV5}. Values of $\GZ(n)$ are taken from \texttt{OEIS A003022}.}
   \label{tab:census}
   \small
   \setlength{\tabcolsep}{3.0pt}
@@ -419,7 +453,7 @@ To chart the small-$n$ gap between $\Lni(n)$ and $\GZ(n)$ and locate small ampli
     \toprule
     $n$ & $\GZ(n)$ & Shortest $L$ ($q$) & Gap & Ratio & Shortest uniq.\ $L$ & Shortest $L \notin \ZZ$ & Max $q_{\mathrm{mark}}$ (ex.\ $L$) \\
     \midrule
-    $7$  & $25$  & $33$ ($2$)$^\dagger$ & $+8$    & $1.320$ & $42$ (Prop.~1~\cite{Notik2026}) & None (exhaustive) & $2^\dagger$ ($33$) \\
+    $7$  & $25$  & $33$ ($2$)$^\dagger$ & $+8$    & $1.320$ & $42$ (Prop.~1~\cite{Notik2026}) & Not hit$^\ddagger$ ($105/2$~\cite{NotikV5}) & $2^\dagger$ ($33$) \\
     $8$  & $34$  & $43$ ($2$)$^\dagger$ & $+9$    & $1.265$ & $45$ ($2$) & $91/2$ ($2$), $154/3$ ($3$) & $3$ ($154/3$) \\
     $9$  & $44$  & $\mathbf{52}$ ($2$) & $\mathbf{+8}$ & $\mathbf{1.182}$ & $\mathbf{52}$ ($2$) & $121/2$ ($2$), $281/4$ ($4$) & $4$ ($281/4$) \\
     $10$ & $55$  & $74$ ($2$)$^\dagger$ & $+19$   & $1.345$ & $76$ ($2$) & $157/2$ ($2$) & $4^\dagger$ ($123$) \\
@@ -485,7 +519,7 @@ Three candidate pruning and cut upgrades produced negligible node reduction. Hal
 \paragraph{Lean 4.34.0 kernel formalization.}
 \texttt{RealGolombChamberGeometry.lean} formally proves all three theorems, chamber LP attainment, both corollaries, the Nathanson obstruction, and all $11$ certificates. The file has $4{,}894$ lines of \texttt{Init}-only Lean~4.34.0 with zero Mathlib imports, $150$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero warnings. Every theorem depends only on standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Key kernel-verified declarations include:
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt]\small
-  \item Theorem~1 and Corollaries: \texttt{thm1\_doubling\_uniqueOpt}, \texttt{cor1\_1\_all\_n\_ge\_7}, \texttt{cor1\_2\_all\_n\_ge\_8}.
+  \item Theorem~1 and Corollaries: \texttt{thm1\_doubling\_uniqueOpt} (prior:~\cite{Eriksson2026}), \texttt{cor1\_1\_all\_n\_ge\_7} (prior:~\cite{Lu2026}), \texttt{cor1\_2\_all\_n\_ge\_8} (sufficiency for $n \ge 8$, exact denominator~$3$).
   \item Theorem~2 and gluing: \texttt{BlockCert.sound}, \texttt{lemma2\_gluing\_uniqueOpt}, \texttt{thm2\_exp\_denom\_7},\\ \texttt{thm2\_smooth\_2357}, \texttt{thm2\_nathanson\_dilation\_bound}.
   \item Theorem~3 and attainment: \texttt{exists\_chamber\_min}, \texttt{lemma3\_universal\_block\_decoupling},\\ \texttt{thm3\_pruned\_ruler\_decoupling}, \texttt{thm3\_erdos\_turan\_p8q3\_nonint}.
 \end{itemize}
@@ -495,7 +529,14 @@ All analytic results, JSON certificates, CSV exports, Lean-to-JSON parity checks
 \begin{center}
   \texttt{python3 -I -O verify.py}
 \end{center}
-It verifies: (i) Theorem~\ref{thm:doubling} chains for $q=2$ ($n=7,\dots,16$) and $q=3$ ($n=8,\dots,16$, strictly fractional $L_n$); (ii) all six amplifier certificates in \texttt{certificates/amplifier\_blocks\_exact.json} (including single-gap $d_{(1)}$, full rank, $y^B > 0$, $v_{\mathrm{shift}} > 0$, all non-basic chamber rows, and gap positivity at $s_{\min}$) and byte-for-byte parity with \texttt{RealGolombChamberGeometry.lean}; (iii) the $B_8^{(3)}$ chain ($n=5,\dots,45$, denominators $3^1,\dots,3^5$); (iv) every consecutive integer size $n = 4,5,\dots,60$ ($57/57$) of the $B_{11}^{(7)}$ + doubling construction up to $7^5 = 16{,}807$; (v) all $256/256$ tuples $(a,b,c,d) \in \{0,1,2,3\}^4$ plus explicit glued rulers for $210$, $420$, and $90$; (vi) complete adjacent-row decoupling for $P_7 \concat E_{43,47}$ and $P_8^{(3)} \concat E_{53,59}$; and (vii) four explicit negative controls and \texttt{MANIFEST.sha256} integrity.
+It runs eight exact suites:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item Suite~1: Theorem~\ref{thm:doubling} chains ($q=2$, $n=7,\dots,16$; $q=3$, $n=8,\dots,16$) and Notik's $n=7$ witness $P_7^{\mathrm{frac}}$ ($L = 105/2$~\cite{NotikV5}).
+  \item Suite~2: all six amplifier certificates (\texttt{amplifier\_blocks\_exact.json}) and byte-for-byte parity with \texttt{RealGolombChamberGeometry.lean}.
+  \item Suites~3-4: the $B_8^{(3)}$ chain ($n=5,\dots,45$), consecutive $n = 4,\dots,60$ ($57/57$, up to $7^5 = 16{,}807$), all $256/256$ tuples in $\{0,1,2,3\}^4$, and glued rulers for $210$, $420$, $90$.
+  \item Suites~5-6: adjacent-row decoupling for $P_7 \concat E_{43,47}$ and $P_8^{(3)} \concat E_{53,59}$, $10/10$ pruned Singer receipts, $9$ notable witnesses, and CSV export parity.
+  \item Suites~7-8: four negative controls and full \texttt{MANIFEST.sha256} SHA-256 integrity.
+\end{enumerate}
 
 \paragraph{Open problems.}
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
@@ -532,10 +573,19 @@ For direct inspection without external JSON files, Table~\ref{tab:amp-vectors} p
   \end{tabular}
 \end{table}
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{15}
 \small\raggedright
 \bibitem{Notik2026}
 E.~Notik, \emph{Golomb rulers with real marks: the real and integer optima agree up to ten marks}, preprint, 7~December~2026, \texttt{arXiv:2611.22656v3}, \texttt{doi:10.5281/zenodo.23843508}.
+
+\bibitem{NotikV5}
+E.~Notik, \emph{Golomb rulers with real marks: code and data archive (Zenodo v5)}, including \texttt{data/n7\_nonintegral\_chambers.json} inside \texttt{Real\_Golomb\_rulers\_code\_data.zip}, December~2026, \texttt{doi:10.5281/zenodo.24918955}.
+
+\bibitem{Eriksson2026}
+L.~Eriksson, \emph{Prefix-Complete Rigidity, Integral Duality, and Full Resolution of the Cut Singer Real Golomb Ruler Conjecture}, preprint, 29~November~2026, \texttt{doi:10.5281/zenodo.24731584}.
+
+\bibitem{Lu2026}
+L.~Lu, \emph{Polyhedral Chamber Uniqueness of Real-Mark Golomb Rulers: Finite-Field Constructions, Extremal Certificates, and Lean 4 Formalization}, preprint, 5~December~2026, \texttt{doi:10.5281/zenodo.24854542}.
 
 \bibitem{Genkin2026}
 V.~Genkin, \emph{Real and integer Golomb ruler optima agree up to 12 marks}, preprint (2026), \texttt{doi:10.5281/zenodo.24458582}.
