@@ -298,6 +298,42 @@
         },
         "verdict_sha256": "146a5e0ee6a5a54b1c8b57e9b75ad73328b03dafd93c100df2d373cfa48ec8bc"
       }
+    },
+    {
+      "id": "PRF-012",
+      "slug": "012_holographic_superbalance",
+      "title": "Sharp Circuit-Rank Threshold for Holographic Bell-Extractability: Universal Unicyclic Extraction and Pure-Cactus Obstruction",
+      "short_result": "Universal unicyclic non-saturation (b_1(W) <= 1, all N >= 2, arbitrary bulk outside W) vs. global non-Bell-extractability (tau_max = 0) of the 32-vertex unit-weight C_6 vee C_6 pure bouquet cactus (b_1 = 2, N = 9, 32x44 & compact 32x22 contraction maps), refuting Cactus and Outerplanar global BE conjectures",
+      "domain": "Theoretical Physics / Combinatorics",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-27",
+      "path": "gems/012_holographic_superbalance",
+      "readme": "gems/012_holographic_superbalance/README.md",
+      "audit_summary": "gems/012_holographic_superbalance/AUDIT.md",
+      "lean_file": "gems/012_holographic_superbalance/UnicyclicBellExtractability.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 163,
+      "verify_script": "gems/012_holographic_superbalance/verify_all_holographic_standalone.py",
+      "tags": [
+        "lean4",
+        "holographic-entropy-cone",
+        "superbalance",
+        "bell-extractability",
+        "graph-theory",
+        "contraction-map"
+      ],
+      "committee_verdict": {
+        "verdict": "PASS",
+        "committee_mode": "panel",
+        "timestamp_utc": "2026-12-27T17:23:16Z",
+        "seat_verdicts": {
+          "Anthropic": "PASS",
+          "OpenAI": "ADJUDICATED_PASS",
+          "Google": "PASS",
+          "Adjudicator_Qwen": "DISMISS_TO_PASS"
+        },
+        "verdict_sha256": "5cef0908f535c91c3bf386599e282202a5797e9c92be977dcc831e9699889ce9"
+      }
     }
   ]
 }

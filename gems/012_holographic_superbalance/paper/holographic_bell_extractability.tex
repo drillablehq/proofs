@@ -1,0 +1,729 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfauthor={Drillable},
+  pdftitle={Sharp Circuit-Rank Threshold for Holographic Bell-Extractability: Universal Unicyclic Extraction and Pure-Cactus Obstruction},
+  pdfcreator={Drillable},
+  pdfproducer={Drillable}
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\HEC}{\mathrm{HEC}}
+\newcommand{\Emin}{E_{\min}}
+\newcommand{\bAB}{b_{AB}}
+\newcommand{\iAB}{i_{AB}}
+\newcommand{\taumax}{\tau_{\max}}
+\newcommand{\etaBE}{\eta_{\mathrm{BE}}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cut}{\operatorname{cut}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\pair}[2]{\langle #1, #2 \rangle}
+\newcommand{\1}{\mathbf{1}}
+
+\title{\textbf{Sharp Circuit-Rank Threshold for Holographic Bell-Extractability:\\[3pt]
+Universal Unicyclic Extraction and Pure-Cactus Obstruction}}
+
+\author{Drillable (AI-Assisted Research Report)\\[3pt]
+\small\textit{Automated search, exact contraction certification, and Lean 4 formalization.}}
+
+\date{December 27, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Ju and Czech (arXiv:2611.21726) recently disproved the universal superbalance conjecture for holographic entropy inequalities by exhibiting a non-superbalanced $N=7$ facet inequality heralded by a graph $G$ whose mutual information $I(A:B)$ is not Bell-extractable, while proving that every \emph{tree} graph ($b_1 = 0$) is Bell-extractable and concluding that candidate heralds must contain at least one loop ($b_1 \ge 1$). We establish the exact two-sided topological threshold: \textbf{one loop is never enough}, and \textbf{two loops already suffice even inside pure unit-weight cactus graphs}.
+
+First, for \emph{every} $N \ge 2$, arbitrary positive edge weights, arbitrary boundary-vertex multiplicities and degrees, and arbitrary higher-genus bulk topology outside the $(A,B)$-bridging component $W$ of the inclusion-minimal minimum $AB$-cut $\Emin(AB)$, we prove that if $W$ has circuit rank $b_1(W) \le 1$, then $W$ contains a simple $A$-to-$B$ path crossed exactly once by every minimum $AK$-cut and zero times by every minimum $ABK$-cut (Theorem~\ref{thm:unicyclic-path}). Consequently, no graph with such a component $W$ can saturate any valid holographic entropy inequality $e$ with $\pair{\bAB}{e} > 0$, and every finite unicyclic graph with positive real edge weights admits an exact global Bell-pair extraction $s(G) = \frac{1}{2} I_G(A:B)\,\bAB + s(\tilde{G})$ with $I_{\tilde{G}}(A:B) = 0$ (Theorem~\ref{thm:global-unicyclic}).
+
+Second, the threshold $b_1(W) \le 1$ is \textbf{globally sharp} at $b_1 = 2$ even among unit-weight, zero-splitter, pure cactus graphs. Such graphs are planar, outerplanar, series-parallel, treewidth~$2$, have degree-$1$ external leaves, and forbid $K_4 - e$, $K_4$, and $K_{2,3}$ minors. Specifically, the $32$-vertex pure bouquet cactus $C_6 \vee C_6$ ($|V|=32$, $|E|=33$, $b_1(G) = b_1(\Emin(AB)) = 2$, $N=9$, $I(A:B) = a_0$ for $a_0 \in \{1,2\}$) saturates a contraction-certified $L=5$, $R=15$ composite non-superbalanced inequality ($\sum\alpha = 24$, $\sum\beta = 22$, $\pair{\bAB}{e_{15}} = +2$, verified by a $32\times 22$ binary contraction map). It also saturates a $\Z_2 \times \Z_2$-symmetric $L=5$, $R=27$ inequality ($\sum\alpha = 48$, $\sum\beta = 44$, $\pair{\bAB}{e_{27}} = +4$, $32\times 44$ map). This certifies exact cone-invariant extraction capacity $\taumax(s(C_6 \vee C_6)) = 0$ in $\HEC_9$ (and in $\HEC_{11}$ for the unmerged pullback). It refutes both the Cactus and Outerplanar global Bell-extractability conjectures and guarantees an $N=9$ non-superbalanced facet saturated by $s(C_6 \vee C_6)$ via Farkas' lemma.
+
+Both Theorem~\ref{thm:unicyclic-path} (in $\Z_{\ge 0}$ edge weights) and Theorem~\ref{thm:cactus-nbe} (on the $32$-vertex degree-$1$-leaf $C_6 \vee C_6$ graph with its $32\times 44$ map and $27$ edge-disjoint max-flow packings) are formally kernel-verified in Lean~4.34.0 (\texttt{UnicyclicBellExtractability.lean}, $4{,}489$ lines, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only). A standalone zero-trust verifier accompanies the proof. We also map a strict $4$-tier hierarchy separating graph-template extraction mechanisms (\textsc{LBR}, \textsc{SLBR}, \textsc{Sub-SLBR}) from cone-invariant capacity $\taumax = 0$. In addition, we give a lossless $\Aut(G)$-Reynolds continuous contraction-map LP for contraction-certifiable inequalities and record empirical receipts on the still-open $N=6$ conjecture (\texttt{HolographicSuperbalance.lean}). \emph{Caveats:} both $e_{15}$ and $e_{27}$ are composite inequalities (not decomposed into irreducible $N=9$ facets and not claimed to address Ju and Czech Section~V questions on genuine facets), and the $N=6$ superbalance conjecture remains open.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+In static slices of the AdS/CFT correspondence, the Ryu-Takayanagi (RT) formula~\cite{Ryu:2006bv,Ryu:2006ef} equates the von Neumann entropy of a boundary subregion $S$ to the area of a homologous bulk minimal surface. As established by Bao, Nezami, Ooguri, Stoica, Sully, and Walter~\cite{Bao:2015bfa}, the space of RT-realizable entropy vectors on $N$ named boundary regions (plus a purifier $O$, so $c = N+1$ boundary colors) forms the rational polyhedral \emph{holographic entropy cone} $\HEC_N \subset \R^{2^N - 1}$, realized exactly by minimum-cut weights of finite non-negatively weighted graphs with labeled boundary vertices (equivalently, degree-$1$ labeled leaves).
+
+For over a decade, every known holographic entropy inequality (HEI) beyond subadditivity $I(A:B) = S_A + S_B - S_{AB} \ge 0$~\cite{Araki:1970ba,Lieb:1973cp} (including monogamy of mutual information (MMI)~\cite{Hayden:2011ag}, the $N=5$ cone~\cite{HernandezCuenca:2019wgh}, known $N=6$ facets~\cite{Hernandez-Cuenca:2023iqh,HernandezCuenca:HECDatabase}, and two infinite families~\cite{Czech:2023xed,Czech:2024rco}) was \emph{superbalanced} in the sense of He, Hubeny, and Rangamani~\cite{He:2020xuo}: $\pair{b_{XY}}{e} = 0$ for every pair of distinct atomic regions $X,Y \in \{A,B,\ldots,O\}$, where $b_{XY}$ is the entropy vector of a Bell pair shared by $X$ and $Y$. Recently, Ju and Czech~\cite{Ju:2026nsb} refuted the claim that all HEIs are superbalanced by exhibiting an explicit $N=7$ non-superbalanced facet (and $200{,}000$ non-Bell-extractable extreme rays of $\HEC_7$), traced to the failure of \emph{Bell-extractability}: a graph $G$ with $I_G(A:B) > 0$ need not decompose as $s(G) = \frac{1}{2}I_G(A:B)\,\bAB + s(G')$ with $s(G') \in \HEC_N$.
+
+To guide the search for non-superbalanced facets, Ju and Czech proved in Appendix~A of~\cite{Ju:2026nsb} that every finite edge-weighted \emph{tree} graph ($b_1 = 0$) admits an exact Bell-pair extraction $s(T) = \frac{1}{2}I_T(A:B)\,\bAB + s(\tilde{T})$ with $I_{\tilde{T}}(A:B) = 0$. Consequently, candidate graphs heralding non-superbalanced facets ``must contain at least one loop''~\cite[Sec.~V]{Ju:2026nsb}.
+
+\paragraph{Main contributions.}
+This paper pins down the \emph{exact} sharp circuit-rank threshold between universal Bell-extractability and global non-Bell-extractability, separating the two regimes completely:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+    \item \textbf{Universal Unicyclic Theorem (All $N \ge 2$; Section~\ref{sec:unicyclic}).} One loop is \emph{never} enough. If the inclusion-minimal minimum $AB$-cut $\Emin(AB)$ of any positively weighted graph $G$ contains an $(A,B)$-bridging connected component $W$ of circuit rank $b_1(W) \le 1$, then $W$ contains a simple $A$-to-$B$ path $P$ crossed exactly once by every minimum $AK$-cut (Lemma~L3) and zero times by every minimum $ABK$-cut (Lemma~L4), regardless of $N \ge 2$, edge weights, boundary multiplicities/degrees, or arbitrary higher-genus bulk topology outside $W$ (Theorem~\ref{thm:unicyclic-path}). Hence $G$ cannot saturate any valid inequality $e$ with $\pair{\bAB}{e} > 0$, and every finite unicyclic graph with positive \emph{real} edge weights is globally Bell-extractable (Theorem~\ref{thm:global-unicyclic}).
+    \item \textbf{Global Sharpness Inside Pure Unit-Weight Cactus Graphs (Section~\ref{sec:cactus}).} The threshold $b_1(W) \le 1$ is globally sharp at $b_1 = 2$ even inside unit-weight, zero-splitter, pure cactus graphs. Such graphs are planar, outerplanar, series-parallel, treewidth~$2$, have degree-$1$ leaves, and forbid $K_4-e$, $K_4$, and $K_{2,3}$ minors. The $32$-vertex pure bouquet cactus $C_6 \vee C_6$ ($|V|=32$, $|E|=33$, $b_1(G)=b_1(\Emin(AB))=2$, $N=9$, $a_0 \in \{1,2\}$) saturates a compact $L=5, R=15$ inequality ($e_{15}$, $32\times 22$ binary map, $\pair{\bAB}{e_{15}}=+2$). It also saturates a $\Z_2\times\Z_2$-symmetric $L=5, R=27$ inequality ($e_{27}$, $32\times 44$ map, $\pair{\bAB}{e_{27}}=+4$). Thus $\taumax(s(C_6\vee C_6))=0$ in $\HEC_9$ (and in $\HEC_{11}$ for its unmerged pullback), refuting both the Cactus and Outerplanar global Bell-extractability conjectures (Theorem~\ref{thm:cactus-nbe}, Corollary~\ref{cor:pullback-facet}).
+    \item \textbf{Cone-Invariant Framing and 4-Tier Hierarchy (Section~\ref{sec:hierarchy}).} We separate \emph{graph-template extraction mechanisms} (Tiers~1, 2, and~3) from the \emph{cone-invariant global capacity} $\taumax(s) = \sup\{\tau \ge 0 : s - \tau\bAB \in \HEC_N\} = 0$ (Tier~4). Tier~2 (\textsc{SLBR}) features the degree-$2$ shortcut identity $\Delta_{\mathrm{sym}}$ and bouquet girth threshold $\min(L_1,L_2)\le 5$. Tier~3 (\textsc{Sub-SLBR}) rescues $10/10$ weighted outerplanar non-\textsc{SLBR} killers plus $5$ weighted $N=7,8$ pure cacti.
+    \item \textbf{Lossless Reynolds-LP Contraction Equivalence (Section~\ref{sec:reynolds}).} We prove that for contraction-certifiable weighted inequalities, existence of a binary contraction map (after denominator clearing) is equivalent to feasibility of a continuous linear program over $[0,\beta_j]$ via unary-threshold bit splitting, so $\Aut(G)$-Reynolds averaging (for symmetries preserving the weighted LP) is lossless and LP duals emit explicit violating graphs. We state explicitly that contraction maps are a \emph{sufficient}, not proved complete, validity certificate for arbitrary HEIs.
+    \item \textbf{Formal Verification and Open $N=6$ Receipts (Sections~\ref{sec:n6} and~\ref{sec:verification}).} Both Theorem~\ref{thm:unicyclic-path} ($\Z_{\ge 0}$ weights) and Theorem~\ref{thm:cactus-nbe} ($32$-vertex pure-leaf $C_6 \vee C_6$, $32\times 44$ map, $27$ edge-disjoint max-flow packings) are formalized in Lean~4.34.0. The proof has zero \texttt{sorry}, zero \texttt{native\_decide}, and $11$ main theorems using standard axioms only. We also document empirical audits of $88{,}161$ $N=6$ facet orbits, $123{,}397$ simplest rays, and a $621$M-ray LP oracle for \texttt{HolographicSuperbalance.lean}~\cite{FormalConjectures:HolographicSuperbalance}.
+\end{enumerate}
+
+\paragraph{Prominent caveats and scope.}
+To maintain strict precision:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+    \item The six-party superbalance conjecture \texttt{HolographicSuperbalance.lean} ($N=6$) remains \textbf{open}. Our universal theorem eliminates all $b_1(\Emin(AB)) \le 1$ candidates at $N=6$ (and all $N \ge 2$), and our $N=6$ audits find zero counterexamples.
+    \item Both $e_{15}$ and $e_{27}$ are \textbf{composite} valid inequalities ($\sum \alpha_i > \sum \beta_j$, with $27$ and $30$ nonzero Bell pairings respectively out of $45$). They certify exact $\taumax(s(C_6\vee C_6)) = 0$ and the \emph{existence} of an $N=9$ non-superbalanced facet saturated by $s(C_6\vee C_6)$ via polyhedrality/Farkas' lemma, but we do \emph{not} decompose them into irreducible $N=9$ facets and make \emph{no} claim regarding Ju and Czech's Section~V questions on genuine facets (term-count asymmetry or common LHS overlap).
+    \item Our exhaustive $0/28$ party-reduction check on $C_6 \vee C_6$ ($N=9 \to N=8$) tests single external-color merges under Tier-2 \textsc{SLBR}. It does not rule out weighted or structurally distinct globally NBE pure cacti at $N=7$ or $N=8$.
+\end{itemize}
+
+\section{Preliminaries and Cone-Invariant Capacity}
+\label{sec:prelim}
+
+Let $c = N + 1$ denote the number of boundary colors, labeled $\{A, B, C, \ldots, O\}$ with $N \ge 2$ named regions and purifier $O$ (for $N=9$, the colors are $A,B,C,D,E,F,G,H,I$ and purifier $J \equiv O$). A \emph{weighted holographic graph} $G = (V, E, w, \mathrm{bdy})$ consists of a finite vertex set $V$, symmetric non-negative edge weights $w : V \times V \to \R_{\ge 0}$ with $w(u,u) = 0$ (active edge set $E = \{\{u,v\} : w(u,v) > 0\}$), and a partial boundary coloring $\mathrm{bdy} : V \rightharpoonup [c]$. Multiple boundary vertices may carry the same color, and boundary vertices may have arbitrary degree; conversely, attaching a degree-$1$ leaf of color $q$ to a vertex $u$ via an edge of weight $w_0$ yields an entropy-equivalent \emph{pure-leaf} encoding in the sense of~\cite{Bao:2015bfa,Ju:2026nsb}.
+
+For any vertex subset $Y \subseteq V$, its cut weight is $c_G(Y) := W_G(Y, V \setminus Y) = \sum_{u \in Y,\, v \notin Y} w(u,v)$. A subset $Y$ is \emph{homologous} to a color region $S \subseteq [c]$ if $u \in Y \iff \mathrm{bdy}(u) \in S$ for every boundary vertex $u$. The RT entropy of $S$ is
+\begin{equation}
+    s_G(S) := \min \{ c_G(Y) : Y \text{ homologous to } S \}.
+\end{equation}
+By purity, $s_G(S) = s_G([c]\setminus S)$, so $s_G$ is determined by the $2^N - 1$ non-empty subsets $S \subseteq [c] \setminus \{O\}$. The holographic entropy cone $\HEC_N \subset \R^{2^N - 1}$ is the closed rational polyhedral cone generated by all $s_G$ over finite weighted graphs $G$~\cite{Bao:2015bfa} (equivalently, finite conic combinations of graph entropy vectors, which are closed under disjoint union). Note that in Lean~4 (Section~\ref{sec:verification}), \texttt{WeightedGraph n c} uses $\Z_{\ge 0}$ weights; the exact bridge to $\R_{\ge 0}$ is stated explicitly in Remark~\ref{rem:real-bridge}.
+
+For distinct colors $A, B \in [c]$, let $\bAB(S) := \1[|S \cap \{A,B\}| = 1]$ be the Bell-pair entropy vector and let $\iAB$ represent mutual information $\pair{s}{\iAB} = I_s(A:B) = s(A) + s(B) - s(AB)$. Since $0 \le I_s(A:B)$ and $\pair{\bAB}{\iAB} = 2$, we introduce the \emph{cone-invariant Bell-extraction capacity}:
+\begin{equation}
+    \taumax(s) := \sup \{ \tau \ge 0 : s - \tau\,\bAB \in \HEC_N \}, \qquad
+    \etaBE(s) := \frac{\taumax(s)}{\tfrac{1}{2} I_s(A:B)} \in [0, 1] \quad (\text{for } I_s(A:B) > 0).
+    \label{eq:taumax}
+\end{equation}
+A vector $s \in \HEC_N$ with $I_s(A:B) > 0$ is \emph{globally Bell-extractable} (with respect to $A,B$) if $\etaBE(s) = 1$, and \emph{globally non-Bell-extractable} (NBE) if $\taumax(s) = 0$ (i.e., $\etaBE(s) = 0$). Crucially, $\taumax(s)$ is an intrinsic property of the ray $\R_{\ge 0} s$ inside $\HEC_N$, independent of any graph realization or surgery template. By polyhedrality of $\HEC_N$ and Farkas' lemma (cf.\ Lemmas~L1 and~L2 of~\cite{Ju:2026nsb}), $\taumax(s) = 0$ if and only if there exists a valid linear inequality $e$ ($\pair{s'}{e} \ge 0$ for all $s' \in \HEC_N$) such that
+\begin{equation}
+    \pair{s}{e} = 0 \qquad \text{and} \qquad \pair{\bAB}{e} > 0,
+    \label{eq:nbe-witness}
+\end{equation}
+and crucially \eqref{eq:nbe-witness} certifies $\taumax(s) = 0$ even when $e$ is a \emph{composite} (non-facet) valid inequality. Moreover, writing $e = \sum_p \lambda_p e_p$ ($\lambda_p > 0$) as a positive combination of facets $e_p$ of $\HEC_N$, non-negativity $\pair{s}{e_p} \ge 0$ forces $\pair{s}{e_p} = 0$ for all $p$, while $\pair{\bAB}{e} > 0$ forces $\pair{\bAB}{e_{p^*}} > 0$ for at least one facet $e_{p^*}$; since $I_s(A:B) > 0$ while $\pair{s}{e_{p^*}} = 0$, $e_{p^*} \neq \iAB$ is a genuine non-superbalanced facet of $\HEC_N$ (and cannot be expressed as a superbalanced HEI plus subadditivities by the strong-subadditivity argument of~\cite[Eqs.~(12) and~(13)]{Ju:2026nsb}).
+
+For any finite connected subgraph $H = (V(H), E(H))$ with active edges $E(H)$, its \emph{circuit rank} (first Betti number) is $b_1(H) := |E(H)| - |V(H)| + 1 \ge 0$. A graph is \emph{unicyclic} if $b_1(H) = 1$, and a \emph{cactus} if every edge belongs to at most one simple cycle (equivalently, every biconnected component with at least two edges is a simple cycle). A \emph{bouquet cactus} $C_{L_1} \vee C_{L_2}$ consists of two simple cycles of lengths $L_1, L_2$ sharing a single hub vertex (plus degree-$1$ external boundary leaves).
+
+\section{Universal Unicyclic Bell-Extractability (All $N \ge 2$)}
+\label{sec:unicyclic}
+
+By submodularity of the cut function, $c_G(X) + c_G(Y) \ge c_G(X \cap Y) + c_G(X \cup Y)$, the intersection of two minimum $AB$-cuts is again a minimum $AB$-cut, so there is a unique inclusion-minimal minimum $AB$-cut $X = \Emin(AB) \subseteq V$. It satisfies two fundamental properties:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+    \item \textbf{Strict interior minimality:} For every non-empty subset $T \subseteq X$ containing no boundary vertices, $W_G(T, X \setminus T) > W_G(T, V \setminus X)$ (otherwise $X \setminus T$ would be a strictly smaller minimum $AB$-cut).
+    \item \textbf{Entanglement wedge nesting (Lemma~L4):} For every region $S$ with $A, B \in S$ (i.e., $S = ABK$) and every minimum $S$-cut $Y$, we have $X \subseteq Y$ (since $X \cap Y$ is $AB$-homologous and $X \cup Y$ is $S$-homologous, submodularity yields $c_G(X \cap Y) = c_G(X)$, so minimality of $X$ implies $X \subseteq Y$).
+\end{itemize}
+Whenever $I_G(A:B) > 0$, some connected component $W$ of the induced active subgraph $G[X]$ must contain both an $A$-labeled vertex and a $B$-labeled vertex (otherwise the minimum $AB$-cut would split into disjoint $A$- and $B$-homologous cuts, yielding $s_G(AB) = s_G(A) + s_G(B)$).
+
+\begin{definition}[Directed Preorder Graph $D(W)$]
+Let $X = \Emin(AB)$ and let $W$ be a connected component of $G[X]$. Define the preorder on $V(W)$ by
+\begin{equation}
+    u \preceq v \quad :\Longleftrightarrow \quad \forall\, S \text{ with } A \in S,\, B \notin S,\;\forall \text{ min } S\text{-cut } Y:\; (v \in Y \implies u \in Y).
+\end{equation}
+Define the directed graph $D(W)$ on vertex set $V(W)$ by placing a directed edge $u \to v$ whenever $\{u,v\} \in E(W)$ (i.e., $w(u,v) > 0$) and $u \preceq v$. (Edges with both $u \preceq v$ and $v \preceq u$ are bidirected; edges with neither are absent from $D(W)$.)
+\end{definition}
+
+Note the immediate power of $D(W)$: any simple directed path $P = (v_0, v_1, \ldots, v_\ell)$ in $D(W)$ from an $A$-vertex $v_0$ to a $B$-vertex $v_\ell$ automatically satisfies both Lemma~L3 and Lemma~L4:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+    \item For any separating region $S$ ($A \in S$, $B \notin S$) and any minimum $S$-cut $Y$, we have $v_0 \in Y$, $v_\ell \notin Y$, and $v_{i+1} \in Y \implies v_i \in Y$ along every edge of $P$. Hence the indicator $i \mapsto \1[v_i \in Y]$ is monotonically non-increasing from $1$ to $0$, so $Y$ crosses $P$ \emph{exactly once}. By complement symmetry $Y \mapsto V \setminus Y$, the same holds when $A \notin S, B \in S$.
+    \item For any non-separating region $S$ ($A,B \in S$ or $A,B \notin S$) and any minimum $S$-cut $Y$, entanglement wedge nesting puts all of $X$ (hence all of $P$) entirely inside $Y$ (or entirely outside $Y$), so $Y$ crosses $P$ \emph{zero times}.
+\end{itemize}
+
+\begin{theorem}[Universal Unicyclic Path Extraction and Non-Saturation; Lean~4 Formalized]
+\label{thm:unicyclic-path}
+Let $N \ge 2$, $c = N+1$, and let $G = (V, E, w, \mathrm{bdy})$ be a finite graph with positive weights $w(u,v) > 0$ on $E$ (and arbitrary boundary multiplicities and degrees). Let $X = \Emin(AB)$ and let $W$ be a connected component of $G[X]$ containing both an $A$-vertex and a $B$-vertex. If $b_1(W) \le 1$ (equivalently $2|E(W)| \le 2|V(W)|$), regardless of the topology or genus of $G \setminus W$, then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+    \item \emph{(Directed path existence, \texttt{unicyclic\_ew\_exists\_dirReach}).} There exists a simple directed $A$-to-$B$ path $P \subseteq E(W)$ in $D(W)$, which is crossed exactly once by every minimum $S$-cut separating $A$ and $B$ (Lemma~L3) and zero times by every minimum $S$-cut not separating $A$ and $B$ (Lemma~L4).
+    \item \emph{(Exact integer extraction step, \texttt{exact\_integer\_extraction\_step}).} If $w(u,v) \in \Z_{>0}$ on $E$ and $M = |P| + 1$ (where $|P|$ is the number of edges in $P$, or vertex length $|V(P)| + 1$ as in the Lean proof; either strictly exceeds $|P|$), then the positively weighted graph $G' = M \cdot G - \1_P$ satisfies
+    \begin{equation}
+        s_{G'}(S) + \bAB(S) = M \cdot s_G(S) \qquad \forall\, S \subseteq [c],
+    \end{equation}
+    and every minimum $S$-cut of $G$ remains a minimum $S$-cut of $G'$.
+    \item \emph{(Universal non-saturation, \texttt{unicyclic\_ew\_cannot\_saturate\_non\_superbalanced}).} For any valid linear inequality $e$ on $\HEC_N$ with $\pair{\bAB}{e} > 0$, we have $\pair{s_G}{e} > 0$. Thus no graph with an $(A,B)$-bridging component $W \subseteq \Emin(AB)$ of circuit rank $b_1(W) \le 1$ can be a non-Bell-extractable extreme ray or herald any non-superbalanced HEI for any $N \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the full mathematical argument (matching Sections~2 to~5 of \texttt{Unicyclic\-Bell\-Extractability.lean} step by step). Suppose for contradiction that $D(W)$ contains no directed path from $A \cap W$ to $B \cap W$. Let $R \subseteq V(W)$ be the set of vertices reachable from $A \cap W$ in $D(W)$, and set $S := V(W) \setminus R$. Then $A \cap W \subseteq R$ and $B \cap W \subseteq S$, so both $R$ and $S$ are non-empty. Every edge $e = \{u,v\} \in \partial_W(R, S)$ with $u \in R$, $v \in S$ fails $u \preceq v$, so there exists a separating region $\mathrm{reg}_e$ ($A \in \mathrm{reg}_e$, $B \notin \mathrm{reg}_e$) and a minimum $\mathrm{reg}_e$-cut $Y_e$ with $u \notin Y_e$ and $v \in Y_e$.
+
+Partition $W[R]$ and $W[S]$ into their connected components $C_1, \ldots, C_k$. Because $W$ is connected and $R, S \neq \emptyset$, each component $C$ has $|\partial_W(C, W \setminus C)| \ge 1$. For any subset $U \subseteq C$, define the \emph{interior balance}
+\begin{equation}
+    f_C(U) := W_G(U, V \setminus X) - W_G(U, C \setminus U).
+\end{equation}
+Notice that $f_C$ is \emph{supermodular}: for all $U_1, U_2 \subseteq C$,
+\begin{equation}
+    f_C(U_1 \cap U_2) + f_C(U_1 \cup U_2) = f_C(U_1) + f_C(U_2) + 2\,W_G(U_1 \setminus U_2,\, U_2 \setminus U_1) \ge f_C(U_1) + f_C(U_2).
+    \label{eq:supermod-fC}
+\end{equation}
+Moreover, if $U \subseteq C$ is non-empty and boundary-free, strict interior minimality of $X$ gives
+\begin{equation}
+    f_C(U) < W_G(U, W \setminus C) \le W_G(U, \partial_W(C, W \setminus C)),
+    \label{eq:strict-int-fC}
+\end{equation}
+and crucially, for any $S$-component $C \subseteq S$ and any witness cut $Y_e$ of a boundary edge $e = \{u,v\} \in \partial_W(C, R)$ ($u \in R, v \in C$), the set $U_e := C \cap Y_e$ contains $v$, contains \emph{no} boundary vertices (since $C \subseteq S \subseteq X$ holds no $A$-vertices, only possibly $B$-vertices, and $B \notin \mathrm{reg}_e$ so $B \cap Y_e = \emptyset$), and removing $U_e$ from the minimum cut $Y_e$ cannot decrease $c_G(Y_e)$:
+\begin{equation}
+    0 \le c_G(Y_e \setminus U_e) - c_G(Y_e) = W_G(U_e, Y_e \setminus U_e) - W_G(U_e, V \setminus Y_e).
+\end{equation}
+Splitting $Y_e \setminus U_e$ into $(C \setminus U_e) \cap Y_e = \emptyset$, $(W \setminus C) \cap Y_e$ (only reachable via $\partial_W(C, W \setminus C) \setminus \{e\}$ since $u \notin Y_e$), and $(V \setminus X) \cap Y_e$, and similarly bounding $W_G(U_e, V \setminus Y_e) \ge W_G(U_e, C \setminus U_e) + w(e)$ (since $u \in R \setminus Y_e$), we obtain the key witness inequality:
+\begin{equation}
+    f_C(U_e) \ge w(e) - W_G\bigl(U_e,\, \partial_W(C, W \setminus C) \setminus \{e\}\bigr).
+    \label{eq:witness-S}
+\end{equation}
+Symmetrically, for any $R$-component $C \subseteq R$ and witness cut $Y_e$ of $e = \{u,v\} \in \partial_W(C, S)$ ($u \in C, v \in S$), the set $U_e := C \setminus Y_e$ contains $u$, contains no boundary vertices (since $C \subseteq R$ holds no $B$-vertices and $A \in \mathrm{reg}_e \implies A \subseteq Y_e$), and adjoining $U_e$ to $Y_e$ yields the exact same inequality \eqref{eq:witness-S}.
+
+\smallskip
+\noindent\textbf{Lemma B (No degree-$1$ component).} Suppose $|\partial_W(C, W \setminus C)| = 1$ with unique boundary edge $e$. Then \eqref{eq:witness-S} reads $f_C(U_e) \ge w(e)$, contradicting \eqref{eq:strict-int-fC}, which gives $f_C(U_e) < W_G(U_e, \{e\}) \le w(e)$ (since $U_e$ is already non-empty and boundary-free regardless of whether $C$ itself contains boundary vertices).
+
+\smallskip
+\noindent\textbf{Lemmas C and D (No all-degree-$2$ quotient).} Suppose for contradiction that every component $C_j$ ($j = 1, \ldots, k$) has $|\partial_W(C_j, W \setminus C_j)| = 2$, say boundary edges $e_1, e_2$ with endpoints $x_1, x_2 \in C_j$ (possibly $x_1 = x_2$). Applying \eqref{eq:witness-S} to $U_1 := U_{e_1}$ and $U_2 := U_{e_2}$ gives
+\begin{equation}
+    f_{C_j}(U_1) \ge w(e_1) - \1[x_2 \in U_1]\,w(e_2), \qquad
+    f_{C_j}(U_2) \ge w(e_2) - \1[x_1 \in U_2]\,w(e_1).
+\end{equation}
+Since $x_1 \in U_1$ and $x_2 \in U_2$ by construction:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+    \item If $x_2 \notin U_1$, then $f_{C_j}(U_1) \ge w(e_1) = W_G(U_1, \partial_W(C_j, W \setminus C_j))$, contradicting \eqref{eq:strict-int-fC}.
+    \item Symmetrically, if $x_1 \notin U_2$, then $f_{C_j}(U_2) \ge w(e_2) = W_G(U_2, \partial_W(C_j, W \setminus C_j))$, contradicting \eqref{eq:strict-int-fC}.
+    \item Therefore \emph{both} $x_1, x_2 \in U_1 \cap U_2$, and $f_{C_j}(U_1) + f_{C_j}(U_2) \ge (w(e_1) - w(e_2)) + (w(e_2) - w(e_1)) = 0$.
+\end{itemize}
+By supermodularity \eqref{eq:supermod-fC}, $f_{C_j}(U_1 \cap U_2) + f_{C_j}(U_1 \cup U_2) \ge 0$, so at least one choice $T_j \in \{U_1 \cap U_2, U_1 \cup U_2\}$ satisfies $f_{C_j}(T_j) \ge 0$, is non-empty, is boundary-free, and contains \emph{both} boundary endpoints $\{x_1, x_2\}$. Now take the disjoint union $T := \bigsqcup_{j=1}^k T_j \subseteq X$. Since $T$ contains \emph{both} endpoints of every edge in $\partial_W(R, S)$, no edge of $\partial_W(R, S)$ crosses from $T$ to $X \setminus T$, and $W$ has no edges to $X \setminus W$; therefore
+\begin{equation}
+    W_G(T, V \setminus X) - W_G(T, X \setminus T) = \sum_{j=1}^k \bigl(W_G(T_j, V \setminus X) - W_G(T_j, C_j \setminus T_j)\bigr) = \sum_{j=1}^k f_{C_j}(T_j) \ge 0,
+\end{equation}
+contradicting strict interior minimality of $X$!
+
+\smallskip
+\noindent\textbf{Handshaking.} Every component $C_j$ ($j = 1, \ldots, k$) has boundary degree $d_j := |\partial_W(C_j, W \setminus C_j)| \ge 2$, and at least one has $d_j \ge 3$. Since $\sum_{j=1}^k d_j = 2|\partial_W(R,S)|$ is even, we obtain $\sum_{j=1}^k d_j \ge 2k + 2$. Since each $C_j$ is connected, $2|E(W[C_j])| \ge 2|C_j| - 2$. Summing over $j = 1, \ldots, k$ yields
+\begin{equation}
+    2|E(W)| = \sum_{j=1}^k 2|E(W[C_j])| + \sum_{j=1}^k d_j \ge (2|V(W)| - 2k) + (2k + 2) = 2|V(W)| + 2,
+\end{equation}
+i.e., $b_1(W) = |E(W)| - |V(W)| + 1 \ge 2$, contradicting $b_1(W) \le 1$. This establishes~(1).
+
+\smallskip
+For~(2), since $w(u,v) \in \Z_{\ge 1}$ on $E(W)$, every edge of $G' = M \cdot G - \1_P$ with $M = |P| + 1$ has strictly positive integer weight ($\ge M - 1 \ge 1$). For every region $S$ and every cut $Z$ homologous to $S$, $c_{G'}(Z) = M c_G(Z) - \mathrm{cross}_P(Z)$ with $0 \le \mathrm{cross}_P(Z) \le |P| < M$. If $Y$ is a minimum $S$-cut of $G$, then by Lemmas~L3 and L4, $\mathrm{cross}_P(Y) = \bAB(S)$, so $c_{G'}(Y) = M c_G(Y) - \bAB(S)$. For any other $S$-homologous cut $Z$: if $c_G(Z) = c_G(Y)$, then $Z$ is also minimum in $G$ so $\mathrm{cross}_P(Z) = \bAB(S)$ and $c_{G'}(Z) = c_{G'}(Y)$; if $c_G(Z) \ge c_G(Y) + 1$, then $c_{G'}(Z) \ge M c_G(Y) + M - |P| > M c_G(Y) \ge c_{G'}(Y)$. Thus $Y$ remains a minimum $S$-cut of $G'$, giving $s_{G'}(S) + \bAB(S) = M s_G(S)$.
+
+For~(3), pairing $s_{G'} + \bAB = M s_G$ with any valid inequality $e$ satisfying $\pair{\bAB}{e} > 0$ gives $M\pair{s_G}{e} = \pair{s_{G'}}{e} + \pair{\bAB}{e} \ge \pair{\bAB}{e} > 0$, hence $\pair{s_G}{e} > 0$.
+\end{proof}
+
+\begin{remark}[Real-weight bridge for Theorem~\ref{thm:unicyclic-path}]
+\label{rem:real-bridge}
+Notice that the proof of part~(1) above (submodularity, strict interior minimality, witness inequality \eqref{eq:witness-S}, Lemmas~B, C, and~D, and handshaking) uses \emph{only} linear inequalities on cut weights and positivity $w(e) > 0$, with no integrality hypothesis. Therefore part~(1) holds verbatim for arbitrary positive \emph{real} edge weights $w \in \R_{>0}^{|E|}$. For real weights, choosing $\epsilon > 0$ strictly smaller than $\min_{e \in P} w(e)$ and smaller than the positive spectral/cut gap $\min\{ (c_G(Z) - s_G(S)) / \max(1, \mathrm{cross}_P(Z)) \}$ over all non-minimal $S$-cuts $Z$ immediately yields $s_{G - \epsilon \1_P}(S) + \epsilon \bAB(S) = s_G(S)$ for all $S$. (In Lean~4, \texttt{WeightedGraph n c} uses $\Z_{\ge 0}$ weights so that the integer extraction step requires no real-analysis library.)
+\end{remark}
+
+\begin{theorem}[Global Exact Real-Weight Bell-Extractability for Unicyclic Graphs]
+\label{thm:global-unicyclic}
+Let $N \ge 2$ and let $G = (V, E, w_0, \mathrm{bdy})$ be any finite graph with positive real edge weights $w_0 \in \R_{>0}^{|E|}$ such that every connected component of $G$ has circuit rank $b_1 \le 1$ (i.e., a disjoint union of trees and unicyclic graphs). Then there exists a weighted subgraph $\tilde{G} = (V, E, w^*, \mathrm{bdy})$ with $0 \le w^*_e \le (w_0)_e$ for all $e \in E$ such that
+\begin{equation}
+    s(G) = \tfrac{1}{2} I_G(A:B)\,\bAB + s(\tilde{G}), \qquad I_{\tilde{G}}(A:B) = 0.
+\end{equation}
+In particular, $\etaBE(s(G)) = 1$ for every unicyclic graph of every size and every $N \ge 2$.
+\end{theorem}
+
+\begin{proof}
+Set $\gamma := \tfrac{1}{2} I_G(A:B) \ge 0$, and consider the feasible set
+\[
+    \mathcal{W} := \Bigl\{ (w, \tau) \in \prod_{e \in E} [0, (w_0)_e] \times [0, \gamma] \;\Big|\; s_{G(w)} + \tau\,\bAB = s_{G(w_0)} \Bigr\}.
+\]
+The map $w \mapsto s_{G(w)}$ is continuous (a finite minimum of linear functions) on the compact box $\prod_{e \in E} [0, (w_0)_e]$, so $\mathcal{W}$ is compact, and it is non-empty since $(w_0, 0) \in \mathcal{W}$. Hence $\tau$ attains a maximum $\tau^* \in [0, \gamma]$ at some $(w^*, \tau^*) \in \mathcal{W}$. Suppose for contradiction that $\tau^* < \gamma$. Let $G^* := G(w^*)$ after discarding weight-$0$ edges. Since $G^*$ is a subgraph of $G$, every connected component of $G^*$ still satisfies $b_1 \le 1$. Moreover, pairing $s_{G^*} + \tau^* \bAB = s_G$ with $\iAB$ gives $I_{G^*}(A:B) = 2(\gamma - \tau^*) > 0$. Therefore $\Emin(AB)$ in $G^*$ contains an $(A,B)$-bridging connected component $W^*$ with $b_1(W^*) \le 1$. By the real-weight version of Theorem~\ref{thm:unicyclic-path}(1) (Remark~\ref{rem:real-bridge}), there exists a simple $A$-to-$B$ path $P \subseteq E(W^*)$ satisfying Lemmas~L3 and~L4 in $G^*$. Decreasing $w^*$ by a sufficiently small $\epsilon > 0$ along $P$ yields $w^{**} := w^* - \epsilon \1_P$ satisfying $0 \le w^{**}_e \le (w_0)_e$ and $s_{G(w^{**})} + (\tau^* + \epsilon)\bAB = s_G$ (with $\tau^* + \epsilon \le \gamma$ since $I_{G(w^{**})}(A:B) \ge 0$), contradicting maximality of $\tau^*$. Thus $\tau^* = \gamma$, $\tilde{G} = G(w^*)$, and $I_{\tilde{G}}(A:B) = 0$.
+\end{proof}
+
+Note that Theorem~\ref{thm:unicyclic-path} is strictly stronger locally than requiring $G$ itself to be unicyclic: $G \setminus W$ may contain arbitrary cliques, high-genus handles, or splitters. We verified this computationally on $15$ random high-genus-outside-$W$ graphs ($b_1(G) \ge 6$, $b_1(W) = 1$) and on Ju and Czech Fig.~1 minus $v_{12}$ ($G_{\mathrm{pure8}}$; Section~\ref{sec:verification}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    scale=0.88,
+    bulk/.style={circle,draw=black,fill=black,inner sep=0pt,minimum size=5pt},
+    leafA/.style={circle,draw=blue!70!black,fill=blue!70!black,inner sep=0pt,minimum size=4.2pt},
+    leafB/.style={circle,draw=red!70!black,fill=red!70!black,inner sep=0pt,minimum size=4.2pt},
+    leafX/.style={circle,draw=gray!70!black,fill=white,line width=0.8pt,inner sep=0pt,minimum size=4.4pt},
+    bedge/.style={line width=0.95pt,black!85},
+    eA/.style={line width=0.75pt,blue!65!black},
+    eB/.style={line width=0.75pt,red!65!black},
+    eX/.style={line width=0.65pt,gray!65!black},
+    lbl/.style={font=\scriptsize,inner sep=1.2pt}
+]
+% Hub 0 at origin
+\coordinate (v0) at (0,0);
+% Left 6-cycle: 0-1-2-3-4-5-0 (center at (-2.1, 0), radius 2.1 -> v0 is angle 0)
+\coordinate (v1) at (-1.05,  1.819);
+\coordinate (v2) at (-3.15,  1.819);
+\coordinate (v3) at (-4.20,  0.000);
+\coordinate (v4) at (-3.15, -1.819);
+\coordinate (v5) at (-1.05, -1.819);
+% Right 6-cycle: 0-6-7-8-9-10-0 (center at (+2.1, 0), radius 2.1 -> v0 is angle 180)
+\coordinate (v6)  at (1.05,  1.819);
+\coordinate (v7)  at (3.15,  1.819);
+\coordinate (v8)  at (4.20,  0.000);
+\coordinate (v9)  at (3.15, -1.819);
+\coordinate (v10) at (1.05, -1.819);
+
+% Highlight E_min(AB) region (soft shaded backdrop around bulk + AB leaves)
+\begin{scope}[on background layer]
+  \draw[dashed, rounded corners=10pt, draw=blue!45!black, fill=blue!3, line width=0.7pt]
+    (-4.85,-2.35) rectangle (4.85,2.45);
+\end{scope}
+\node[font=\scriptsize, text=blue!55!black, anchor=north] at (0, -3.32) {$\Emin(AB) = \{0,\ldots,21\}$ \quad ($|V|=22,\,|E|=23,\,b_1=2$)};
+\node[font=\scriptsize, text=gray!55!black, anchor=north] at (0, -3.72) {refl: $C{\leftrightarrow}D,\,E{\leftrightarrow}F,\,G{\leftrightarrow}I$ \quad (fixes $A,B,H,J$)};
+
+% Bulk cycle edges (all weight 1)
+\draw[bedge] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v0);
+\draw[bedge] (v0)--(v6)--(v7)--(v8)--(v9)--(v10)--(v0);
+
+% Symmetry axis (vertical reflection)
+\draw[dotted, gray!65!black, line width=0.6pt] (0,-3.22)--(0,3.38);
+\node[font=\scriptsize, gray!55!black, anchor=south] at (0,3.40) {swap $C_1{\leftrightarrow}C_2$: $C{\leftrightarrow}E,\,D{\leftrightarrow}F,\,H{\leftrightarrow}J$};
+
+% AB leaves (INSIDE dashed box)
+\coordinate (l11) at (0, 0.92); % hub A (weight a0 in {1,2})
+\draw[eA, line width=1.15pt] (v0)--node[right,font=\tiny,text=blue!65!black,inner sep=1pt]{$a_0$}(l11);
+\node[leafA, label={[lbl,text=blue!70!black]above:$A$ {\tiny(11)}}] at (l11) {};
+
+% Left cycle AB leaves (inside)
+\coordinate (l12) at (-1.35,  1.15);
+\coordinate (l13) at (-2.85,  1.15);
+\coordinate (l14) at (-3.42,  0.00);
+\coordinate (l15) at (-2.85, -1.15);
+\coordinate (l16) at (-1.35, -1.15);
+\draw[eB] (v1)--(l12); \node[leafB, label={[lbl,text=red!70!black]below:$B$}] at (l12) {};
+\draw[eA] (v2)--(l13); \node[leafA, label={[lbl,text=blue!70!black]below:$A$}] at (l13) {};
+\draw[eB] (v3)--(l14); \node[leafB, label={[lbl,text=red!70!black]right:$B$}] at (l14) {};
+\draw[eA] (v4)--(l15); \node[leafA, label={[lbl,text=blue!70!black]above:$A$}] at (l15) {};
+\draw[eB] (v5)--(l16); \node[leafB, label={[lbl,text=red!70!black]above:$B$}] at (l16) {};
+
+% Right cycle AB leaves (inside)
+\coordinate (l17) at (1.35,  1.15);
+\coordinate (l18) at (2.85,  1.15);
+\coordinate (l19) at (3.42,  0.00);
+\coordinate (l20) at (2.85, -1.15);
+\coordinate (l21) at (1.35, -1.15);
+\draw[eB] (v6)--(l17);  \node[leafB, label={[lbl,text=red!70!black]below:$B$}] at (l17) {};
+\draw[eA] (v7)--(l18);  \node[leafA, label={[lbl,text=blue!70!black]below:$A$}] at (l18) {};
+\draw[eB] (v8)--(l19);  \node[leafB, label={[lbl,text=red!70!black]left:$B$}] at (l19) {};
+\draw[eA] (v9)--(l20);  \node[leafA, label={[lbl,text=blue!70!black]above:$A$}] at (l20) {};
+\draw[eB] (v10)--(l21); \node[leafB, label={[lbl,text=red!70!black]above:$B$}] at (l21) {};
+
+% External C..J leaves (OUTSIDE dashed box, degree 1!)
+\coordinate (l22) at (-0.65,  2.88);
+\coordinate (l23) at (-3.55,  2.88);
+\coordinate (l24) at (-5.35,  0.00);
+\coordinate (l25) at (-3.55, -2.88);
+\coordinate (l26) at (-0.65, -2.88);
+\coordinate (l27) at ( 0.65,  2.88);
+\coordinate (l28) at ( 3.55,  2.88);
+\coordinate (l29) at ( 5.35,  0.00);
+\coordinate (l30) at ( 3.55, -2.88);
+\coordinate (l31) at ( 0.65, -2.88);
+
+\draw[eX] (v1)--(l22);  \node[leafX, label={[lbl]above:$C$ {\tiny(22)}}] at (l22) {};
+\draw[eX] (v2)--(l23);  \node[leafX, label={[lbl]above:$G$ {\tiny(23)}}] at (l23) {};
+\draw[eX] (v3)--(l24);  \node[leafX, label={[lbl]left:$H$ {\tiny(24)}}] at (l24) {};
+\draw[eX] (v4)--(l25);  \node[leafX, label={[lbl]below:$I$ {\tiny(25)}}] at (l25) {};
+\draw[eX] (v5)--(l26);  \node[leafX, label={[lbl]below:$D$ {\tiny(26)}}] at (l26) {};
+\draw[eX] (v6)--(l27);  \node[leafX, label={[lbl]above:$E$ {\tiny(27)}}] at (l27) {};
+\draw[eX] (v7)--(l28);  \node[leafX, label={[lbl]above:$G$ {\tiny(28)}}] at (l28) {};
+\draw[eX] (v8)--(l29);  \node[leafX, label={[lbl]right:$J{=}O$ {\tiny(29)}}] at (l29) {};
+\draw[eX] (v9)--(l30);  \node[leafX, label={[lbl]below:$I$ {\tiny(30)}}] at (l30) {};
+\draw[eX] (v10)--(l31); \node[leafX, label={[lbl]below:$F$ {\tiny(31)}}] at (l31) {};
+
+% Bulk vertices on top
+\node[bulk, label={[lbl]below:$0$}] at (v0) {};
+\node[bulk, label={[lbl,yshift=1pt]left:$1$}]  at (v1) {};
+\node[bulk, label={[lbl,yshift=1pt]left:$2$}]  at (v2) {};
+\node[bulk, label={[lbl]above left:$3$}] at (v3) {};
+\node[bulk, label={[lbl,yshift=-1pt]left:$4$}] at (v4) {};
+\node[bulk, label={[lbl,yshift=-1pt]left:$5$}] at (v5) {};
+\node[bulk, label={[lbl,yshift=1pt]right:$6$}] at (v6) {};
+\node[bulk, label={[lbl,yshift=1pt]right:$7$}] at (v7) {};
+\node[bulk, label={[lbl]above right:$8$}] at (v8) {};
+\node[bulk, label={[lbl,yshift=-1pt]right:$9$}] at (v9) {};
+\node[bulk, label={[lbl]below:$10$}] at (v10) {};
+
+\end{tikzpicture}
+\caption{The $32$-vertex pure unit-weight bouquet cactus $C_6 \vee C_6$ (\texttt{cactusC66}, $|V|=32$, $|E|=33$, $N=9$ with purifier $J \equiv O$). Bulk vertices $0,\ldots,10$ form two edge-disjoint $6$-cycles glued at hub $0$; all $21$ external boundary vertices $11,\ldots,31$ are degree-$1$ leaves ($11,\ldots,21$ colored $A/B$, attached to $0,\ldots,10$ respectively; $22,\ldots,31$ colored $C,\ldots,J$, attached to $1,\ldots,10$). Every edge has weight~$1$ (for $a_0=1$; doubled edge $(0,11)$ gives $a_0=2$). The unique inclusion-minimal minimum $AB$-cut is $\Emin(AB) = \{0,\ldots,21\}$ with $b_1(G) = b_1(\Emin(AB)) = 2$ and $I(A:B) = a_0$. Its Klein-four automorphism group $\Z_2 \times \Z_2$ fixes $\{A,B\}$ and leaves $e_{27}$ invariant.}
+\label{fig:c66}
+\end{figure}
+
+\section{Global Sharpness at $b_1 = 2$: Pure Unit-Weight Cactus Obstruction}
+\label{sec:cactus}
+
+One might ask whether the threshold $b_1 \le 1$ extends inside restricted minor-closed graph classes such as \emph{cactus graphs} (no $K_4 - e$ minor) or \emph{outerplanar graphs} (no $K_4$ or $K_{2,3}$ minor). Indeed, Ju and Czech's Fig.~1 witness~\cite{Ju:2026nsb} is a subdivided $K_{2,3}$ with matched leaf splitters. We prove that the answer is \textbf{no}: $b_1 \le 1$ is globally sharp even for pure unit-weight, zero-splitter cactus graphs.
+
+\subsection{The $32$-vertex pure bouquet cactus $C_6 \vee C_6$}
+
+Let $G_{C_6\vee C_6}^{(a_0)}$ denote the $32$-vertex graph depicted in Figure~\ref{fig:c66}, with $c = 10$ colors ($N=9$ named regions $A,\ldots,I$ and purifier $J \equiv O$):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+    \item \emph{Bulk ($11$ vertices):} two edge-disjoint $6$-cycles $C_1 = (0,1,2,3,4,5,0)$ and $C_2 = (0,6,7,8,9,10,0)$ sharing only hub $0$ ($12$ unit-weight bulk edges).
+    \item \emph{$A/B$ boundary leaves ($11$ degree-$1$ vertices):} leaf $11+v$ attached to bulk $v$ for $v = 0,\ldots,10$, with colors $(A,B,A,B,A,B,B,A,B,A,B)$ and unit weights (except edge $(0,11)$ has weight $a_0 \in \{1,2\}$).
+    \item \emph{External $C,\ldots,J$ leaves ($10$ degree-$1$ vertices):} leaf $21+v$ attached to bulk $v$ for $v = 1,\ldots,10$, with unit weights and colors $(C,G,H,I,D,E,G,J,I,F)$ (note that $G$ and $I$ are symmetrically shared across $C_1$ and $C_2$, while $C,D,E,F,H,J$ each appear once).
+\end{itemize}
+For $a_0 = 1$, this graph has $|V| = 32$, $|E| = 33$, every edge of weight~$1$, every external vertex of degree~$1$, and removing hub $0$ splits the bulk into two disjoint $5$-vertex paths $\{1,\ldots,5\}$ and $\{6,\ldots,10\}$. Hence it is a pure cactus (planar, outerplanar, series-parallel, treewidth~$2$, no $K_4-e$, $K_4$, or $K_{2,3}$ minor) with full-graph circuit rank $b_1(G) = 33 - 32 + 1 = 2$. Its unique inclusion-minimal minimum $AB$-cut is $\Emin(AB) = \{0,\ldots,21\}$, cutting the $10$ unit pendant edges $(v, 21+v)$ ($v = 1,\ldots,10$), giving $S_A = 4 + a_0$, $S_B = 6$, $S_{AB} = 10$, $I(A:B) = a_0$, and $b_1(\Emin(AB)) = 23 - 22 + 1 = 2$.
+
+\begin{remark}[Avoiding color-merged circuit-rank inflation]
+If equal-colored degree-$1$ leaves are merged into single terminal vertices, one obtains an entropy-identical $21$-vertex graph whose \emph{graph} circuit rank is inflated to $b_1(G_{21}) = 13$ (and $b_1(W_{21}) = 11$). Following the standard convention of~\cite{Bao:2015bfa,Ju:2026nsb}, all topological claims and our Lean~4 formalization (\texttt{cactusC66 : WeightedGraph 32 10}) use the physical $32$-vertex degree-$1$-leaf encoding, verified to have $0/1024$ entropy differences against the $21$-vertex encoding and exact $b_1(G) = b_1(\Emin(AB)) = 2$.
+\end{remark}
+
+\subsection{Exact non-superbalanced certificates ($R=15$ compact and $R=27$ symmetric)}
+
+Using the lossless Reynolds contraction-map LP (Section~\ref{sec:reynolds}) followed by simplex crossover (breaking $\Z_2\times\Z_2$ symmetry), we obtain two explicit contraction-certified composite non-superbalanced inequalities on the same $L=5$ LHS support $\{BCGH,\, ACDEGH,\, BDHI,\, ACDFHI,\, BCDEF\}$:
+
+\paragraph{1. Simplex-compressed $L=5, R=15$ inequality ($e_{15}$, main display).}
+\begin{equation}
+\begin{aligned}
+    &4\,S(BCGH) + 4\,S(ACDEGH) + 4\,S(BDHI) + 4\,S(ACDFHI) + 8\,S(BCDEF) \\
+    &\quad \ge 6\,S(B) + 2\,S(BCDI) + 2\,S(BCDEFG) \\
+    &\qquad + S(AGH) + S(AHI) + S(ACDFGH) + S(ACDEHI) + S(AEGH) + S(BCEFGH) \\
+    &\qquad + S(AFHI) + S(BDEFHI) + S(BCEGH) + S(BDFHI) + S(BFGH) + S(BEHI).
+\end{aligned}
+\label{eq:e15}
+\end{equation}
+Here $\sum_{i=1}^5 \alpha_i = 24$, $\sum_{j=1}^{15} \beta_j = 22$, and the Bell-pair pairing is $\pair{\bAB}{e_{15}} = +2 > 0$. Table~\ref{tab:contraction-32x22} displays its complete $32 \times 22$ binary contraction map $f_{15} : \{0,1\}^5 \to \{0,1\}^{22}$ (with repeated columns encoding multiplicities $6,2,2,1,\ldots,1$). Checking all $10$ boundary conditions and all $80$ Hamming-$1$ edges (which by the $5$-step triangle inequality implies all $\binom{32}{2} = 496$ unordered pairs in $\{0,1\}^5$) certifies validity of~\eqref{eq:e15} on every weighted graph of every vertex count. On $C_6 \vee C_6$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+    \item At $a_0 = 1$ ($I(A:B)=1$): LHS entropies are $(8, 8, 8, 8, 7)$ giving $4(8{+}8{+}8{+}8) + 8(7) = 184$; RHS entropies are $(6;\, 10, 9;\, 8, 8, 10, 10, 9, 9, 9, 9, 9, 9, 10, 10)$ giving $6(6) + 2(10{+}9) + 110 = 184$.
+    \item At $a_0 = 2$ ($I(A:B)=2$): LHS entropies are $(8, 8, 8, 8, 8)$, summing to $192$. RHS entropies are $(6;\, 10, 10;\, 9, 9, 10, 10,$ $10, 10, 10, 10, 9, 9, 10, 10)$, giving $36 + 40 + 116 = 192$.
+\end{itemize}
+Across all $\binom{10}{2} = 45$ atomic Bell pairs, $e_{15}$ has $27$ strictly positive pairings and $18$ zero pairings. The $27$ positive pairings are:
+\begin{equation*}
+\begin{aligned}
+    &\mathrm{AB}(2),\ \mathrm{AC}(2),\ \mathrm{AD}(2),\ \mathrm{AE}(2),\ \mathrm{AF}(2),\ \mathrm{AH}(2),\ \mathrm{AJ}(2),\ \mathrm{BG}(2),\ \mathrm{BI}(2), \\
+    &\mathrm{CD}(4),\ \mathrm{CE}(2),\ \mathrm{CG}(6),\ \mathrm{CI}(10),\ \mathrm{CJ}(12),\ \mathrm{DF}(2),\ \mathrm{DG}(10),\ \mathrm{DI}(6),\ \mathrm{DJ}(12), \\
+    &\mathrm{EG}(6),\ \mathrm{EH}(12),\ \mathrm{EI}(10),\ \mathrm{EJ}(4),\ \mathrm{FG}(14),\ \mathrm{FH}(12),\ \mathrm{FI}(2),\ \mathrm{FJ}(4),\ \mathrm{HJ}(4).
+\end{aligned}
+\end{equation*}
+Thus $e_{15}$ is manifestly \emph{composite} (containing subadditivity weight), not an irreducible facet.
+
+\begin{table}[t]
+\centering
+\caption{Complete $32 \times 22$ binary contraction map $f_{15} : \{0,1\}^5 \to \{0,1\}^{22}$ certifying inequality~\eqref{eq:e15} on all finite weighted graphs. Input bits $x = (x_1,x_2,x_3,x_4,x_5)$ follow $(BCGH,\,ACDEGH,\,BDHI,\,ACDFHI,\,BCDEF)$ with weights $\alpha = (4,4,4,4,8)$. Output bits are grouped by RHS multiplicity: $B^{\times 6}$, $BCDI^{\times 2}$, $BCDEFG^{\times 2}$, and the $12$ singleton regions in the exact order printed in~\eqref{eq:e15}. All $10$ boundary conditions (labeled) and all $80$ Hamming-$1$ edges (hence all $496$ pairs) hold exactly.}
+\label{tab:contraction-32x22}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}ccc|ccc@{}}
+\toprule
+$x$ & bdy & $f_{15}(x)$ \ $(6\,|\,2\,|\,2\,|\,12)$ & $x$ & bdy & $f_{15}(x)$ \ $(6\,|\,2\,|\,2\,|\,12)$ \\
+\midrule
+\texttt{00000} & $J{=}O$ & \texttt{000000\,00\,00\,000000000000} & \texttt{00001} &  & \texttt{000000\,00\,11\,000001011111} \\
+\texttt{10000} &  & \texttt{000000\,00\,10\,000001001010} & \texttt{10001} &  & \texttt{110000\,11\,11\,000001011111} \\
+\texttt{01000} &  & \texttt{000000\,00\,00\,101010001000} & \texttt{01001} & $E$ & \texttt{000000\,00\,11\,000111011001} \\
+\texttt{11000} & $G$ & \texttt{000000\,00\,11\,101011001010} & \texttt{11001} &  & \texttt{000000\,11\,11\,000101011011} \\
+\texttt{00100} &  & \texttt{000000\,10\,00\,000000010101} & \texttt{00101} &  & \texttt{110000\,11\,11\,000001011111} \\
+\texttt{10100} &  & \texttt{000000\,10\,10\,000001011111} & \texttt{10101} & $B$ & \texttt{111111\,11\,11\,000001011111} \\
+\texttt{01100} &  & \texttt{000000\,00\,00\,101000011101} & \texttt{01101} &  & \texttt{000000\,11\,11\,000101011101} \\
+\texttt{11100} &  & \texttt{000000\,00\,10\,101011011111} & \texttt{11101} &  & \texttt{110000\,11\,11\,000001011111} \\
+\texttt{00010} &  & \texttt{000000\,00\,00\,010100110000} & \texttt{00011} & $F$ & \texttt{000000\,00\,11\,001001110110} \\
+\texttt{10010} &  & \texttt{000000\,00\,10\,010101111010} & \texttt{10011} &  & \texttt{000000\,11\,11\,001001011110} \\
+\texttt{01010} & $A$ & \texttt{000000\,00\,00\,111110100000} & \texttt{01011} &  & \texttt{000000\,00\,11\,001101010000} \\
+\texttt{11010} &  & \texttt{000000\,00\,10\,111111101010} & \texttt{11011} & $C$ & \texttt{000000\,11\,11\,001101001000} \\
+\texttt{00110} & $I$ & \texttt{000000\,11\,00\,010100110101} & \texttt{00111} &  & \texttt{000000\,11\,11\,001001010111} \\
+\texttt{10110} &  & \texttt{000000\,10\,00\,010101111111} & \texttt{10111} &  & \texttt{110000\,11\,11\,000001011111} \\
+\texttt{01110} &  & \texttt{000000\,00\,00\,111100110101} & \texttt{01111} & $D$ & \texttt{000000\,11\,11\,001100010100} \\
+\texttt{11110} & $H$ & \texttt{000000\,00\,00\,111111111111} & \texttt{11111} &  & \texttt{000000\,11\,11\,001101011111} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{2. Symmetric $\Z_2\times\Z_2$-invariant $L=5, R=27$ inequality ($e_{27}$, Lean~4 formalized).}
+Averaging under the full Klein-four group $\Aut(G) = \{\mathrm{id}, \mathrm{swap}, \mathrm{refl}, \mathrm{swap}\circ\mathrm{refl}\}$ ($\mathrm{swap}: C\leftrightarrow E, D\leftrightarrow F, H\leftrightarrow J$; $\mathrm{refl}: C\leftrightarrow D, E\leftrightarrow F, G\leftrightarrow I$) yields the symmetric inequality formalized in Lean~4 (\texttt{cactusIneq}):
+\begin{equation}
+\begin{aligned}
+    &8\,S(BCGH) + 8\,S(ACDEGH) + 8\,S(BDHI) + 8\,S(ACDFHI) + 16\,S(BCDEF) \\
+    &\quad \ge 12\,S(B) + S(BCDG) + S(BEFG) + S(BCDI) + S(BEFI) + 2\,S(BCDEFG) + 2\,S(BCDEFI) \\
+    &\qquad + S(AGH) + S(BCDEFGH) + S(AHI) + S(BCDEFHI) + S(BDGH) + S(ACDFGH) \\
+    &\qquad + S(BCHI) + S(ACDEHI) + 2\,S(AEGH) + 2\,S(BCEFGH) + 2\,S(AFHI) + 2\,S(BDEFHI) \\
+    &\qquad + S(ACEGH) + S(BCEGH) + S(ADFHI) + S(BDFHI) \\
+    &\qquad + S(BFGH) + S(ADEFGH) + S(BEHI) + S(ACEFHI),
+\end{aligned}
+\label{eq:e27}
+\end{equation}
+with $\sum\alpha = 48$, $\sum\beta = 44$, $\pair{\bAB}{e_{27}} = +4 > 0$ ($30/45$ nonzero Bell pairings), exact saturation $368 = 368$ at $a_0 = 1$ and $384 = 384$ at $a_0 = 2$, and an explicit $32\times 44$ binary contraction map (\texttt{cactus\_n9\_exact\_}\allowbreak\texttt{contraction\_cert.json} and \texttt{UnicyclicBell\-Extractability.lean} Section~13). Note that the first four LHS terms form a single $\Z_2 \times \Z_2$-orbit while $BCDEF$ is a fixed point.
+
+\begin{theorem}[Global Sharpness at $b_1 = 2$ in Pure Unit-Weight Cactus Graphs; Lean~4 Formalized]
+\label{thm:cactus-nbe}
+The $32$-vertex pure unit-weight bouquet cactus $G_{C_6\vee C_6}^{(1)}$ (and likewise $G_{C_6\vee C_6}^{(2)}$) satisfies $b_1(G) = b_1(\Emin(AB)) = 2$, $I(A:B) = a_0 > 0$, every external vertex of degree~$1$, no $K_4-e$, $K_4$, or $K_{2,3}$ minor, and exact cone-invariant extraction capacity
+\begin{equation}
+    \taumax\bigl(s(G_{C_6\vee C_6}^{(a_0)})\bigr) = 0 \qquad (a_0 \in \{1, 2\})
+\end{equation}
+in $\HEC_9$. Equivalently, for any $M > 0$, $\tau > 0$, and any finite conic combination $\sum_k c_k s(H_k)$ ($c_k \in \R_{\ge 0}$) of holographic graphs $H_k$ of arbitrary vertex counts,
+$M\,s(G_{C_6\vee C_6}^{(a_0)}) \neq \tau\,\bAB + \sum_k c_k\,s(H_k)$.
+\end{theorem}
+
+\begin{proof}
+By Table~\ref{tab:contraction-32x22} (or the Lean-verified $32\times 44$ map for $e_{27}$), the contraction map satisfies all $10$ boundary conditions and all $80$ Hamming-$1$ inequalities, hence by the $5$-step triangle inequality all $496$ pairs in $\{0,1\}^5$. Given any finite non-negatively weighted graph $H$, let $Y_1,\ldots,Y_5$ be minimum cuts of the five LHS regions and set $\phi(u) := (Y_1(u),\ldots,Y_5(u)) \in \{0,1\}^5$. For each output coordinate $k$, $Z_k(u) := f(\phi(u))_k$ is homologous to the $k$-th RHS region by the boundary conditions, and summing the contraction bound over all edges weighted by $w_H(u,v) \ge 0$ gives
+\[
+    \sum_k s_H(R_k) \le \sum_k c_H(Z_k) = \sum_{\{u,v\}} w_H(u,v)\,d_H(f(\phi(u)), f(\phi(v))) \le \sum_{i=1}^5 \alpha_i c_H(Y_i) = \sum_{i=1}^5 \alpha_i s_H(L_i),
+\]
+so $\pair{s_H}{e} \ge 0$ for every $\R_{\ge 0}$-weighted graph $H$ (and hence every element of $\HEC_9$). Applying $\pair{\cdot}{e}$ to $M s(G_{C_6\vee C_6}^{(a_0)}) = \tau \bAB + \sum_k c_k s(H_k)$ yields $0 = \tau\pair{\bAB}{e} + \sum_k c_k \pair{s(H_k)}{e} \ge \tau\pair{\bAB}{e} > 0$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Unmerged $N=11$ Pullback and Existence of an $N=9$ Non-Superbalanced Facet]
+\label{cor:pullback-facet}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+    \item Let $G_{\mathrm{uniq}}$ be the $N=11$ pure unit-weight $C_6\vee C_6$ bouquet cactus having $10$ \emph{distinct} external colors $(C,G_1,H,I_1,D,E,G_2,J,I_2,F)$ (no repeated external labels). Identifying $G_1, G_2 \mapsto G$ and $I_1, I_2 \mapsto I$ pulls back $e_{15}$ (and $e_{27}$) to a valid non-superbalanced inequality on $\HEC_{11}$ saturated by $s(G_{\mathrm{uniq}})$ with $\pair{\bAB}{e} > 0$ and $I(A:B) = a_0$. Hence $\taumax(s(G_{\mathrm{uniq}})) = 0$ in $\HEC_{11}$, refuting both the Cactus and Outerplanar global Bell-extractability conjectures even with completely distinct external colors.
+    \item By polyhedrality of $\HEC_9$, decomposing the composite inequality $e_{15}$ (or $e_{27}$) as a positive sum of facets of $\HEC_9$ yields at least one genuine non-superbalanced facet $e^* \neq \iAB$ of $\HEC_9$ with $\pair{s(G_{C_6\vee C_6}^{(a_0)})}{e^*} = 0$ and $\pair{\bAB}{e^*} > 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(1), define the region map $\pi^*(S) := \{q \in [12] : \pi(q) \in S\}$ where $\pi$ merges $G_1,G_2 \to G$ and $I_1,I_2 \to I$. For any $12$-color graph $H$, merging colors via $\pi$ yields a $10$-color graph $\pi_* H$ with $s_{\pi_* H}(S) = s_H(\pi^*(S))$, so $\pair{s_H}{\pi^* e} = \pair{s_{\pi_* H}}{e} \ge 0$, while $\pi_* G_{\mathrm{uniq}} = G_{C_6\vee C_6}^{(a_0)}$ gives $\pair{s_{G_{\mathrm{uniq}}}}{\pi^* e} = 0$ and $\pair{\bAB}{\pi^* e} = \pair{\bAB}{e} > 0$. Part~(2) follows directly from the conic facet decomposition described in Section~\ref{sec:prelim}.
+\end{proof}
+
+\section{Strict 4-Tier Hierarchy: Template Extraction vs.\ Cone Capacity}
+\label{sec:hierarchy}
+
+Beyond the sharp threshold $b_1(W) \le 1$, probing at $b_1(\Emin(AB)) = 2$ separates three \emph{graph-template extraction mechanisms} (Tiers~1, 2, and~3). These differ strictly from true \emph{cone-invariant non-Bell-extractability} (Tier~4). We emphasize explicitly that infeasibility of a restricted template MILP (Tiers~1, 2, and~3) \textbf{never} proves global non-Bell-extractability $\taumax(s) = 0$; only a valid inequality~\eqref{eq:nbe-witness} (Tier~4) does.
+
+\begin{table}[t]
+\centering
+\caption{Strict $4$-tier hierarchy separating graph-template Bell-extraction mechanisms (Tiers~1, 2, and~3) from cone-invariant global non-Bell-extractability $\taumax(s)=0$ (Tier~4). All Tier~1, 2, and~3 exact extraction identities are verified with $0$ errors across all $2^N - 1$ cuts in \texttt{verify\_all\_holographic\_standalone.py}.}
+\label{tab:four-tier}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{3.55cm} >{\raggedright\arraybackslash}p{4.45cm} >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{Tier} & \textbf{Mechanism} & \textbf{Scope / Threshold} & \textbf{Separating Witness ($b_1(W)=2$)} & \textbf{Exact Verification} \\
+\midrule
+\textbf{1} & Monotone in-place path (\textsc{LBR} / $D(W)$) & \textbf{Proved (Lean~4):} all $b_1(W)\le 1$ (trees \& unicyclic) & {\scriptsize\texttt{7v\_cactus\_N7}} ($C_4\vee C_4$), {\scriptsize\texttt{9v\_cactus\_split\_N7}}, {\scriptsize\texttt{10v\_diamond\_N7}} & All fail $D(X)$ \& \textsc{LBR} ($|\partial_W(R,S)|=8$) \\
+\addlinespace[4pt]
+\textbf{2} & Same-vertex signed + chord shortcut (\textsc{SLBR} inside $\Emin(AB)$) & Unit bouquet $C_{L_1}\vee C_{L_2}$: passes iff $\min(L_1,L_2)\le 5$; fails on $C_6\vee C_6$ and weighted outerplanar & Pass: {\scriptsize\texttt{7v\_cactus}}, {\scriptsize\texttt{9v\_split}}, {\scriptsize\texttt{10v\_diamond}}. Fail: {\scriptsize\texttt{10v\_outerplanar\_killer}} ($N=7$) \& $5$ weighted $N=7,8$ cacti & Exact $s(G)=\bAB+s(G')$, $I(G')=0$, $0/127$ errors \\
+\addlinespace[4pt]
+\textbf{3} & $1$-/$2$-vertex Steiner bulk subdivision (\textsc{Sub-SLBR}) & Rescues $10/10$ weighted outerplanar non-\textsc{SLBR} killers + all $5$ weighted $N=7,8$ cacti; fails on $C_6\vee C_6$ & Pass: {\scriptsize\texttt{10v\_outerplanar\_killer}}. Fail: $C_6\vee C_6$ ($N=9,11$; all $1$-/$2$-edge subdiv., hub/vertex splits) & $v_{10}$ on $(u_1,u_2)$: exact $2s(G)=2\bAB+s(G'_{11\text{v}})$, $I(G')=0$, $0/127$ errors \\
+\addlinespace[4pt]
+\textbf{4} & \textbf{Global NBE} ($\taumax(s) = 0$ in $\HEC_N$) & \textbf{Sharp at $b_1(W)=2$} even in pure unit-weight cactus graphs & (1) Ju and Czech Fig.~1 ($N=7$, $K_{2,3}$ minor); (2) pure cactus $C_6\vee C_6$ ($N=9$, $a_0=1,2$; pullback $N=11$) & $e_{15}$ ($32\times 22$ map, $184=184$, $192=192$); $e_{27}$ ($32\times 44$, Lean~4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three structural identities underlie Table~\ref{tab:four-tier} (illustrated in Figures~\ref{fig:arch-tier} and~\ref{fig:outerplanar-t3}):
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+    \item \textbf{Symmetric degree-$2$ chord-shortcut identity (Tier~2).} For any degree-$2$ vertex $y \in \Emin(AB)$ with neighbors $x, z$ and $b_y = 0$, the $4$-edge signed perturbation $+\tfrac{1}{2}(x,z)_{\mathrm{new}} - \tfrac{1}{2}(x,B) - (y,A) - \tfrac{1}{2}(z,B)$ changes the cut weight of any oriented separating minimum cut ($A=1, B=0$) by
+    \begin{equation}
+        \Delta_{\mathrm{sym}}(x,y,z) = \1[y = 0] + \1[x = 1 \wedge z = 1].
+    \end{equation}
+    Whenever $(x,y,z) = (1,0,1)$ is forbidden (which holds when $y$ has equal incident weights and minimal $E_{\min}(AB)$ prevents isolating $y$ inside $A$), $\Delta_{\mathrm{sym}} \le 1$ on every minimal $AK$-cut. In particular, \texttt{7v\_cactus\_N7} ($C_4 \vee C_4$) extracts cleanly via $-(2,A)-(1,B)+(1,3)_{\mathrm{new}}$, \texttt{9v\_cactus\_split\_N7} via $-(5,A)-(6,B)-(0,6)+(0,5)_{\mathrm{new}}$, and \texttt{10v\_diamond\_N7} via $-(2,A)-(6,B)+(4,6)_{\mathrm{new}}$ (all exact on all $127$ cuts, $I(G') = 0$).
+
+    \item \textbf{Exact bouquet cactus girth threshold for Tier~2.} On unit-weight alternating bouquet cacti $C_{L_1} \vee C_{L_2}$ with completely unique external colors and $a_0 = 1$ ($b_1(W) = 2$, no splitters), \textsc{SLBR} succeeds for $(L_1,L_2) \in \{(4,4), (4,5), (4,6), (5,5), (5,6)\}$ and fails sharply at $(6,6)$ ($N=11$ unique and $N=9$ symmetric merge). Exhaustive testing of all $\binom{8}{2} = 28$ single external-color merges of $C_6 \vee C_6$ from $N=9$ to $N=8$ (with $a_0 \in \{1,2\}$) yields $0/28$ non-\textsc{SLBR} hits. On $C_6 \vee C_6$ ($N=9$, both $a_0 = 1$ and $a_0 = 2$), \textsc{SLBR} also fails after every distinct $1$-edge subdivision ($(0,1),(1,2),(2,3)$), the hub split, vertex splits at $v=2,3$, and the $2$-edge subdivision $(1,2)\&(3,4)$.
+
+    \item \textbf{Steiner chord-subdivision rescue (Tier~3) and weighted $N=7,8$ cacti.} Weighted outerplanar graphs break Tier~2 (\textsc{SLBR}): \texttt{10v\_outerplanar\_killer} ($N=7$, $10$ bulk vertices, $b_1(G)=b_1(W)=2$, cycle weight~$2$, chord $(0,1)$ weight~$1$, splitter weight~$2$, $a_0=3$) is \textsc{SLBR}-infeasible, yet inserting one Steiner vertex $v_{10}$ on chord $(0,1)$ yields the exact half-integer extraction $2\,s(G) = 2\,\bAB + s(G'_{11\text{v}})$ with $I(G'_{11\text{v}})=0$ across all $127$ cuts (via edges $(0,10,2)$, $(1,10,2)$, $(3,10,1)$, boundary $(10,A,1)$, and decrementing $(0,5),(1,7),(0,A),(1,A),(3,A),(5,B),(7,B)$ by $1$ in $2G$). Across our audit suite, Tier~3 rescued $10/10$ weighted outerplanar non-\textsc{SLBR} killers. Likewise, five weighted pure bouquet cacti at $N=7,8$ fail Tier~2 yet are rescued by a single $1$-edge Tier-3 subdivision:
+    \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+        \item \texttt{C4vC4\_N7\_unique} ($N=7$, $7$ bulk verts, $w_{\mathrm{cyc}}=1$, $w_p=2$, $a_0=1,2$): rescued by subdividing $(0,1)$;
+        \item \texttt{C4vC5\_N8\_unique} ($N=8$, $8$ bulk verts, $w_{\mathrm{cyc}}=1$, $w_p=2$, $a_0=1$): rescued by subdividing $(0,1)$;
+        \item \texttt{C5vC5\_N8\_opp1} ($N=8$, $9$ bulk verts, $w_{\mathrm{cyc}}=1$, $w_p=2$, $a_0=1$): rescued by subdividing $(1,2)$;
+        \item \texttt{C6vC6\_N8\_mHJ} ($N=8$, $11$ bulk verts, $w_{\mathrm{cyc}}=1$, $w_p=(2\text{ on }B, 1\text{ on }A)$, $a_0=1$): rescued by subdividing $(0,1)$.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=5mm,
+    box/.style={draw=black!70, rounded corners=3pt, minimum width=2.4cm, minimum height=0.82cm, align=center, font=\scriptsize},
+    arr/.style={-{Stealth[length=4pt]}, line width=0.7pt, black!75}
+]
+% Left panel: Theorem 1 obstruction partition R | S
+\begin{scope}[xshift=-4.35cm]
+  \node[font=\footnotesize\bfseries] at (0,2.35) {(a) Theorem~\ref{thm:unicyclic-path} Obstruction Partition};
+  \draw[rounded corners=8pt, fill=blue!5, draw=blue!50!black, line width=0.7pt] (-3.05,-1.35) rectangle (-0.35,1.80);
+  \draw[rounded corners=8pt, fill=red!5, draw=red!50!black, line width=0.7pt] (0.35,-1.35) rectangle (3.05,1.80);
+  \node[font=\scriptsize\bfseries, text=blue!60!black] at (-1.70,1.46) {$R$ (from $A$)};
+  \node[font=\scriptsize\bfseries, text=red!60!black] at (1.70,1.46) {$S = W \setminus R$};
+
+  \node[draw=blue!60!black, fill=white, ellipse, minimum width=1.65cm, minimum height=0.75cm, font=\scriptsize] (C1) at (-1.70,0.62) {$C_1$ ($d{\ge}2$)};
+  \node[draw=blue!60!black, fill=white, ellipse, minimum width=1.65cm, minimum height=0.75cm, font=\scriptsize] (C2) at (-1.70,-0.62) {$C_2$ ($d{\ge}2$)};
+  \node[draw=red!60!black, fill=white, ellipse, minimum width=1.65cm, minimum height=0.75cm, font=\scriptsize] (C3) at (1.70,0.62) {$C_3$ ($d{\ge}2$)};
+  \node[draw=red!60!black, fill=white, ellipse, minimum width=1.65cm, minimum height=0.75cm, font=\scriptsize] (C4) at (1.70,-0.62) {$C_4$ ($d{\ge}2$)};
+
+  \draw[line width=0.8pt, dashed] (C1)--node[above,font=\tiny,fill=white,inner sep=0.6pt]{$e_1\,(Y_1)$}(C3);
+  \draw[line width=0.8pt, dashed] (C2)--node[below,font=\tiny,fill=white,inner sep=0.6pt]{$e_2\,(Y_2)$}(C4);
+  \draw[line width=0.8pt, dashed] (C1)--(C4);
+  \draw[line width=0.8pt, dashed] (C2)--(C3);
+  \node[font=\scriptsize, align=center] at (0,-1.88) {No $d{=}1$ (Lem.~B), not all $d{=}2$ (Lem.~C, D)\\$\implies \sum d_j \ge 2k+2 \implies b_1(W) \ge 2$};
+\end{scope}
+
+% Right panel: 4-tier hierarchy
+\begin{scope}[xshift=4.05cm]
+  \node[font=\footnotesize\bfseries] at (0,2.35) {(b) $4$-Tier Hierarchy ($b_1(W)$ Threshold)};
+  \node[box, fill=green!10, draw=green!45!black, minimum width=6.1cm] (t1) at (0,1.48) {\textbf{Tier 1 (\textsc{LBR} / $D(W)$)}: \textbf{Proved} all $b_1(W)\le 1$ (template \& global)};
+  \node[box, fill=yellow!14, draw=orange!60!black, minimum width=6.1cm] (t2) at (0,0.22) {\textbf{Tier 2 (\textsc{SLBR})}: chords in $\Emin(AB)$; unit $C_{L_1}{\vee}C_{L_2}$: $\min(L_i)\le 5$};
+  \node[box, fill=orange!15, draw=orange!70!black, minimum width=6.1cm] (t3) at (0,-0.78) {\textbf{Tier 3 (\textsc{Sub-SLBR})}: Steiner subdiv.; rescues $10/10$ outerplanar};
+  \node[box, fill=red!12, draw=red!65!black, minimum width=6.1cm] (t4) at (0,-1.78) {\textbf{Tier 4 (Global NBE, $\taumax=0$)}: Fig.~1 ($N{=}7$) \& $C_6{\vee}C_6$ ($N{=}9,11$)};
+  \draw[arr] (t1)--(t2);
+  \draw[arr] (t2)--(t3);
+  \draw[arr] (t3)--(t4);
+  \draw[red!70!black, line width=0.9pt, densely dashed] (-3.20,0.85)--(3.20,0.85);
+  \node[font=\tiny\bfseries, text=red!70!black, fill=white, inner sep=1.5pt] at (0,0.85) {$b_1(W)=1 \mid b_1(W)=2$ sharp boundary};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Proof architecture of Theorem~\ref{thm:unicyclic-path}: if no directed $A\to B$ path exists in $D(W)$, every edge in $\partial_W(R,S)$ admits a broken-preorder witness cut $Y_e$; supermodularity of $f_C$ rules out degree-$1$ and all-degree-$2$ component quotients, forcing $b_1(W)\ge 2$. (b) Strict separation between graph-template extraction (Tiers~1, 2, and~3) and cone-invariant global NBE $\taumax=0$ (Tier~4).}
+\label{fig:arch-tier}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    scale=0.92,
+    v/.style={circle,draw=black,fill=black,inner sep=0pt,minimum size=4.6pt},
+    vs/.style={circle,draw=orange!80!black,fill=orange!85!yellow,inner sep=0pt,minimum size=5.5pt},
+    ed/.style={line width=0.8pt,black!80},
+    wl/.style={fill=white,inner sep=0.8pt,font=\tiny},
+    lb/.style={font=\scriptsize,inner sep=1.2pt}
+]
+\coordinate (u0) at (0, 1.0);
+\coordinate (u1) at (0,-1.0);
+\coordinate (u4) at (-1.7, 1.0);
+\coordinate (u2) at (-2.7, 0.0);
+\coordinate (u6) at (-1.7,-1.0);
+\coordinate (u5) at ( 1.7, 1.0);
+\coordinate (u3) at ( 2.7, 0.0);
+\coordinate (u7) at ( 1.7,-1.0);
+\coordinate (u8) at ( 0.0, 2.05);
+\coordinate (u9) at ( 0.0,-2.05);
+
+% Outerplanar diamond cycles (weight 2)
+\draw[ed] (u0)--node[wl]{$2$}(u4)--node[wl]{$2$}(u2)--node[wl]{$2$}(u6)--node[wl]{$2$}(u1);
+\draw[ed] (u0)--node[wl]{$2$}(u5)--node[wl]{$2$}(u3)--node[wl]{$2$}(u7)--node[wl]{$2$}(u1);
+\draw[ed] (u0)--node[wl]{$2$}(u8);
+\draw[ed] (u1)--node[wl]{$2$}(u9);
+% Subdivided chord (0,1) of weight 1 -> Steiner v10
+\coordinate (v10) at (0.0, 0.0);
+\draw[ed, orange!80!black, line width=1.1pt] (u0)--node[wl,text=orange!80!black]{$2$}(v10)--node[wl,text=orange!80!black]{$2$}(u1);
+\draw[ed, orange!80!black, densely dashed, line width=1.0pt] (v10)--node[wl,text=orange!80!black]{$+1$}(u3);
+
+\node[v, label={[lb]above left:$0\,(A{:}3)$}] at (u0) {};
+\node[v, label={[lb]below left:$1\,(A{:}3)$}] at (u1) {};
+\node[v, label={[lb]left:$2\,(A,C)$}] at (u2) {};
+\node[v, label={[lb]right:$3\,(A,C)$}] at (u3) {};
+\node[v, label={[lb]above:$4\,(B,D)$}] at (u4) {};
+\node[v, label={[lb]above:$5\,(B,E)$}] at (u5) {};
+\node[v, label={[lb]below:$6\,(B,F)$}] at (u6) {};
+\node[v, label={[lb]below:$7\,(B,G)$}] at (u7) {};
+\node[v, label={[lb]above:$8\,(D,E,O)$}] at (u8) {};
+\node[v, label={[lb]below:$9\,(F,G,O)$}] at (u9) {};
+\node[vs, label={[lb,text=orange!75!black]left:$v_{10}\,(A{:}1)$}] at (v10) {};
+
+\node[font=\scriptsize, align=center] at (0,-3.08) {In $2G$, replace chord $(0,1)$ with $(0,v_{10},2)$, $(1,v_{10},2)$, $(3,v_{10},1)$, $(v_{10},A,1)$.\\[-1pt]Decrement $(0,5),(1,7),(0,A),(1,A),(3,A),(5,B),(7,B)$ by $1$ to get $2s(G) = 2\bAB + s(G'_{11\text{v}})$.};
+\end{tikzpicture}
+\caption{Tier-2 vs.\ Tier-3 separating witness \texttt{10v\_outerplanar\_killer} ($N=7$, outerplanar, no $K_4$ or $K_{2,3}$ minor, $b_1(G)=b_1(W)=2$, $I(A:B)=2$). Same-vertex \textsc{SLBR} is MILP-infeasible, yet inserting a single Steiner vertex $v_{10}$ on chord $(0,1)$ yields an exact extraction with $I(G'_{11\text{v}})=0$ across all $127$ cuts. External boundary weights are $2$ on vertices $2,\ldots,9$ (matching incident cycle/splitter weights) and $3$ on $0,1$.}
+\label{fig:outerplanar-t3}
+\end{figure}
+
+\section{Lossless $\Aut(G)$-Reynolds Continuous Contraction-Map LP}
+\label{sec:reynolds}
+
+Finding $e_{15}$ and $e_{27}$ at $N=9$ requires certifying valid $L=5$ inequalities over $511$ candidate RHS regions. We reduce contraction certification to a sparse convex LP that is \emph{exact} for contraction-certifiable inequalities.
+
+\begin{proposition}[Unary-Threshold Equivalence and Lossless $\Aut(G)$-Reynolds LP]
+\label{prop:reynolds}
+Fix non-empty LHS regions $L_1,\ldots,L_L \subseteq [c]$ and candidate RHS regions $R_1,\ldots,R_R \subseteq [c]$. Consider non-negative weights $\alpha \in \R_{\ge 0}^L$, $\beta \in \R_{\ge 0}^R$, and functions $g_j : \{0,1\}^L \to [0, \beta_j]$ ($j=1,\ldots,R$) subject to the boundary constraints $g_j(x_q) = \beta_j \1[q \in R_j]$ for every color $q \in [c]$ (where $(x_q)_i = \1[q \in L_i]$) and the Hamming-$1$ contraction constraints:
+\begin{equation}
+    \sum_{j=1}^R \bigl|g_j(x) - g_j(x \oplus e_i)\bigr| \le \alpha_i \qquad \forall\, x \in \{0,1\}^L,\; i \in \{1,\ldots,L\}.
+    \label{eq:cont-lp}
+\end{equation}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+    \item \emph{(Exact unary-threshold compilation.)} A rational tuple $(\alpha, \beta)$ admits a feasible solution $g$ to~\eqref{eq:cont-lp} if and only if, after clearing denominators by some integer $Q \ge 1$ so that $Q\alpha_i, Q\beta_j, Q g_j(x) \in \Z_{\ge 0}$, the scaled inequality $(Q\alpha, Q\beta)$ admits a binary contraction map $f : \{0,1\}^L \to \{0,1\}^{M}$ with $M = \sum_{j=1}^R Q\beta_j$ satisfying all boundary conditions and all Hamming-$1$ edges (hence all pairs in $\{0,1\}^L$).
+    \item \emph{(Lossless symmetry averaging.)} Let $\Gamma \le \Aut(G)$ be a finite group of color permutations (up to purification) preserving the LHS/RHS candidate sets, the boundary constraints, and a $\Gamma$-invariant linear objective/feasibility constraint (such as saturation on a $\Gamma$-invariant graph $G$ and $\pair{\bAB}{e}=1$). Then~\eqref{eq:cont-lp} is feasible if and only if it admits a $\Gamma$-invariant solution ($\alpha_{\gamma(i)} = \alpha_i$, $\beta_{\gamma(j)} = \beta_j$, and $g_{\gamma(j)}(\gamma\cdot x) = g_j(x)$ when $R_{\gamma(j)}$ preserves orientation, or $\beta_j - g_j(x)$ when complementation flips purification).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), if a binary map $f$ exists for $(Q\alpha, Q\beta)$, summing the $Q\beta_j$ indicator bits belonging to $R_j$ and dividing by $Q$ yields a feasible continuous $g_j \in [0,\beta_j]$. Conversely, given a rational feasible $g$ (which exists whenever~\eqref{eq:cont-lp} is feasible since it is a rational LP), clear all denominators by $Q \ge 1$ to obtain integers $a_i = Q\alpha_i$, $b_j = Q\beta_j$, and $h_j(x) = Q g_j(x) \in \{0,\ldots,b_j\}$. Define $b_j$ binary coordinates for region $R_j$ by the unary threshold $f_{j,t}(x) := \1[t \le h_j(x)]$ for $t = 1,\ldots,b_j$. Then:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+    \item At any boundary color $q$, $h_j(x_q) \in \{0, b_j\}$, so $f_{j,t}(x_q) = \1[q \in R_j]$ identically for all $t \in \{1,\ldots,b_j\}$.
+    \item For any two vertices $x, y \in \{0,1\}^L$, $\sum_{t=1}^{b_j} |f_{j,t}(x) - f_{j,t}(y)| = |h_j(x) - h_j(y)|$. Summing over $j$ gives $\sum_{j,t} |f_{j,t}(x) - f_{j,t}(y)| = \sum_j |h_j(x) - h_j(y)| \le a_i$ on every Hamming-$1$ edge $y = x \oplus e_i$, and hence on all pairs by the triangle inequality.
+\end{itemize}
+For~(2), given any feasible $(\alpha, \beta, g)$, average over $\Gamma$: $\bar{\alpha} = \frac{1}{|\Gamma|} \sum_{\gamma \in \Gamma} \gamma\cdot\alpha$, $\bar{\beta} = \frac{1}{|\Gamma|} \sum_{\gamma \in \Gamma} \gamma\cdot\beta$, and $\bar{g} = \frac{1}{|\Gamma|} \sum_{\gamma \in \Gamma} \gamma\cdot g$ (accounting for purifier complementation $u \mapsto 1-u$, which preserves $|u-v|$). Since the feasible region of~\eqref{eq:cont-lp} (introducing auxiliary edge-difference variables $d_{e,j} \ge |g_j(x) - g_j(y)|$) is convex and $\Gamma$-invariant, $(\bar{\alpha}, \bar{\beta}, \bar{g})$ remains feasible.
+\end{proof}
+
+\begin{remark}[Contraction-completeness caveat]
+Proposition~\ref{prop:reynolds} is \emph{100\% lossless for contraction-certifiable inequalities}. However, existence of a binary contraction map is a \emph{sufficient} (not proved complete) validity certificate for arbitrary holographic entropy inequalities~\cite{Bao:2015bfa,Ju:2026nsb}. When~\eqref{eq:cont-lp} is infeasible for fixed $(\alpha,\beta)$, its LP dual assigns non-negative weights to Hamming-$1$ constraints forming a weighted graph $H$ on vertex set $\{0,1\}^L$ that violates $(\alpha,\beta)$; this cutting-plane loop is precisely how $e_{27}$ was discovered, while simplex crossover breaking $\Z_2\times\Z_2$ symmetry compressed it to $e_{15}$.
+\end{remark}
+
+\section{Empirical Receipts on the Open $N=6$ Conjecture}
+\label{sec:n6}
+
+The six-party superbalance question \texttt{HolographicSuperbalance.lean}~\cite{FormalConjectures:HolographicSuperbalance} asks whether $\HEC_6$ admits any non-superbalanced facet beyond subadditivity. Our status report is strictly empirical (the conjecture remains \textbf{open}):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+    \item \textbf{Published facet cone audit:} Auditing all $88{,}161$ facet orbits in the \texttt{SergioHC95} database~\cite{HernandezCuenca:HECDatabase} (\texttt{hec6\_data/facets.json}, reproduced in \texttt{verify\_all\_holographic\_standalone.py} check~4) yields $88{,}160$ superbalanced facets and $1$ subadditivity facet ($0$ non-superbalanced beyond subadditivity).
+    \item \textbf{Published ray audit:} Auditing the $123{,}397$ simplest $N=6$ extreme-ray orbits (\texttt{ray\_shard\_0.json} from~\cite{HernandezCuenca:HECDatabase}) yields $0$ non-Bell rays with $I > 0$.
+    \item \textbf{$621$M-ray column-generation LP oracle:} Expanding those $123{,}397$ orbits across all $7! = 5{,}040$ color permutations yields a $621{,}920{,}880$-ray pool. Every tested $N=6$ candidate (all $4$ symmetry classes of Ju and Czech Fig.~1 party merges, $151$ distinct native $N=6$ loop graphs from $1.2\times 10^6$ C++17 trials, and all $9$ non-\textsc{LBR} $N=6$ color-merges of \texttt{7v\_cactus\_N7}) was proved globally Bell-extractable ($\mathrm{dist} = 0$) inside $\HEC_6$.
+\end{itemize}
+Theorem~\ref{thm:unicyclic-path} rigorously eliminates every $N=6$ candidate graph with $b_1(W) \le 1$. Any hypothetical $N=6$ counterexample must therefore have $b_1(\Emin(AB)) \ge 2$ and lie beyond our $621$M-ray pool.
+
+\section{Formal Verification in Lean~4 and Reproducibility}
+\label{sec:verification}
+
+The standalone Lean~4.34.0 file \texttt{UnicyclicBellExtractability.lean} ($4{,}489$ lines, zero external dependencies, zero Mathlib) formally verifies Theorems~\ref{thm:unicyclic-path} and~\ref{thm:cactus-nbe}. It compiles in $\approx 18$\,s with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, and $0$ \texttt{native\_decide}. Table~\ref{tab:lean-axioms} lists all $11$ headline theorems and their exact kernel axioms printed by \texttt{\#print axioms}.
+
+\begin{table}[t]
+\centering
+\caption{All $11$ main theorems kernel-verified in \texttt{UnicyclicBellExtractability.lean} (Lean~4.34.0, $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}). Standard axioms: \texttt{propext} ($p$), \texttt{Classical.choice} ($c$), \texttt{Quot.sound} ($q$).}
+\label{tab:lean-axioms}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{7.85cm} >{\raggedright\arraybackslash}p{5.85cm} c@{}}
+\toprule
+\textbf{Theorem} ({\scriptsize\texttt{HolographicUnicyclic}} / {\scriptsize\texttt{CactusGlobalNBE}}) & \textbf{Statement} & \textbf{Axioms} \\
+\midrule
+{\scriptsize\texttt{unicyclic\_ew\_exists\_dirReach}} & Directed $A\to B$ path in $D(W)$ for $b_1(W)\le 1$ & $[p,c,q]$ \\
+{\scriptsize\texttt{exact\_integer\_extraction\_step}} & $s_{MG-\1_P} + \bAB = M s_G$ on all $S$ & $[p,c,q]$ \\
+{\scriptsize\texttt{unicyclic\_ew\_cannot\_saturate\_non\_superbalanced}} & $\pair{s_G}{e} > 0$ for valid $e$ with $\pair{\bAB}{e}>0$ & $[p,c,q]$ \\
+\addlinespace[2pt]
+{\scriptsize\texttt{cactusC66\_full\_pure\_cactus}} & $|V|=32$, $2|E|=66$, $\deg(\text{leaf})=1$, pure $C_6\vee C_6$ & $[p,q]$ \\
+{\scriptsize\texttt{cactusC66\_emin\_ab\_circuit\_rank}} & $|V(\Emin)|=22$, $2|E(\Emin)|=46$ ($b_1=2$) & $[p,q]$ \\
+{\scriptsize\texttt{cactusC66\_isMinimalMinCut\_AB}} & $\Emin(AB)=\{0,\ldots,21\}$ is minimal min $AB$-cut & $[p,c,q]$ \\
+{\scriptsize\texttt{cactusIneq\_valid}} & $\forall n, H:\,\pair{s_H}{e_{27}} \ge 0$ ($32\times 44$ map) & $[p,c,q]$ \\
+{\scriptsize\texttt{cactusIneq\_non\_superbalanced}} & $\pair{\bAB}{e_{27}} = 4$ & $[p,q]$ \\
+{\scriptsize\texttt{cactusC66\_saturates\_cactusIneq}} & $\pair{s(\text{cactusC66})}{e_{27}} = 0$ ($5$ cuts, $27$ packings) & $[p,c,q]$ \\
+{\scriptsize\texttt{cactusC66\_IAB\_pos}} & $I_{\text{cactusC66}}(A:B) \ge 1$ & $[p,c,q]$ \\
+{\scriptsize\texttt{cactusC66\_globally\_non\_bell\_extractable}} & No $M s = \tau\bAB + \sum_k c_k s(H_k)$ ($M,\tau>0$) & $[p,c,q]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Crucially, Theorem~\ref{thm:cactus-nbe}'s formalization uses kernel-checked \texttt{decide} (never \texttt{native\_decide}) on: (i)~the $32$-vertex graph purity and $\Emin(AB)$ circuit-rank proofs, (ii)~all $10 \times 44$ boundary conditions and $32 \times 5$ Hamming-$1$ edges of \texttt{cactusF} (extended to all pairs via \texttt{hamming1\_implies\_all\_pairs}), (iii)~all $5$ LHS witness upper-bound cuts (total $368$), and (iv)~all $27$ RHS edge-disjoint max-flow path packings (total $368$, proved to lower-bound entropy via \texttt{packing\_le\_entropy}), plus the weak-duality packings proving $S_A \ge 5$, $S_B \ge 6$, $S_{AB} \le 10$, hence $I(A:B) \ge 1$. Because \texttt{contraction5\_sound} is purely a non-negative linear combination of \texttt{hamming1\_implies\_all\_pairs}, its validity extends immediately from $\Z_{\ge 0}$ to $\R_{\ge 0}$-weighted graphs and real conic combinations in $\HEC_9$.
+
+\paragraph{Standalone zero-trust artifact bundle.}
+The ancillary directory \texttt{anc/} reproduces every claim from scratch:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+    \item \texttt{python3 -I -O verify\_all\_holographic\_standalone.py} passes $6/6$ checks in $\approx 52$\,s: (1)~Lean~4 compile and axiom audit, (2)~exact integer and recursive rational Bell-extraction on $G_{\mathrm{pure8}}$, $15$ random unicyclic graphs, and $15$ high-genus-outside-$W$ graphs, (3)~sharpness witnesses at $b_1(W)=2$ (Fig.~1, \texttt{7v\_cactus\_N7}, \texttt{10v\_diamond\_N7}), (4)~audit of all $88{,}161$ \texttt{SergioHC95} $N=6$ facets, (5)~exact $127$-cut verification of Tier-2 and Tier-3 surgeries plus $C_6 \vee C_6$ $D(X)=\mathrm{false}$, and (6)~exact $32\times 44$ binary contraction map and saturation check for $e_{27}$.
+    \item \texttt{python3 -I -O verify\_compact\_R15.py} (zero third-party dependencies) independently checks $e_{15}$ ($10/10$ boundary conditions, $80/80$ Hamming-$1$ edges, $496/496$ pairs, $27/45$ nonzero Bell pairings, saturation $184=184$ at $a_0=1$ and $192=192$ at $a_0=2$) and $\Z_2\times\Z_2$ invariance of $e_{27}$.
+    \item \texttt{c7b\_minN\_28merges\_and\_mmi\_peel.py} and \texttt{c7d\_test\_weighted\_n7\_n8\_cacti\_global\_nbe.py} (with their transitive helper scripts) reproduce the exhaustive $0/28$ $N=9\to 8$ merge check and the $5$ weighted pure cacti at $N=7,8$.
+\end{itemize}
+
+\section{Discussion and Open Questions}
+\label{sec:discussion}
+
+We have established the sharp topological threshold for holographic Bell-extractability. Every graph with an $(A,B)$-bridging component $W \subseteq \Emin(AB)$ of circuit rank $b_1(W) \le 1$ cannot herald any non-superbalanced HEI for any $N \ge 2$. Moreover, every unicyclic graph is globally Bell-extractable over $\R_{>0}$. Conversely, at $b_1(G) = b_1(\Emin(AB)) = 2$, even the pure unit-weight, zero-splitter cactus $C_6 \vee C_6$ ($N=9$, or $N=11$ with unique external colors) has exact $\taumax = 0$.
+
+Several sharp questions remain open:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+    \item \textbf{Irreducible $N=9$ facet decomposition:} Decompose $e_{15}$ (or $e_{27}$) into irreducible facets of $\HEC_9$ saturated by $s(C_6\vee C_6)$ and test whether any resulting genuine facet sheds light on Ju and Czech Section~V questions (term-count asymmetry or common LHS overlap).
+    \item \textbf{Minimum $N$ for globally NBE pure cacti:} Does there exist a (possibly weighted) pure cactus graph with $\taumax(s) = 0$ at $N=7$ or $N=8$? (All five Tier-2-breaking weighted cacti we found at $N=7,8$ were rescued by a single Tier-3 Steiner subdivision.)
+    \item \textbf{Six-party superbalance (\texttt{HolographicSuperbalance.lean}):} Does $\HEC_6$ contain any non-superbalanced facet beyond subadditivity? Any witness graph must satisfy $b_1(\Emin(AB)) \ge 2$ and lie outside the $621$M-ray pool.
+    \item \textbf{Geometric interpretation of $b_1(W) \ge 2$:} In $\mathrm{AdS}_3/\mathrm{CFT}_2$, Theorem~\ref{thm:global-unicyclic} shows that a single bulk handle (genus~$1$ in $W$) never obstructs Bell-pair extraction; a genuine obstruction requires at least two independent cycles coupled to the boundary within $\Emin(AB)$.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work builds directly on the open problem, definitions, and tree theorem of Ju and Czech~\cite{Ju:2026nsb}, the graph formulation of Bao et al.~\cite{Bao:2015bfa}, the published $N=6$ databases of Hern\'andez-Cuenca~\cite{HernandezCuenca:HECDatabase}, and the Lean~4 problem statement in \texttt{google-deepmind/formal-conjectures}~\cite{FormalConjectures:HolographicSuperbalance}. All formal theorems and computational certificates were verified with Lean~4.34.0 and standalone Python verifiers, and subjected to a multi-model adversarial pre-submission audit.
+
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

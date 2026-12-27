@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2.0",
-  "timestamp_utc": "2026-12-27T14:27:24Z",
+  "timestamp_utc": "2026-12-27T17:25:30Z",
   "all_passed": true,
   "python_hygiene_passed": true,
-  "total_gems": 11,
-  "total_lean_theorems": 2089,
+  "total_gems": 12,
+  "total_lean_theorems": 2252,
   "gems": [
     {
       "id": "PRF-001",
@@ -566,6 +566,57 @@
         "returncode": 0,
         "elapsed_s": 6.37,
         "stdout_tail": "s exact min=7/22, witness sum(chg)=18, min=7/22)\n[PASS THM 3] d*(4.6.12) >= 89/207 (> 3/7, 29.0% of gap closed! 81 rules, Q=89424, exact int64 DP min=38448/89424 over 2^36 patterns in 3.966s)\n[PASS P1+P3] 6^3: ALL 2 root types symmetric, deg=3, (|B_3|, inner, |Omega|)=(19, 10, 217771) EXACT!\n[PASS THM 4] d*(6^3) >= 17/41 (217,771 pats exact min=17/41)\nALL TORUS-FREE P1-P4 + 4.6.12 EXACT-INT64 CHECKS PASSED (theorems=[1, 2, 3, 4], jobs=4) WITH 0 ERRORS IN 6.25s (stdlib-only, python3 -I -O safe)!",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "PRF-012",
+      "slug": "012_holographic_superbalance",
+      "passed": true,
+      "lean": {
+        "file": "gems/012_holographic_superbalance/UnicyclicBellExtractability.lean",
+        "sha256": "1201a3b5d36df716353218916a38967dd1fd3393d205cab08aa3419cb77a2c7b",
+        "passed": true,
+        "theorem_count": 163,
+        "warnings_count": 0,
+        "banned": {
+          "sorry": 0,
+          "admit": 0,
+          "native_decide": 0,
+          "axiom": 0
+        },
+        "axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": {},
+        "elapsed_s": 25.01
+      },
+      "readme_binding": {
+        "readme": "gems/012_holographic_superbalance/README.md",
+        "passed": true,
+        "matched_count": 12,
+        "missing": []
+      },
+      "ste_prose": {
+        "prose_sentences": 48,
+        "over_25_words": 0,
+        "max_allowed_over_25": 0,
+        "passed": true
+      },
+      "mailroom_ratchet": {
+        "passed": true,
+        "dashes": 0,
+        "audit_over_25w": 0
+      },
+      "verifier": {
+        "file": "gems/012_holographic_superbalance/verify_all_holographic_standalone.py",
+        "sha256": "3951c022991e93d903978a43d08796bc792a63ded8047da83f6edc5cc34a5366",
+        "passed": true,
+        "returncode": 0,
+        "elapsed_s": 51.83,
+        "stdout_tail": "32x44 map (10/10 bdy, 496/496 pairs), pure C_6 vee C_6 (2x C_6 BCCs), 368==368 / 384==384, Z2xZ2 invariant, <b_AB,e27>=+4 (30/45).\n[7/8] Verifying compact 32x22 certificate e_15 and Lean-to-JSON witness parity...\n  PASS: 32x22 compact e_15 (10/10 bdy, 80/80 H1, 496/496 pairs, 27/45 Bell, 184==184 / 192==192) + exact Lean parity verified.\n[8/8] Verifying MANIFEST.sha256 cryptographic digests...\n  PASS: 11/11 files matched MANIFEST.sha256.\n\nALL 8 STANDALONE CHECKS PASSED WITH 0 ERRORS IN 51.71s!",
         "stderr_tail": ""
       }
     }
