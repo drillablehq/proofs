@@ -227,6 +227,41 @@
         "primorials",
         "combinatorial-number-theory"
       ]
+    },
+    {
+      "id": "PRF-010",
+      "slug": "010_real_golomb_rulers",
+      "title": "Real Golomb Rulers: Exponential Denominators, Sharp n=8 Fractional Threshold, and Quadratic Non-Integral Chamber Optima",
+      "short_result": "Chamber-doubling lifting (non-integral optima for all n >= 7; fractional length L not in Z iff n >= 8), exponential denominators q_max(n) >= 7^floor((n-4)/11) & Nathanson dilation obstruction, exact 2^a 3^b 5^c 7^d realizability, quadratic decoupling limsup L_nonint(n)/G_Z(n) <= 2, 1.33M-LP census (0 < G_Z), & 71x C++17 B&B",
+      "domain": "Discrete Geometry & Combinatorial Number Theory",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-27",
+      "path": "gems/010_real_golomb_rulers",
+      "readme": "gems/010_real_golomb_rulers/README.md",
+      "audit_summary": "gems/010_real_golomb_rulers/AUDIT.md",
+      "lean_file": "gems/010_real_golomb_rulers/RealGolombChamberGeometry.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 150,
+      "verify_script": "gems/010_real_golomb_rulers/verify.py",
+      "tags": [
+        "lean4",
+        "golomb-rulers",
+        "sidon-sets",
+        "polyhedral-chambers",
+        "linear-programming",
+        "combinatorial-number-theory"
+      ],
+      "committee_verdict": {
+        "verdict": "PASS",
+        "committee_mode": "panel",
+        "timestamp_utc": "2026-12-27T05:05:39Z",
+        "seat_verdicts": {
+          "Anthropic": "PASS",
+          "OpenAI": "PASS",
+          "Google": "PASS"
+        },
+        "verdict_sha256": "7a1abb7bb4e7923046b25e5bccfd99e250ba9ff54d8c6f1498c1facc8c1e1fd1"
+      }
     }
   ]
 }

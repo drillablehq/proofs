@@ -1,0 +1,471 @@
+{
+  "attribution": "Drillable (AI-Assisted Research Report)",
+  "sweep_totals": {
+    "c0_lps": 591005,
+    "c0_feasible_chambers": 187200,
+    "c0_certified_nonint": 13356,
+    "c4_lps": 739830,
+    "total_lps": 1330835,
+    "counterexamples_below_G_Z": 0
+  },
+  "bnb_arm64_reproduced": {
+    "compiler": "Apple clang++ 21.0.0 -O3 -std=c++17 (arm64)",
+    "soundness_T_eq_GZ_plus_1_ce_detected": [
+      6,
+      7,
+      8
+    ],
+    "runs": [
+      {
+        "n": 6,
+        "T": 17,
+        "mode": "BASE",
+        "nodes": 59,
+        "exact_leaves": 30,
+        "lps": 79,
+        "time_s": "0.000",
+        "lp_per_s": 440214
+      },
+      {
+        "n": 7,
+        "T": 25,
+        "mode": "BASE",
+        "nodes": 527,
+        "exact_leaves": 264,
+        "lps": 655,
+        "time_s": "0.003",
+        "lp_per_s": 201813
+      },
+      {
+        "n": 8,
+        "T": 34,
+        "mode": "BASE",
+        "nodes": 4011,
+        "exact_leaves": 2006,
+        "lps": 4812,
+        "time_s": "0.045",
+        "lp_per_s": 105881
+      },
+      {
+        "n": 9,
+        "T": 44,
+        "mode": "BASE",
+        "nodes": 15155,
+        "exact_leaves": 7578,
+        "lps": 18495,
+        "time_s": "0.283",
+        "lp_per_s": 65420
+      },
+      {
+        "n": 10,
+        "T": 55,
+        "mode": "BASE",
+        "nodes": 15371,
+        "exact_leaves": 7686,
+        "lps": 19110,
+        "time_s": "0.464",
+        "lp_per_s": 41141
+      },
+      {
+        "n": 10,
+        "T": 55,
+        "mode": "BASE+C0",
+        "nodes": 15371,
+        "exact_leaves": 7686,
+        "lps": 19110,
+        "time_s": "0.504",
+        "lp_per_s": 37936,
+        "hall_prunes": 0
+      },
+      {
+        "n": 10,
+        "T": 55,
+        "mode": "BASE+C0+22",
+        "nodes": 15375,
+        "exact_leaves": 7688,
+        "lps": 19115,
+        "time_s": "0.535",
+        "lp_per_s": 35718,
+        "rod_prunes": 0
+      },
+      {
+        "n": 10,
+        "T": 55,
+        "mode": "M1_COMP_PACK",
+        "nodes": 15721,
+        "exact_leaves": 7861,
+        "lps": 19471,
+        "time_s": "0.480",
+        "ccuts": 0
+      },
+      {
+        "n": 10,
+        "T": 55,
+        "mode": "M2_STRONG_K8",
+        "nodes": 9039,
+        "exact_leaves": 4520,
+        "lps": 65614,
+        "time_s": "1.427"
+      }
+    ]
+  },
+  "census_n7_to_n20": [
+    {
+      "n": 7,
+      "G_Z": 25,
+      "shortest_L": "33",
+      "shortest_q": 2,
+      "shortest_unique": false,
+      "shortest_unique_L": "42",
+      "shortest_frac_L": "None",
+      "max_q_mark": 2,
+      "max_q_example_L": "33",
+      "max_q_unique": false
+    },
+    {
+      "n": 8,
+      "G_Z": 34,
+      "shortest_L": "43",
+      "shortest_q": 2,
+      "shortest_unique": false,
+      "shortest_unique_L": "45",
+      "shortest_frac_L": "91/2",
+      "max_q_mark": 3,
+      "max_q_example_L": "154/3",
+      "max_q_unique": true
+    },
+    {
+      "n": 9,
+      "G_Z": 44,
+      "shortest_L": "52",
+      "shortest_q": 2,
+      "shortest_unique": true,
+      "shortest_unique_L": "52",
+      "shortest_frac_L": "121/2",
+      "max_q_mark": 4,
+      "max_q_example_L": "281/4",
+      "max_q_unique": true
+    },
+    {
+      "n": 10,
+      "G_Z": 55,
+      "shortest_L": "74",
+      "shortest_q": 2,
+      "shortest_unique": false,
+      "shortest_unique_L": "76",
+      "shortest_frac_L": "157/2",
+      "max_q_mark": 4,
+      "max_q_example_L": "123",
+      "max_q_unique": false
+    },
+    {
+      "n": 11,
+      "G_Z": 72,
+      "shortest_L": "179/2",
+      "shortest_q": 2,
+      "shortest_unique": true,
+      "shortest_unique_L": "179/2",
+      "shortest_frac_L": "179/2",
+      "max_q_mark": 5,
+      "max_q_example_L": "561/5",
+      "max_q_unique": true
+    },
+    {
+      "n": 12,
+      "G_Z": 85,
+      "shortest_L": "353/3",
+      "shortest_q": 3,
+      "shortest_unique": true,
+      "shortest_unique_L": "353/3",
+      "shortest_frac_L": "353/3",
+      "max_q_mark": 5,
+      "max_q_example_L": "839/5",
+      "max_q_unique": true
+    },
+    {
+      "n": 13,
+      "G_Z": 106,
+      "shortest_L": "144",
+      "shortest_q": 2,
+      "shortest_unique": false,
+      "shortest_unique_L": "297/2",
+      "shortest_frac_L": "297/2",
+      "max_q_mark": 7,
+      "max_q_example_L": "1719/7",
+      "max_q_unique": true
+    },
+    {
+      "n": 14,
+      "G_Z": 127,
+      "shortest_L": "178",
+      "shortest_q": 3,
+      "shortest_unique": true,
+      "shortest_unique_L": "178",
+      "shortest_frac_L": "541/3",
+      "max_q_mark": 7,
+      "max_q_example_L": "322",
+      "max_q_unique": true
+    },
+    {
+      "n": 15,
+      "G_Z": 151,
+      "shortest_L": "204",
+      "shortest_q": 2,
+      "shortest_unique": true,
+      "shortest_unique_L": "204",
+      "shortest_frac_L": "637/3",
+      "max_q_mark": 10,
+      "max_q_example_L": "1268/5",
+      "max_q_unique": true
+    },
+    {
+      "n": 16,
+      "G_Z": 177,
+      "shortest_L": "719/3",
+      "shortest_q": 3,
+      "shortest_unique": true,
+      "shortest_unique_L": "719/3",
+      "shortest_frac_L": "719/3",
+      "max_q_mark": 9,
+      "max_q_example_L": "2893/9",
+      "max_q_unique": true
+    },
+    {
+      "n": 17,
+      "G_Z": 199,
+      "shortest_L": "287",
+      "shortest_q": 2,
+      "shortest_unique": true,
+      "shortest_unique_L": "287",
+      "shortest_frac_L": "893/3",
+      "max_q_mark": 12,
+      "max_q_example_L": "4037/12",
+      "max_q_unique": true
+    },
+    {
+      "n": 18,
+      "G_Z": 216,
+      "shortest_L": "926/3",
+      "shortest_q": 3,
+      "shortest_unique": true,
+      "shortest_unique_L": "926/3",
+      "shortest_frac_L": "926/3",
+      "max_q_mark": 18,
+      "max_q_example_L": "7703/18",
+      "max_q_unique": true
+    },
+    {
+      "n": 19,
+      "G_Z": 246,
+      "shortest_L": "356",
+      "shortest_q": 5,
+      "shortest_unique": false,
+      "shortest_unique_L": "1451/4",
+      "shortest_frac_L": "1451/4",
+      "max_q_mark": 12,
+      "max_q_example_L": "5069/12",
+      "max_q_unique": true
+    },
+    {
+      "n": 20,
+      "G_Z": 283,
+      "shortest_L": "431",
+      "shortest_q": 2,
+      "shortest_unique": false,
+      "shortest_unique_L": "1301/3",
+      "shortest_frac_L": "1295/3",
+      "max_q_mark": 18,
+      "max_q_example_L": "2480/3",
+      "max_q_unique": true
+    }
+  ],
+  "notable_witnesses": [
+    {
+      "id": "P7",
+      "n": 7,
+      "L": "42",
+      "q_mark": 2,
+      "q_len": 1,
+      "unique": true,
+      "notes": "Notik Proposition 1 half-integral witness (integer length)",
+      "marks": [
+        "0",
+        "9",
+        "14",
+        "33/2",
+        "20",
+        "32",
+        "42"
+      ]
+    },
+    {
+      "id": "P8_q2",
+      "n": 8,
+      "L": "91/2",
+      "q_mark": 2,
+      "q_len": 2,
+      "unique": true,
+      "notes": "Shortest known strictly fractional-length unique optimum at n=8",
+      "marks": [
+        "0",
+        "1",
+        "11/2",
+        "12",
+        "25",
+        "55/2",
+        "42",
+        "91/2"
+      ]
+    },
+    {
+      "id": "P8_q3",
+      "n": 8,
+      "L": "154/3",
+      "q_mark": 3,
+      "q_len": 3,
+      "unique": true,
+      "notes": "Corollary 1.2 seed (odd denominator preserved by doubling)",
+      "marks": [
+        "0",
+        "7/3",
+        "17/3",
+        "31/3",
+        "59/3",
+        "79/3",
+        "115/3",
+        "154/3"
+      ]
+    },
+    {
+      "id": "W9_L52",
+      "n": 9,
+      "L": "52",
+      "q_mark": 2,
+      "q_len": 1,
+      "unique": true,
+      "notes": "Smallest census ratio 52/44 = 1.182 (+8 above G_Z(9)=44)",
+      "marks": [
+        "0",
+        "7/2",
+        "8",
+        "14",
+        "61/2",
+        "63/2",
+        "43",
+        "50",
+        "52"
+      ]
+    },
+    {
+      "id": "W9_q4",
+      "n": 9,
+      "L": "281/4",
+      "q_mark": 4,
+      "q_len": 4,
+      "unique": true,
+      "notes": "Quarter-integral unique chamber optimum at n=9",
+      "marks": [
+        "0",
+        "17/4",
+        "19/2",
+        "20",
+        "39",
+        "169/4",
+        "223/4",
+        "127/2",
+        "281/4"
+      ]
+    },
+    {
+      "id": "W11_L89p5",
+      "n": 11,
+      "L": "179/2",
+      "q_mark": 2,
+      "q_len": 2,
+      "unique": true,
+      "notes": "Half-integral unique optimum (ratio 1.243 above G_Z(11)=72)",
+      "marks": [
+        "0",
+        "1",
+        "9/2",
+        "16",
+        "36",
+        "83/2",
+        "59",
+        "137/2",
+        "81",
+        "175/2",
+        "179/2"
+      ]
+    },
+    {
+      "id": "W11_q5",
+      "n": 11,
+      "L": "561/5",
+      "q_mark": 5,
+      "q_len": 5,
+      "unique": true,
+      "notes": "Fifth-integral unique chamber optimum at n=11",
+      "marks": [
+        "0",
+        "17/5",
+        "39/5",
+        "98/5",
+        "222/5",
+        "256/5",
+        "362/5",
+        "432/5",
+        "507/5",
+        "551/5",
+        "561/5"
+      ]
+    },
+    {
+      "id": "W12_q3",
+      "n": 12,
+      "L": "353/3",
+      "q_mark": 3,
+      "q_len": 3,
+      "unique": true,
+      "notes": "Strictly shorter than Notik Proposition 2 (L=121)",
+      "marks": [
+        "0",
+        "8/3",
+        "23/3",
+        "34",
+        "40",
+        "167/3",
+        "178/3",
+        "229/3",
+        "284/3",
+        "314/3",
+        "317/3",
+        "353/3"
+      ]
+    },
+    {
+      "id": "W13_L148p5",
+      "n": 13,
+      "L": "297/2",
+      "q_mark": 2,
+      "q_len": 2,
+      "unique": true,
+      "notes": "Shortest unique non-integral optimum in census at n=13",
+      "marks": [
+        "0",
+        "5/2",
+        "7",
+        "35",
+        "105/2",
+        "61",
+        "163/2",
+        "97",
+        "237/2",
+        "124",
+        "137",
+        "138",
+        "297/2"
+      ]
+    }
+  ]
+}

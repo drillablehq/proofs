@@ -1,0 +1,10 @@
+id,n,L,q_mark,q_len,unique,marks,notes
+P7,7,42,2,1,True,0 9 14 33/2 20 32 42,Notik Proposition 1 half-integral witness (integer length)
+P8_q2,8,91/2,2,2,True,0 1 11/2 12 25 55/2 42 91/2,Shortest known strictly fractional-length unique optimum at n=8
+P8_q3,8,154/3,3,3,True,0 7/3 17/3 31/3 59/3 79/3 115/3 154/3,Corollary 1.2 seed (odd denominator preserved by doubling)
+W9_L52,9,52,2,1,True,0 7/2 8 14 61/2 63/2 43 50 52,Smallest census ratio 52/44 = 1.182 (+8 above G_Z(9)=44)
+W9_q4,9,281/4,4,4,True,0 17/4 19/2 20 39 169/4 223/4 127/2 281/4,Quarter-integral unique chamber optimum at n=9
+W11_L89p5,11,179/2,2,2,True,0 1 9/2 16 36 83/2 59 137/2 81 175/2 179/2,Half-integral unique optimum (ratio 1.243 above G_Z(11)=72)
+W11_q5,11,561/5,5,5,True,0 17/5 39/5 98/5 222/5 256/5 362/5 432/5 507/5 551/5 561/5,Fifth-integral unique chamber optimum at n=11
+W12_q3,12,353/3,3,3,True,0 8/3 23/3 34 40 167/3 178/3 229/3 284/3 314/3 317/3 353/3,Strictly shorter than Notik Proposition 2 (L=121)
+W13_L148p5,13,297/2,2,2,True,0 5/2 7 35 105/2 61 163/2 97 237/2 124 137 138 297/2,Shortest unique non-integral optimum in census at n=13

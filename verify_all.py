@@ -41,6 +41,11 @@ GRANDFATHERED_STE_OVER25 = {
 GRANDFATHERED_PRE_MAILROOM_RATCHET = {
     "PRF-001", "PRF-002", "PRF-003", "PRF-004", "PRF-005", "PRF-006",
 }
+# Grandfathered gems prior to the PRF-010+ Stage-4 Committee metadata ratchet in registry.json.
+GRANDFATHERED_PRE_COMMITTEE_META = {
+    "PRF-001", "PRF-002", "PRF-003", "PRF-004", "PRF-005",
+    "PRF-006", "PRF-007", "PRF-008", "PRF-009",
+}
 
 
 def find_lean_bin() -> str:
@@ -386,8 +391,25 @@ def main() -> int:
             f"dashes={dash_count}, audit_>25w={audit_ste_over25})"
         )
 
+        # PRF-010+ Stage-4 Committee metadata ratchet in registry.json
+        committee_ok = True
+        if gid not in GRANDFATHERED_PRE_COMMITTEE_META:
+            cv = g.get("committee_verdict")
+            committee_ok = (
+                isinstance(cv, dict)
+                and cv.get("verdict") == "PASS"
+                and cv.get("committee_mode") == "panel"
+                and isinstance(cv.get("verdict_sha256"), str)
+                and len(cv.get("verdict_sha256", "")) == 64
+            )
+            if not committee_ok:
+                print(
+                    f"  [Gate  ] {gid}: FAIL — missing passing Stage-4 panel committee_verdict in registry.json "
+                    "(run bin/dissertation_defense.py and bin/publish_precheck.py first)"
+                )
+
         if args.hygiene_only:
-            g_ok = bind_res["passed"] and ste_ok and ratchet_ok
+            g_ok = bind_res["passed"] and ste_ok and ratchet_ok and committee_ok
             all_ok = all_ok and g_ok
             continue
 
@@ -409,7 +431,7 @@ def main() -> int:
             f"  [Exact ] {script_res['file']} -> passed={script_res['passed']} "
             f"(rc={script_res['returncode']}, {script_res['elapsed_s']}s)"
         )
-        g_ok = lean_res["passed"] and thms_ok and bind_res["passed"] and ste_ok and ratchet_ok and script_res["passed"]
+        g_ok = lean_res["passed"] and thms_ok and bind_res["passed"] and ste_ok and ratchet_ok and committee_ok and script_res["passed"]
         all_ok = all_ok and g_ok
         gem_results.append({
             "id": gid,

@@ -3,6 +3,7 @@
 Use this template and checklist for every new breakthrough promoted into `public_proofs/`.
 
 ## Writing Rules (ASD-STE100 + Mailroom `public_doc` Profile)
+- **Canonical Attribution:** Always attribute public proof packages, `README.md`, `AUDIT.md`, and companion LaTeX/PDF papers to `Drillable (AI-Assisted Research Report)` (and set `pdfauthor={Drillable}, pdfcreator={Drillable}, pdfproducer={Drillable}` in LaTeX `hyperref`). Never put personal bylines (`Jared`) or author metadata placeholders in public docs or PDFs (enforced by `bin/mailroom check --profile public_doc|pdf` and `bin/mailroom check-pdf`).
 - Keep sentences short (target 10-18 words; hard maximum 25 words in both `README.md` and `AUDIT.md`).
 - Use active voice (`The solver proves...`, `The verifier checks...`).
 - Ban em-dashes and en-dashes outside fenced code blocks (use periods, commas, colons, or `-`).
@@ -33,6 +34,7 @@ Use this template and checklist for every new breakthrough promoted into `public
 ```markdown
 # Gem `<nnn>`: <Plain-English Title>
 
+**Attribution:** Drillable (AI-Assisted Research Report)
 - **ID:** `PRF-nnn` | **Domain:** <Domain>
 - **Lean 4 Kernel Proof:** [`<File>.lean`](<File>.lean) (`Init`-only Lean `4.34.0`, `0 sorry`, `0 warnings`, `0 native_decide`, standard axioms only)
 - **Standalone Verifier:** [`verify.py`](verify.py) (<exact scope, runtime, and negative controls>)

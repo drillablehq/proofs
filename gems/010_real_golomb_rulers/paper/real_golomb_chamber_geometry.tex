@@ -1,0 +1,574 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfauthor={Drillable},
+  pdftitle={Exponential Denominators, Sharp Fractional Thresholds, and Quadratic-Length Non-Integral Chamber Optima for Real Golomb Rulers},
+  pdfcreator={Drillable},
+  pdfproducer={Drillable}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{proposition}{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\GR}{G_{\mathbb{R}}}
+\newcommand{\GZ}{G_{\mathbb{Z}}}
+\newcommand{\Lni}{L_{\mathrm{nonint}}}
+\newcommand{\qmax}{q_{\max}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\concat}{\mathbin{\Vert}}
+
+\title{\textbf{Exponential Denominators, Sharp Fractional Thresholds, and Quadratic-Length Non-Integral Chamber Optima for Real Golomb Rulers}}
+\author{Drillable (AI-Assisted Research Report)\\[3pt]
+\small\textit{Automated search, Lean 4 formalization, and exact rational verification; human review welcomed.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A real $1$-separated Golomb ruler with $n$ marks is a sequence $0 = x_1 < x_2 < \dots < x_n = L$ in $\RR^n$ whose $\binom{n}{2}$ pairwise differences are at least $1$ and pairwise separated by at least $1$. Fixing the total order of all pairwise differences partitions the feasible set into finitely many polyhedral \emph{chambers}. Answering open structural questions posed by Notik (\texttt{arXiv:2611.22656v3}, 7~December~2026) and characterizing the lattice obstruction for Nathanson's $\Delta$-separated Sidon sets (\texttt{arXiv:2608.07416}), we prove three self-contained theorems backed by exact rational certificates:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Chamber-doubling lifting and sharp $n=8$ fractional-length threshold.} Appending a single mark at $2L_n + 1$ preserves uniqueness and basis determinant. Starting from Notik's $n=7$ half-integral witness yields unique non-integral chamber optima for all $n \ge 7$; starting from an explicit $n=8$ third-integral witness $P_8^{(3)}$ of length $154/3$ shows that unique chamber optima with \emph{strictly fractional length} ($L \notin \ZZ$) exist if and only if $n \ge 8$.
+  \item \textbf{Exponential denominator growth and simultaneous $2^a 3^b 5^c 7^d$ realizability.} Using six exact-certified fractional-slope amplifier blocks and block-triangular dual gluing, we prove that for every $n \ge 4$ there exists a unique chamber optimum whose reduced total-length denominator satisfies $\qmax(n) \ge 7^{\lfloor (n-4)/11 \rfloor} \approx 1.1935^n$ (forcing the minimal lattice dilation $\Delta(n)$ in Nathanson's equivalence to grow exponentially), and that every denominator $2^a 3^b 5^c 7^d$ with $a,b,c,d \in \ZZ_{\ge 0}$ is realized exactly as the reduced length denominator of a unique chamber optimum.
+  \item \textbf{Universal block-decoupling and quadratic-length ratio bound.} Gluing a unique non-integral prefix $A \in \{P_7, P_8^{(3)}\}$ onto a pruned Singer ruler yields, for every sufficiently large $n$, an $n$-mark chamber whose \emph{every} optimal vertex is non-integral with total length $\Lni(n) \le 2n^2 + O(n^{1.525})$, establishing $\limsup_{n\to\infty} \Lni(n)/\GZ(n) \le 2$.
+\end{enumerate}
+We supplement these proofs with an empirical census of $1{,}330{,}835$ LP solves across $n = 7,\dots,20$ ($13{,}356$ certified non-integral chamber optima in the main sweep, zero counterexamples below $\GZ(n)$), a self-contained C++17 zero-Phase-I dual-simplex branch-and-bound benchmark with exact \texttt{\_\_int128} Bareiss leaf certificates ($71\times$ faster than Notik's Table~1 on archived Apple arm64 runs; $n=10$ in $0.464$\,s), honest null results for three candidate pruning/cut families, a self-contained \texttt{Init}-only Lean~4.34.0 formalization (\texttt{RealGolombChamberGeometry.lean}, $150$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only), and a zero-dependency pure-Python verifier (\texttt{verify.py}) checking every certificate and theorem instance in exact \texttt{Fraction} arithmetic.
+\end{abstract}
+
+\section{Introduction and Prior-Art Calibration}
+
+An integer Golomb ruler of $n$ marks is a set $0 = x_1 < x_2 < \dots < x_n$ in $\ZZ^n$ whose pairwise differences $x_j - x_i$ ($1 \le i < j \le n$) are distinct; its minimum length is denoted $\GZ(n)$ (\texttt{OEIS A003022}). Following Definition~1 of Notik~\cite{Notik2026}, a \emph{real $1$-separated Golomb ruler} with $n$ marks is a sequence $0 = x_1 < x_2 < \dots < x_n = L$ in $\RR^n$ satisfying
+\begin{equation}\label{eq:def1}
+  x_j - x_i \ge 1 \quad (1 \le i < j \le n), \qquad
+  |(x_j - x_i) - (x_l - x_k)| \ge 1 \quad ((i,j) \ne (k,l),\; i<j,\; k<l).
+\end{equation}
+Let $\GR(n) = \inf x_n$ over all such rulers. Because every integer Golomb ruler satisfies~\eqref{eq:def1}, we have $\GR(n) \le \GZ(n)$ for all $n \ge 2$. Classical counting arguments of Erd\H{o}s~\cite{Erdos1997} and Cilleruelo-Ruzsa~\cite{CillerueloRuzsa2004} (reproved in Notik~\cite[Theorem~3]{Notik2026}) give $n(\sqrt{n}-1)^2 \le \GR(n) \le \GZ(n) \le n^2 + o(n^2)$, so $\GR(n) \sim \GZ(n) \sim n^2$.
+
+\paragraph{Prior-art status (as of December 26, 2026).}
+Global equality $\GR(n) = \GZ(n)$ has been proved computationally up to $n = 14$: Notik~\cite{Notik2026} established $n \le 10$ via certified branch-and-bound and exhaustively enumerated all feasible chamber vertices for $n \le 7$; Genkin~\cite{Genkin2026} proved $n = 11, 12$; Park and Ara~\cite{ParkAra2026} claimed $n = 13$ ($106$); Tu\v{s}ar~\cite{Tusar2026} established $\GR(14) \ge 121$; and Kyzlasov~\cite{Kyzlasov2026} proved $\GR(14) = \GZ(14) = 127$ (using $\GR(13)=106$). Local chamber optimality of all largest-gap Singer cuts was conjectured by Notik and proved by Ma-Zhang~\cite{MaZhang2026} and Levinstein~\cite{Levinstein2026}.
+
+On non-integral behavior, Notik proved exhaustively that every feasible chamber vertex for $n \le 6$ is integral, while at $n = 7$ there appear $84$ non-integral feasible vertices, all half-integral ($q = 2$) and all of \emph{integer} total length (shortest length $33$, non-unique; shortest unique length $42$, Proposition~1 of~\cite{Notik2026}). She also exhibited a single $12$-mark Singer-cut unique half-integral chamber optimum of integer length $121$ (Proposition~2 of~\cite{Notik2026}), ruled out universal floor/ceiling rounding, and asked in Section~10, Question~4:
+\begin{quote}
+  \emph{``Non-integral chamber optima exist from $n = 7$ on, yet no global optimum found so far is non-integral. What keeps them away from the optimum? How close to $\GZ(n)$ can a non-integral chamber optimum come?''}
+\end{quote}
+She further observed~\cite[Section~9]{Notik2026} the exact equivalence with Nathanson's $\Delta$-separated Sidon sets~\cite{Nathanson2026}: letting $D_\Delta(n)$ be the least diameter of an $n$-element integer set whose pair sums $x_i + x_j$ ($i \le j$) are pairwise at least $\Delta$ apart, the rational real rulers with marks in $\frac{1}{\Delta}\ZZ$ are precisely $\frac{1}{\Delta}$ times such sets, so $\GR(n) = \min_{\Delta \ge 1} D_\Delta(n)/\Delta$.
+
+\paragraph{Our results.}
+We do not claim a counterexample to $\GR(n) = \GZ(n)$ (all $1.33\mathrm{M}$ LPs in our census satisfy $L \ge \GZ(n)$). Instead, we resolve the structural theory of non-integral chamber optima across all $n$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Theorem~\ref{thm:doubling} (Chamber-Doubling Lifting) \& Corollaries~\ref{cor:q2}-\ref{cor:n8}:} Unique non-integral chamber optima exist for all $n \ge 7$ (with $q=2$), and unique chamber optima of \emph{strictly fractional length} ($L \notin \ZZ$) exist if and only if $n \ge 8$ (with $q=3$).
+  \item \textbf{Theorem~\ref{thm:expdenom} (Exponential Denominators):} We prove $\qmax(n) \ge 7^{\lfloor (n-4)/11 \rfloor} \approx 1.1935^n$ for all $n \ge 4$ (implying exponential minimal lattice dilation $\Delta(n)$ for Nathanson's Sidon sets to capture all real Golomb chamber optima), and show that every $2^a 3^b 5^c 7^d$ ($a,b,c,d \in \ZZ_{\ge 0}$) occurs exactly as the reduced length denominator of a unique chamber optimum.
+  \item \textbf{Theorem~\ref{thm:quadratic} (Universal Block-Decoupling \& Quadratic Bound):} For both $q=2$ and $q=3$ and all large $n$, some $n$-mark chamber has only non-integral optima with prefix denominator $q$. Their total length obeys $\Lni(n) \le 2n^2 + O(n^{1.525})$, giving $\limsup_{n\to\infty} \Lni(n)/\GZ(n) \le 2$.
+  \item \textbf{Census, Fast Exact B\&B, and Independent Checker (Section~\ref{sec:empirical}):} Across $n = 7,\dots,20$ we record certified non-integral chamber optima with gaps as small as $+8$ ($L=52$ vs.\ $\GZ(9)=44$, ratio $1.182$) and mark denominators up to $18$ ($n=18, 20$), report exact C++17 B\&B benchmarks with mandatory $T = \GZ(n)+1$ soundness tests and honest null ablations (Wall~\#1), and ship a zero-dependency \texttt{python3 -I -O} verifier.
+\end{itemize}
+
+\section{Preliminaries and Chamber Geometry}
+
+Fix $n \ge 2$ and set $k = n - 1$ and $M = \binom{n}{2}$. Using elementary gap coordinates $g = (g_1,\dots,g_k)^T$ with $g_t = x_{t+1} - x_t$, every pairwise difference $x_j - x_i$ ($1 \le i < j \le n$) equals $\one_I^T g$ for the interval $I = \{i,\dots,j-1\} \subseteq \{1,\dots,k\}$. A strict total ordering $\pi$ of the $M$ intervals,
+\[
+  d_{(1)}(g) < d_{(2)}(g) < \dots < d_{(M)}(g),
+\]
+defines the closed polyhedral \emph{chamber}
+\begin{equation}\label{eq:chamber}
+  \mathcal{C}_\pi = \bigl\{ g \in \RR^k : d_{(1)}(g) \ge 1,\;\; d_{(r+1)}(g) - d_{(r)}(g) \ge 1 \text{ for } 1 \le r \le M - 1 \bigr\}.
+\end{equation}
+The $M$ inequalities in~\eqref{eq:chamber} imply all $\binom{M}{2}$ separation constraints and all unit-gap constraints $g_t \ge 1$; we call them the \emph{adjacent chamber rows} of $\mathcal{C}_\pi$. In particular, any point satisfying~\eqref{eq:def1} lies in a unique chamber $\mathcal{C}_\pi$, and every nonempty chamber $\mathcal{C}_\pi$ attains its minimum total length $L(g) = \one_k^T g$ at a vertex~\cite[Lemma~1]{Notik2026}.
+
+\begin{lemma}[Dual uniqueness criterion]\label{lem:dual-uniq}
+  Let $g^* \in \mathcal{C}_\pi$ have total length $L = \one_k^T g^*$. Suppose $M_0 \in \{-1,0,1\}^{k\times k}$ is a matrix whose rows are $k$ adjacent chamber rows of $\mathcal{C}_\pi$ that are tight at $g^*$ ($M_0 g^* = \one_k$). If $\det M_0 \ne 0$ and the unique solution $y = M_0^{-T}\one_k$ satisfies $y_r > 0$ for all $1 \le r \le k$, then $g^*$ is the \emph{unique} minimizer of $\one_k^T g$ on $\mathcal{C}_\pi$, and $\sum_{r=1}^k y_r = L$.
+\end{lemma}
+\begin{proof}
+  For any $g \in \mathcal{C}_\pi$, we have $M_0 g \ge \one_k$ componentwise, so
+  $\one_k^T g = y^T M_0 g \ge y^T \one_k = y^T M_0 g^* = \one_k^T g^* = L$.
+  Because every entry $y_r$ is strictly positive, equality forces $M_0 g = \one_k$; nonsingularity of $M_0$ yields $g = g^*$.
+\end{proof}
+
+Notice that by Cramer's rule, $|\det M_0| \cdot g^* \in \ZZ^k$, so the reduced denominator of any coordinate (and of the total length $L$) divides $|\det M_0|$. We write $\Lni(n)$ for the minimum total length of a non-integral chamber optimum ($g^* \in \QQ^k \setminus \ZZ^k$ minimizing $\one_k^T g$ over its chamber), and $\qmax(n)$ for the maximum reduced denominator of the \emph{total length} $L(P)$ among unique $n$-mark chamber optima. (Clearly the LCM denominator of the mark coordinates is always at least the reduced denominator of $L(P)$, so lower bounds on $\qmax(n)$ apply equally to mark denominators and to Nathanson's dilation $\Delta(n)$.)
+
+\section{Chamber-Doubling Lifting and the Sharp \texorpdfstring{$n=8$}{n=8} Threshold}
+
+\begin{theorem}[Chamber-doubling lifting]\label{thm:doubling}
+  Let $P_n = (0 = x_1 < x_2 < \dots < x_n = L_n)$ be a real $1$-separated Golomb ruler that is the unique shortest point of its chamber $\mathcal{C}(P_n)$, certified by a nonsingular $k \times k$ tight-row basis $M_{n-1} g = \one_{n-1}$ ($k = n - 1$) with strictly positive dual multipliers $y = M_{n-1}^{-T}\one_{n-1} > 0$. Define the $(n+1)$-mark ruler
+  \[
+    P_{n+1} = (x_1, x_2, \dots, x_n, 2L_n + 1).
+  \]
+  Then:
+  \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+    \item $P_{n+1}$ is a real $1$-separated Golomb ruler of length $L_{n+1} = 2L_n + 1$;
+    \item $P_{n+1}$ is the \emph{unique} shortest point of its chamber $\mathcal{C}(P_{n+1})$, certified by the $n \times n$ block-triangular basis
+    \[
+      M_n = \begin{pmatrix} M_{n-1} & 0 \\ -\one_{n-1}^T & 1 \end{pmatrix}, \qquad \det M_n = \det M_{n-1},
+    \]
+    with strictly positive dual multipliers $y^{(n+1)} = (2y_1, \dots, 2y_{n-1}, 1)^T > 0$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  Let $g_n = x_{n+1} - x_n = L_n + 1$. Every internal difference of $P_n$ lies in $[1, L_n]$, with maximum $d_{\max}(P_n) = x_n - x_1 = L_n$. The $n$ new differences are $x_{n+1} - x_i = g_n + (L_n - x_i)$ for $1 \le i \le n$; they are strictly ordered above $L_n$, with minimum $x_{n+1} - x_n = L_n + 1$. Thus the adjacent-difference boundary between the old and new blocks is
+  \[
+    (x_{n+1} - x_n) - (x_n - x_1) = g_n - \one_{n-1}^T g = (L_n + 1) - L_n = 1,
+  \]
+  so the row $(-\one_{n-1}^T, 1)$ is an adjacent chamber row of $\mathcal{C}(P_{n+1})$ and is tight at $P_{n+1}$. Any two distinct new differences satisfy $|(x_{n+1}-x_i) - (x_{n+1}-x_j)| = |x_j - x_i| \ge 1$. Hence $P_{n+1}$ satisfies~\eqref{eq:def1}, and every adjacent chamber row of $\mathcal{C}(P_n)$ remains an adjacent chamber row of $\mathcal{C}(P_{n+1})$ (padded with a trailing zero on $g_n$).
+
+  Since $M_n$ is block lower-triangular with diagonal blocks $M_{n-1}$ and $(1)$, we have $\det M_n = \det M_{n-1} \ne 0$. Direct multiplication gives
+  \[
+    M_n^T y^{(n+1)}
+    = \begin{pmatrix} M_{n-1}^T & -\one_{n-1} \\ 0 & 1 \end{pmatrix}
+      \begin{pmatrix} 2y \\ 1 \end{pmatrix}
+    = \begin{pmatrix} 2M_{n-1}^T y - \one_{n-1} \\ 1 \end{pmatrix}
+    = \begin{pmatrix} 2\one_{n-1} - \one_{n-1} \\ 1 \end{pmatrix}
+    = \one_n.
+  \]
+  Every entry of $y^{(n+1)}$ is strictly positive, and $\sum_{r=1}^n y_r^{(n+1)} = 2L_n + 1 = L_{n+1}$. Lemma~\ref{lem:dual-uniq} concludes the proof.
+\end{proof}
+
+\begin{corollary}[Unique non-integral chamber optima for all $n \ge 7$]\label{cor:q2}
+  Starting from Notik's Proposition~1 ruler $P_7 = (0, 9, 14, \frac{33}{2}, 20, 32, 42)$ ($L_7 = 42$, $|\det M_6| = 2$, $y = (8,4,7,6,9,8)^T$), iterated application of Theorem~\ref{thm:doubling} produces for every $n \ge 7$ a unique half-integral chamber optimum of integer length $L_n = 43 \cdot 2^{n-7} - 1$.
+\end{corollary}
+
+\begin{corollary}[Sharp $n=8$ threshold for strictly fractional length]\label{cor:n8}
+  For $n \le 7$, every chamber optimum has integer length. For every $n \ge 8$, there exists a unique chamber optimum of strictly fractional length ($L_n \notin \ZZ$) with exact denominator $3$.
+\end{corollary}
+\begin{proof}
+  For $n \le 7$, this follows from Notik's exhaustive enumeration of all feasible chamber vertices~\cite[Table~2 and Table~3]{Notik2026}. At $n = 8$, consider the third-integral ruler
+  \[
+    P_8^{(3)} = \left(0,\; \frac{7}{3},\; \frac{17}{3},\; \frac{31}{3},\; \frac{59}{3},\; \frac{79}{3},\; \frac{115}{3},\; \frac{154}{3}\right),
+  \]
+  with gap vector $g = (\frac{7}{3}, \frac{10}{3}, \frac{14}{3}, \frac{28}{3}, \frac{20}{3}, 12, 13)^T$ and length $L_8 = \frac{154}{3} \notin \ZZ$. Its $28$ ordered pairwise differences are
+  \begin{align*}
+    &\tfrac{7}{3},\, \tfrac{10}{3},\, \tfrac{14}{3},\, \tfrac{17}{3},\, \tfrac{20}{3},\, 8,\, \tfrac{28}{3},\, \tfrac{31}{3},\, 12,\, 13,\, 14,\, 16,\, \tfrac{52}{3},\, \tfrac{56}{3}, \\
+    &\tfrac{59}{3},\, \tfrac{62}{3},\, 24,\, 25,\, \tfrac{79}{3},\, 28,\, \tfrac{95}{3},\, \tfrac{98}{3},\, 36,\, \tfrac{115}{3},\, 41,\, \tfrac{137}{3},\, 49,\, \tfrac{154}{3},
+  \end{align*}
+  which are all at least $1$ and pairwise separated by at least $1$. Table~\ref{tab:p8-certs}(a) lists seven tight adjacent chamber rows forming a basis $M_7$ with $|\det M_7| = 3$ and strictly positive dual multipliers $y^{(8)} = (\frac{11}{3}, \frac{26}{3}, \frac{25}{3}, \frac{13}{3}, \frac{19}{3}, \frac{38}{3}, \frac{22}{3})^T$ satisfying $M_7^T y^{(8)} = \one_7$ and $\sum y_r^{(8)} = \frac{154}{3}$. By Lemma~\ref{lem:dual-uniq}, $P_8^{(3)}$ is the unique shortest point of its chamber. Applying Theorem~\ref{thm:doubling} inductively gives, for every $n \ge 8$, a unique chamber optimum of length
+  \[
+    L_n = \frac{157 \cdot 2^{n-8} - 3}{3} \in \ZZ + \left\{\tfrac{1}{3}, \tfrac{2}{3}\right\},
+  \]
+  since $\gcd(157 \cdot 2^{n-8}, 3) = 1$.
+\end{proof}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Exact $7$-row unique-optimality certificates at $n=8$ for (a) $P_8^{(3)}$ ($L = 154/3$, $|\det M_7| = 3$, Corollary~\ref{cor:n8}) and (b) the shortest known strictly fractional-length unique chamber optimum $P_8^{(2)}$ ($L = 91/2$, $|\det M_7| = 2$).}
+  \label{tab:p8-certs}
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}lrc@{\hspace{1.0em}}lrc@{}}
+    \toprule
+    \multicolumn{3}{c}{\textbf{(a) $P_8^{(3)}$, $L = 154/3$, $|\det|=3$}} & \multicolumn{3}{c}{\textbf{(b) $P_8^{(2)}$, $L = 91/2$, $|\det|=2$}} \\
+    \cmidrule(r){1-3}\cmidrule(l){4-6}
+    Adjacent chamber row & $y_r$ & Diffs at $P_8^{(3)}$ & Adjacent chamber row & $y_r$ & Diffs at $P_8^{(2)}$ \\
+    \midrule
+    $-g_1 + g_2 \ge 1$ & $11/3$ & $7/3 \to 10/3$ & $g_1 \ge 1$ & $21/2$ & $d_{(1)} = 1$ \\
+    $g_1 + g_2 - g_3 \ge 1$ & $26/3$ & $14/3 \to 17/3$ & $-g_5 + g_7 \ge 1$ & $7$ & $5/2 \to 7/2$ \\
+    $-g_1 - g_2 + g_5 \ge 1$ & $25/3$ & $17/3 \to 20/3$ & $g_2 - g_7 \ge 1$ & $21/2$ & $7/2 \to 9/2$ \\
+    $g_1 + g_2 + g_3 - g_4 \ge 1$ & $13/3$ & $28/3 \to 31/3$ & $-g_1 - g_2 + g_3 \ge 1$ & $15/2$ & $11/2 \to 13/2$ \\
+    $-g_6 + g_7 \ge 1$ & $19/3$ & $12 \to 13$ & $-g_1 - g_2 - g_3 + g_4 \ge 1$ & $2$ & $12 \to 13$ \\
+    $g_3 + g_4 - g_7 \ge 1$ & $38/3$ & $13 \to 14$ & $g_4 + g_5 - g_6 \ge 1$ & $7/2$ & $29/2 \to 31/2$ \\
+    $-g_2 - g_3 - g_4 - g_5 + g_6 + g_7 \ge 1$ & $22/3$ & $24 \to 25$ & $-g_3 - g_4 + g_5 + g_6 + g_7 \ge 1$ & $9/2$ & $39/2 \to 41/2$ \\
+    \midrule
+    \multicolumn{3}{r}{$\sum y_r = 154/3$} & \multicolumn{3}{r}{$\sum y_r = 91/2$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}
+  At $n = 8$, the shortest strictly fractional-length unique chamber optimum found in our census is $P_8^{(2)} = (0, 1, \frac{11}{2}, 12, 25, \frac{55}{2}, 42, \frac{91}{2})$, certified in Table~\ref{tab:p8-certs}(b) with length $L = \frac{91}{2}$ (gap $+\frac{23}{2}$ above $\GZ(8)=34$). Note, however, that doubling $P_8^{(2)}$ yields $2(91/2)+1 = 92 \in \ZZ$, so an odd denominator such as $P_8^{(3)}$ is essential for maintaining strictly fractional length under Theorem~\ref{thm:doubling}.
+\end{remark}
+
+\section{Exponential Denominator Growth and \texorpdfstring{$2^a 3^b 5^c 7^d$}{2\^{}a 3\^{}b 5\^{}c 7\^{}d} Realizability}\label{sec:expdenom}
+
+Chamber-doubling preserves $|\det M|$. To drive denominator growth exponentially in $n$, we replace single-mark doubling with parametric \emph{fractional-slope amplifier blocks} whose minimum difference floats with the incoming ruler length $L$.
+
+\begin{definition}[Asymptotic fractional-slope amplifier block]\label{def:amp}
+  Let $n_B \ge 2$, $k_B = n_B - 1$, and $M_B = \binom{n_B}{2}$. An \emph{$n_B$-mark amplifier block} with threshold $s_{\min} \ge 0$ and slope $y_0 = p/q \in \QQ_{>0}$ consists of a total ordering $\pi_B$ of the $M_B$ pairwise differences and a $k_B$-row submatrix $M_{\mathrm{sub}}$ of the adjacent chamber rows of $\pi_B$ containing the minimum-difference row $a_0$ ($d_{(1)} \ge 1$) as row~$0$, such that:
+  \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+    \item $M_{\mathrm{sub}}$ is nonsingular and $y^B = M_{\mathrm{sub}}^{-T}\one_{k_B} > 0$ componentwise, with $y_0^B = y_0$;
+    \item setting $g_0 = M_{\mathrm{sub}}^{-1}\one_{k_B}$ and $v_{\mathrm{shift}} = M_{\mathrm{sub}}^{-1} e_0$ (so $\one_{k_B}^T v_{\mathrm{shift}} = y_0$), we have $v_{\mathrm{shift}} > 0$ componentwise;
+    \item every remaining adjacent chamber row $a_r$ ($r \ge 1$) satisfies $a_r^T v_{\mathrm{shift}} \ge 0$ and $a_r^T (g_0 + s_{\min} v_{\mathrm{shift}}) \ge 1$, and every gap satisfies $(g_0 + s_{\min} v_{\mathrm{shift}})_t \ge 1$.
+  \end{enumerate}
+  For any real $S \ge s_{\min}$, define $B(S)$ as the $n_B$-mark ruler with gap vector $g^B(S) = g_0 + S v_{\mathrm{shift}}$, starting at mark~$0$. It satisfies $d_{(1)}(B(S)) = a_0^T(g_0 + S v_{\mathrm{shift}}) = 1 + S$, lies in the chamber $\pi_B$ (with every row of $M_{\mathrm{sub}}$ except row~$0$ tight at value $1$), and has total length $L(B(S)) = c_0 + y_0 S$, where $c_0 = \one_{k_B}^T g_0$.
+\end{definition}
+
+Note that in any difference ordering $\pi_B$, every multi-gap interval $g_u + \dots + g_v$ ($v > u$) strictly exceeds its constituent elementary gap $g_u$ whenever $g > 0$. Consequently $d_{(1)}$ is necessarily a single elementary gap $g_{t_0}$ (so $a_0 = e_{t_0}^T$), and the standalone verifier explicitly enforces this condition for every certificate in \texttt{amplifier\_blocks\_exact.json}.
+
+\begin{lemma}[Block-gluing dual and cross-bridge separation]\label{lem:gluing}
+  Let $R$ be a unique chamber optimum with $n_R$ marks, length $L \ge s_{\min}$, basis determinant $D_R$, and strictly positive dual vector $y^R > 0$. Let $B$ be an $n_B$-mark amplifier block with parameters $(s_{\min}, y_0, c_0)$ and basis determinant $D_B$. Define the glued $(n_R + n_B)$-mark ruler
+  \[
+    R \concat B(L) := R \;\cup\; \bigl(L + L(B(L)) + 1 + B(L)\bigr),
+  \]
+  separated by bridge gap $g_{\mathrm{bridge}} = L(B(L)) + 1$. Then:
+  \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+    \item $R \concat B(L)$ satisfies~\eqref{eq:def1};
+    \item $R \concat B(L)$ is the \emph{unique} shortest point of its chamber $\mathcal{C}(R \concat B(L))$, with exact total length
+    \[
+      L(R \concat B(L)) = \alpha L + \beta, \qquad \alpha = 1 + 2y_0, \quad \beta = 2c_0 + 1,
+    \]
+    basis determinant $|D_R|\cdot|D_B|$, and strictly positive dual vector $\bigl((1+2y_0)y^R,\, 1,\, 2y^B\bigr)$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  Write $R = \{x_1,\dots,x_{n_R}\}$ ($0 = x_1 < \dots < x_{n_R} = L$) and $B(L) = \{z_1,\dots,z_{n_B}\}$ ($0 = z_1 < \dots < z_{n_B} = L(B(L))$). All internal differences of $R$ lie in $[1, L]$ with maximum $L$. By Definition~\ref{def:amp}, all internal differences of $B(L)$ lie in $[L+1, L(B(L))]$ (since $L \ge s_{\min}$ ensures $a_r^T g^B(L) \ge 1$ for all rows $r \ge 1$ and $d_{(1)}(B(L)) = L + 1$), giving exact boundary slack $d_{(1)}(B(L)) - L = 1$. Every cross-bridge difference has the form
+  \[
+    d(a, b) = g_{\mathrm{bridge}} + (L - x_a) + z_b \ge g_{\mathrm{bridge}} = L(B(L)) + 1,
+  \]
+  with exact bridge slack $g_{\mathrm{bridge}} - L(B(L)) = 1$. For any two distinct cross-bridge pairs $(a_1,b_1) \ne (a_2,b_2)$,
+  \[
+    d(a_2,b_2) - d(a_1,b_1) = (z_{b_2} - z_{b_1}) - (x_{a_2} - x_{a_1}).
+  \]
+  If $b_1 = b_2$ (resp.\ $a_1 = a_2$), its absolute value is $|x_{a_1}-x_{a_2}| \ge 1$ (resp.\ $|z_{b_2}-z_{b_1}| \ge 1$). If both differences are nonzero with the same sign, the magnitude is at least $1+1=2$. If they have opposite signs, then $|z_{b_2}-z_{b_1}| \ge d_{(1)}(B(L)) = L+1$ while $|x_{a_2}-x_{a_1}| \le L$, so $|d(a_2,b_2)-d(a_1,b_1)| \ge (L+1)-L = 1$. This establishes~(1).
+
+  For~(2), assemble the $(n_R - 1) + 1 + (n_B - 1) = n_R + n_B - 1$ tight adjacent chamber rows of $\mathcal{C}(R \concat B(L))$ in the variable order $(g^R, g_{\mathrm{bridge}}, g^B)$:
+  \begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=1pt]
+    \item $R$'s basis rows $M_R$ (supported on $g^R$);
+    \item the single bridge row $g_{\mathrm{bridge}} - \one_{k_B}^T g^B \ge 1$;
+    \item $B$'s basis rows $M_{\mathrm{sub}}$, with row~$0$ replaced by the boundary row $d_{(1)}(B) - \one_{k_R}^T g^R \ge 1$.
+  \end{enumerate}
+  The resulting matrix is
+  \[
+    M_{\mathrm{glue}} =
+    \begin{pmatrix}
+      M_R & 0 & 0 \\
+      0 & 1 & -\one_{k_B}^T \\
+      -e_0 \one_{k_R}^T & 0 & M_{\mathrm{sub}}
+    \end{pmatrix},
+  \]
+  which is block lower-triangular after swapping rows/columns (ii) and (iii), so $|\det M_{\mathrm{glue}}| = |D_R|\cdot|D_B| \ne 0$. Check the transpose action on $y_{\mathrm{glue}} = \bigl((1+2y_0)y^R,\, 1,\, 2y^B\bigr)^T$:
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+    \item on $g^R$: $(1+2y_0) M_R^{\top} y^R - 2(y^B)^{\top} e_0 \one_{k_R} = (1+2y_0)\one_{k_R} - 2y_0\one_{k_R} = \one_{k_R}$;
+    \item on $g_{\mathrm{bridge}}$: $1$;
+    \item on $g^B$: $-\one_{k_B} + 2M_{\mathrm{sub}}^{\top} y^B = -\one_{k_B} + 2\one_{k_B} = \one_{k_B}$.
+  \end{itemize}
+  All entries of $y_{\mathrm{glue}}$ are strictly positive, and its coordinate sum is $(1+2y_0)L + 1 + 2c_0 = \alpha L + \beta = L(R \concat B(L))$. Lemma~\ref{lem:dual-uniq} yields uniqueness.
+\end{proof}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Six exact-certified fractional-slope amplifier blocks in \texttt{amplifier\_blocks\_exact.json}, each verified in pure-Python \texttt{Fraction} arithmetic across all adjacent chamber rows and gap positivity at $s_{\min}$.}
+  \label{tab:amps}
+  \small
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    Block & $n_B$ & $|\det M_{\mathrm{sub}}|$ & Slope $y_0$ & $\alpha = 1 + 2y_0$ & $\beta = 2c_0 + 1$ & $s_{\min}$ & $\min_r y_r^B$ & $q_{\mathrm{eff}}^{1/n_B}$ \\
+    \midrule
+    $B_8^{(3)}$ & $8$ & $3$ & $46/3$ & $95/3$ & $73$ & $3$ & $1/3$ & $3^{1/8} \approx 1.1472$ \\
+    $\mathbf{B_{11}^{(7)}}$ & $\mathbf{11}$ & $\mathbf{7}$ & $\mathbf{145/7}$ & $\mathbf{297/7}$ & $\mathbf{883/7}$ & $\mathbf{11/2}$ & $\mathbf{1/7}$ & $\mathbf{7^{1/11} \approx 1.1935}$ \\
+    $B_{13}^{(2)}$ & $13$ & $4$ & $189/4$ & $191/2$ & $323$ & $2$ & $11/4$ & $2^{1/13} \approx 1.0548$ \\
+    $B_{14}^{(3)}$ & $14$ & $3$ & $199/3$ & $401/3$ & $1351/3$ & $1$ & $13/3$ & $3^{1/14} \approx 1.0816$ \\
+    $B_{13}^{(5)}$ & $13$ & $5$ & $159/5$ & $323/5$ & $209$ & $5/2$ & $12/5$ & $5^{1/13} \approx 1.1318$ \\
+    $B_{15}^{(7)}$ & $15$ & $7$ & $311/7$ & $629/7$ & $2521/7$ & $8$ & $16/7$ & $7^{1/15} \approx 1.1385$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{theorem}[Exponential denominator growth and simultaneous $2^a 3^b 5^c 7^d$ realizability]\label{thm:expdenom}
+  Using the six certified amplifier blocks of Table~\ref{tab:amps}:
+  \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+    \item \textbf{Exponential lower bound:} For every integer $n \ge 4$, there exists a unique $n$-mark real Golomb chamber optimum $P_n$ whose total length $L(P_n)$ has reduced denominator at least
+    \[
+      \qmax(n) \ge 7^{\lfloor (n-4)/11 \rfloor} \approx 1.1935^n.
+    \]
+    (Likewise, iterating $B_8^{(3)}$ from $\mathrm{OGR}_5 = \{0,1,4,9,11\}$ achieves exact denominator $3^{\lfloor(n-5)/8\rfloor} \approx 1.1472^n$.)
+    \item \textbf{Simultaneous smooth denominators:} For every $(a,b,c,d) \in \ZZ_{\ge 0}^4$, there exists a unique real Golomb chamber optimum whose exact reduced \emph{length} denominator is $2^a 3^b 5^c 7^d$.
+    \item \textbf{Nathanson lattice obstruction:} The minimal integer dilation $\Delta(n)$ such that every $n$-mark real Golomb chamber optimum lies in $\frac{1}{\Delta(n)}\ZZ^n$ (equivalently, so that $D_{\Delta(n)}(n)/\Delta(n)$ attains every chamber optimum length) satisfies $\Delta(n) \ge 7^{\lfloor (n-4)/11 \rfloor}$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \emph{Part (1).} Begin with $R_0 = \{0,1,4,6\}$ ($n=4$, $L_0 = 6 \ge 11/2 = s_{\min}(B_{11}^{(7)})$), which is the unique optimum of its chamber (basis rows $g_1 \ge 1$, $g_3 - g_1 \ge 1$, $g_2 - g_3 \ge 1$, with positive dual $(3,2,1)^T$ and determinant $1$). Write $n - 4 = 11m + r$ with $m \ge 0$ and $0 \le r \le 10$. For $m = 0$, $L_0 = 6$ has denominator $1 = 7^0$, and $r$ doublings preserve uniqueness. For $m \ge 1$, apply Lemma~\ref{lem:gluing} $m$ times with $B_{11}^{(7)}$ ($\alpha = 297/7$, $\beta = 883/7$). Because $\alpha > 1$ and $\beta > 0$, the length strictly increases, preserving $L_j \ge s_{\min}$. At step $j=1$,
+  \[
+    L_1 = \frac{297 \cdot 6 + 883}{7} = \frac{2665}{7},
+  \]
+  and $2665 \equiv 5 \not\equiv 0 \pmod 7$, so the $7$-adic valuation is $v_7(L_1) = -1$. By induction, for every $j \ge 2$, $v_7(\alpha L_{j-1}) = -1 - (j-1) = -j < -1 = v_7(\beta)$, so the $7$-adic ultrametric triangle inequality gives $v_7(L_j) = -j$. Finally, apply $r$ steps of Theorem~\ref{thm:doubling} ($L \mapsto 2L+1$); since $\gcd(2,7) = 1$, doubling preserves $v_7(L) = -m$ and preserves uniqueness. Thus the reduced length denominator equals $7^m = 7^{\lfloor(n-4)/11\rfloor}$ (and was independently checked across every consecutive integer $n = 4, 5, \dots, 60$, up to $7^5 = 16{,}807$).
+
+  \emph{Part (2).} Begin with $R_0 = \mathrm{OGR}_5 = \{0,1,4,9,11\}$ ($n=5$, $L_0 = 11 \ge 8 = \max s_{\min}$), which is the unique optimum of its chamber (denominator $1$). Apply the ordered stages
+  \[
+    B_8^{(3)}\;(b\text{ times}) \;\longrightarrow\; B_{13}^{(5)}\;(c\text{ times}) \;\longrightarrow\; B_{15}^{(7)}\;(d\text{ times}) \;\longrightarrow\; B_{13}^{(2)}\;(a\text{ times}),
+  \]
+  skipping any stage whose exponent is $0$. Note that every affine map preserves $L \ge 11 \ge \max s_{\min}$ and never introduces primes outside $\{2,3,5,7\}$ into the denominator.
+  \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+    \item \emph{Non-cancellation of earlier primes:} The numerators of $\alpha_5 = 323/5$ ($323 = 17\cdot 19$), $\alpha_7 = 629/7$ ($629 = 17\cdot 37$), and $\alpha_2 = 191/2$ ($191$ prime) are all coprime to $210 = 2\cdot 3\cdot 5\cdot 7$. Whenever a rational $L = u/v$ ($\gcd(u,v)=1$) has $v_p(L) < 0$ for a prime $p$ strictly preceding the current stage, writing $\alpha L + \beta = (\alpha_{\mathrm{num}} u + (\beta \alpha_{\mathrm{den}}) v)/(\alpha_{\mathrm{den}} v)$ shows the numerator is congruent to $\alpha_{\mathrm{num}} u \not\equiv 0 \pmod p$ (and $\alpha_{\mathrm{den}}$ is distinct from $p$); hence $v_p$ is strictly preserved by every subsequent stage. Similarly, a doubling step $L \mapsto (2u+v)/v$ satisfies $2u+v \equiv 2u \not\equiv 0 \pmod p$ for every odd prime $p \mid v$, preserving $v_p$.
+    \item \emph{Exact entry valuation via at most one doubling step:} Before entering stage $q \in \{3,5,7\}$ with $L = u/v$ ($q \nmid v$), direct evaluation gives:
+    \begin{itemize}[label=\textbullet,leftmargin=1.4em,itemsep=1pt]
+      \item $B_8^{(3)}$ ($\alpha = 95/3, \beta = 73$): $v_3(\alpha L+\beta) \ge 0 \iff 3 \mid u$. If $3 \mid u$, one doubling yields $2u+v \equiv v \not\equiv 0 \pmod 3$.
+      \item $B_{13}^{(5)}$ ($\alpha = 323/5, \beta = 209$): $v_5(\alpha L+\beta) \ge 0 \iff 5 \mid u$. If $5 \mid u$, one doubling yields $2u+v \equiv v \not\equiv 0 \pmod 5$.
+      \item $B_{15}^{(7)}$ ($\alpha = 629/7, \beta = 2521/7$): since $629 \equiv -1$ and $2521 \equiv 1 \pmod 7$, $v_7(\alpha L+\beta) \ge 0 \iff u \equiv v \pmod 7$. If $u \equiv v \pmod 7$, one doubling yields $(2u+v) - v = 2u \equiv 2v \not\equiv 0 \pmod 7$.
+    \end{itemize}
+    (Equivalently, the unique fixed point of $x \mapsto 2x+1 \pmod q$ is $x \equiv -1$, and $v_q(-\alpha_q + \beta_q) = -1$ for all three blocks: $124/3$, $722/5$, $1892/7$.) Thus at most one doubling step ensures $v_q = -1$ after the first block; since $v_q(\beta_q) \ge -1$, ultrametric induction gives $v_q = -j$ after $j$ blocks.
+    \item \emph{Final stage $B_{13}^{(2)}$:} Entering with $v$ odd, $\alpha_2 L + \beta_2 = (191u + 646v)/(2v)$ has $v_2 = -1$ iff $u$ is odd. If $u$ is even, one doubling produces odd numerator $2u+v$ without altering $v_3,v_5,v_7$. Subsequent steps satisfy $v_2(\alpha_2 L_{j-1}) = -j < 0 = v_2(323)$, giving exact $v_2 = -a$ and final reduced length denominator $2^a 3^b 5^c 7^d$.
+  \end{itemize}
+
+  \emph{Part (3)} follows immediately from Part~(1), because the denominator of $L(P_n) = x_n$ divides the LCM denominator of the marks of $P_n$, which must divide $\Delta(n)$ for $P_n$ to lie in $\frac{1}{\Delta(n)}\ZZ^n$.
+\end{proof}
+
+\begin{remark}
+  Part~(2) deliberately specifies the reduced denominator of the \emph{total length} $L(P)$, not the LCM denominator of individual marks: the block $B_{13}^{(2)}$ has $|\det M_{\mathrm{sub}}| = 4$ (with quarter-integral entries in $v_{\mathrm{shift}}$ and $y^B$) despite $\alpha_2 = 191/2$ having denominator~$2$. Notice also that $\alpha_3 = 95/3$ has $5 \mid 95$ and $\alpha_{11,7} = 297/7$ has $3 \mid 297$, which is why Part~(2) applies $B_8^{(3)}$ first and uses the coprime-numerator blocks $B_{13}^{(5)}, B_{15}^{(7)}, B_{13}^{(2)}$ thereafter. Every tuple $(a,b,c,d) \in \{0,1,2,3\}^4$ ($256/256$ cases) was additionally checked algebraically, and the explicit glued rulers for $(1,1,1,1)$ ($n=55$, denom~$210$), $(2,1,1,1)$ ($n=68$, denom~$420$), and $(1,2,1,0)$ ($n=48$, denom~$90$) passed exact Definition~\ref{eq:def1} verification in the standalone checker.
+\end{remark}
+
+\section{Universal Block-Decoupling and Quadratic-Length Non-Integral Optima}\label{sec:quadratic}
+
+The constructions of Sections~3 and~4 have exponentially growing lengths. To answer Notik's Section~10 Question~4 asymptotically, we show that non-integral chamber optima persist at quadratic length within a factor of $2$ of $\GZ(n)$.
+
+\begin{lemma}[Universal block-decoupling]\label{lem:decouple}
+  Let $A$ be a real $1$-separated ruler ($n_A$ marks, length $L_A$) that is the unique shortest point of its chamber $\mathcal{C}(A)$, with gap vector $g^A$. Let $B$ be any real $1$-separated ruler ($n_B \ge 2$ marks, length $L_B$) whose pairwise differences are all at least $L_A + 1$. Form the $(n_A + n_B)$-mark ruler
+  \[
+    A \concat B := A \;\cup\; (L_A + L_B + 1 + B), \qquad g_{\mathrm{bridge}} = L_B + 1.
+  \]
+  Then $A \concat B$ satisfies~\eqref{eq:def1}, and at \emph{every} optimal point $(g^{A*}, g_{\mathrm{bridge}}^*, g^{B*})$ of $\mathcal{C}(A \concat B)$, the prefix gap vector equals $g^A$ identically ($g^{A*} = g^A$). In particular, if $A$ is non-integral, then every optimal vertex of $\mathcal{C}(A \concat B)$ is non-integral with total length at most $L_A + 2L_B + 1$.
+\end{lemma}
+\begin{proof}
+  Write $A = \{x_1,\dots,x_{n_A}\}$ ($0 = x_1 < \dots < x_{n_A} = L_A$) and $B = \{z_1,\dots,z_{n_B}\}$ ($0 = z_1 < \dots < z_{n_B} = L_B$), and let $k_A = n_A - 1$, $M_A = \binom{n_A}{2}$, $M_B = \binom{n_B}{2}$. All internal differences of $A$ lie in $[1, L_A]$, all internal differences of $B$ lie in $[L_A + 1, L_B]$, and the $n_A n_B$ cross-bridge differences partition into $n_B$ clusters
+  \[
+    C_b = \bigl\{ g_{\mathrm{bridge}} + z_b + (L_A - x_a) : 1 \le a \le n_A \bigr\} \subseteq [g_{\mathrm{bridge}} + z_b,\; g_{\mathrm{bridge}} + z_b + L_A]
+  \]
+  for $1 \le b \le n_B$. Because $z_{b+1} - z_b \ge d_{\min}(B) \ge L_A + 1$, consecutive clusters are separated by at least $(z_{b+1}-z_b) - L_A \ge 1$; within each cluster $C_b$, consecutive elements (ordered $a = n_A, n_A - 1, \dots, 1$) differ by $(L_A - x_{a-1}) - (L_A - x_a) = x_a - x_{a-1} = g_{a-1}^A \ge 1$. Moreover, $g_{\mathrm{bridge}} - L_B = 1$ and $d_{\min}(B) - L_A \ge 1$. Thus $A \concat B$ satisfies~\eqref{eq:def1}.
+
+  Counting adjacent intervals of the total difference order, all $M_A + M_B + n_A n_B = \binom{n_A+n_B}{2}$ defining inequalities of $\mathcal{C}(A \concat B)$ fall into exactly six disjoint classes:
+  \begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+    \item $M_A$ internal $A$ rows (precisely the defining inequalities of $\mathcal{C}(A)$, including $d_{(1)}(A) \ge 1$);
+    \item $1$ boundary row $d_{\min}(B) - L(A) \ge 1$ (coefficient $-1$ on every gap of $A$);
+    \item $M_B - 1$ internal $B$ rows (independent of $g^A$);
+    \item $1$ bridge row $g_{\mathrm{bridge}} - L(B) \ge 1$ (independent of $g^A$);
+    \item $n_B(n_A - 1)$ within-cluster rows $g_{a-1}^A \ge 1$ (unit-gap rows of $A$, already implied by $\mathcal{C}(A)$);
+    \item $n_B - 1$ between-cluster rows $(z_{b+1} - z_b) - L(A) \ge 1$ (coefficient $-1$ on every gap of $A$).
+  \end{enumerate}
+  Let $(g^{A*}, g_{\mathrm{bridge}}^*, g^{B*})$ be any optimal point of $\mathcal{C}(A \concat B)$ (which exists and is attained at a vertex by~\cite[Lemma~1]{Notik2026}). Class~(1) forces $g^{A*} \in \mathcal{C}(A)$. If $g^{A*} \ne g^A$, uniqueness of $g^A$ on $\mathcal{C}(A)$ yields $L(g^A) < L(g^{A*})$. Replacing $g^{A*}$ by $g^A$ keeps classes~(1), (3), (4), (5) feasible, \emph{increases} the left-hand side of every row in classes~(2) and~(6) by $L(g^{A*}) - L(g^A) > 0$, and strictly decreases the objective $L(g^A) + g_{\mathrm{bridge}}^* + L(g^{B*})$, a contradiction. Hence $g^{A*} = g^A$, and the optimal objective is at most the feasible length $L(A \concat B) = L_A + 2L_B + 1$.
+\end{proof}
+
+\begin{theorem}[Quadratic-length non-integral chamber optima]\label{thm:quadratic}
+  Fix $A \in \{P_7, P_8^{(3)}\}$ (having prefix denominator $q_A = 2$ or $q_A = 3$, respectively). For every sufficiently large integer $n$, there exists an $n$-mark chamber $\mathcal{C}_n$ such that \emph{every} optimal point (in particular, every optimal vertex) of $\mathcal{C}_n$ is non-integral with prefix gap vector $g^A$ of denominator $q_A$, and has total length at most $2n^2 + O(n^{1.525})$. Consequently,
+  \[
+    \limsup_{n \to \infty} \frac{\Lni(n)}{\GZ(n)} \le 2.
+  \]
+\end{theorem}
+\begin{proof}
+  Let $K = \lceil L_A \rceil \in \{42, 52\}$. For any sufficiently large $n$, let $p$ be the least prime such that $p + 1 - K \ge n - n_A$. By the prime-gap theorem of Baker, Harman, and Pintz~\cite{BakerHarmanPintz2001}, there is always a prime in $[x - x^{0.525}, x]$ for sufficiently large $x$, so $p = n + O(n^{0.525})$.
+
+  Let $S_p \subset [0, p^2 + p]$ be a Singer ruler~\cite{Singer1938} with $p + 1$ marks and length at most $p^2 + p$. Because all pairwise differences of $S_p$ are distinct positive integers, at most $K$ pairs of marks in $S_p$ have difference at most $K$. Deleting one mark from each such pair leaves a sub-ruler of at least $p + 1 - K \ge n - n_A$ marks whose pairwise differences are all at least $K + 1 \ge L_A + 1$. Deleting any excess marks (and translating the smallest remaining mark to~$0$, which cannot increase length) produces a valid integer ruler $B_n$ of exact cardinality $n_B = n - n_A$, length $L(B_n) \le p^2 + p$, and minimum pairwise difference at least $K + 1 \ge L_A + 1$. Applying Lemma~\ref{lem:decouple} to $A \concat B_n$ yields an $n$-mark chamber whose every optimal vertex satisfies $g^{A*} = g^A$ and has total length at most
+  \[
+    L_A + 2(p^2 + p) + 1 = 2n^2 + O(n^{1.525}).
+  \]
+  Since $\GZ(n) \sim n^2$, we conclude $\limsup_{n\to\infty} \Lni(n)/\GZ(n) \le 2$.
+\end{proof}
+
+\begin{remark}[Uniqueness, mark vs.\ length denominators, and explicit Erd\H{o}s-Tur\'an tails]
+  Lemma~\ref{lem:decouple} certifies non-integrality of \emph{every} optimal vertex of $\mathcal{C}(A \concat B_n)$ without assuming uniqueness of $B_n$'s optimal face (and without asserting that the total length $L$ must be fractional, since $g^{B*}$ can cancel $L_A \bmod 1$, as seen in Table~\ref{tab:t3-check} for $P_8^{(3)} \concat \mathrm{PrunedSinger}(17)$, where $g^{A*} = g^A$ has denominator $3$ while $L^* = 483 \in \ZZ$). Full uniqueness of the glued optimum holds whenever the tail optimum is unique, which occurred on $5/5$ tested $P_8^{(3)} \concat \mathrm{PrunedSinger}(p)$ instances ($p \in \{17,19,23,29,31\}$) and $2/5$ tested $P_7 \concat \mathrm{PrunedSinger}(p)$ instances ($p \in \{17,19\}$). For a completely closed-form tail requiring zero pruning, the Erd\H{o}s-Tur\'an Sidon set $E_p = \{2pk + (k^2 \bmod p) : 0 \le k \le p - 1\}$ (shifted to start at~$0$) satisfies $d_{\min}(E_p) \ge p + 1$ and $L(E_p) = 2p^2 - 2p + 1$, giving $\Lni(n) \le 4n^2 + O(n)$ directly.
+\end{remark}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Exact verification of Lemma~\ref{lem:decouple}. Top: exact LP solves on pruned Singer tails (\texttt{cycle4\_theorems\_receipts.json}), confirming $g^{A*} = g^A$ on $10/10$ cases. Bottom: pure-Python decoupling checks on closed-form Erd\H{o}s-Tur\'an tails $E_p$.}
+  \label{tab:t3-check}
+  \small
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Instance & $n$ & Glued $L$ & Opt $L^*$ & $L^*/n^2$ & $q_{\mathrm{mark}}$ & Unique? ($g^{A*}=g^A$) \\
+    \midrule
+    $P_7 \concat \mathrm{PrunedSinger}(17)$ & $12$ & $557$ & $399$ & $2.771$ & $2$ & Yes (Yes) \\
+    $P_7 \concat \mathrm{PrunedSinger}(19)$ & $13$ & $693$ & $493$ & $2.917$ & $2$ & Yes (Yes) \\
+    $P_7 \concat \mathrm{PrunedSinger}(23)$ & $16$ & $989$ & $949$ & $3.707$ & $2$ & No (Yes) \\
+    $P_7 \concat \mathrm{PrunedSinger}(29)$ & $20$ & $1593$ & $2697/2$ & $3.371$ & $4$ & No (Yes) \\
+    $P_7 \concat \mathrm{PrunedSinger}(31)$ & $21$ & $1813$ & $1729$ & $3.921$ & $2$ & No (Yes) \\
+    $P_8^{(3)} \concat \mathrm{PrunedSinger}(17)$ & $13$ & $1699/3$ & $483$ & $2.858$ & $3$ & Yes (Yes) \\
+    $P_8^{(3)} \concat \mathrm{PrunedSinger}(19)$ & $13$ & $2107/3$ & $483$ & $2.858$ & $3$ & Yes (Yes) \\
+    $P_8^{(3)} \concat \mathrm{PrunedSinger}(23)$ & $15$ & $2995/3$ & $817$ & $3.631$ & $3$ & Yes (Yes) \\
+    $P_8^{(3)} \concat \mathrm{PrunedSinger}(29)$ & $19$ & $4807/3$ & $4271/3$ & $3.944$ & $3$ & Yes (Yes) \\
+    $P_8^{(3)} \concat \mathrm{PrunedSinger}(31)$ & $20$ & $5467/3$ & $1515$ & $3.788$ & $3$ & Yes (Yes) \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Closed-form Erd\H{o}s-Tur\'an tails (pure-Python exact decoupling audit; $0$ unexpected rows):}} \\
+    $P_7 \concat E_{43}$ & $50$ & $7269$ & $\le 7269$ & $\le 2.908$ & $2$ & (1{,}224 rows decoupled) \\
+    $P_7 \concat E_{47}$ & $54$ & $8693$ & $\le 8693$ & $\le 2.981$ & $2$ & (1{,}430 rows decoupled) \\
+    $P_8^{(3)} \concat E_{53}$ & $61$ & $33232/3$ & $\le 11077.3$ & $\le 2.977$ & $3$ & (1{,}829 rows decoupled) \\
+    $P_8^{(3)} \concat E_{59}$ & $67$ & $41227/3$ & $\le 13742.3$ & $\le 3.061$ & $3$ & (2{,}210 rows decoupled) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Empirical Census and Exact C++17 Branch-and-Bound Benchmark}\label{sec:empirical}
+
+\subsection{Non-Integral Chamber Census Across \texorpdfstring{$n = 7,\dots,20$}{n = 7..20} (\texorpdfstring{$1.33\mathrm{M}$}{1.33M} LPs)}
+
+To chart the small-$n$ gap between $\Lni(n)$ and $\GZ(n)$ and locate small amplifier blocks, we ran two parallelized HiGHS exact-certified chamber-descent sweeps: \texttt{c0} ($591{,}005$ LPs, $187{,}200$ feasible chambers, $13{,}356$ certified non-integral optima; \texttt{census\_n7\_to\_n20\_summary.json}) and \texttt{c4} ($739{,}830$ LPs; \texttt{exports/census\_n7\_to\_n20.csv}), totaling $1{,}330{,}835$ LPs. Every reported witness was independently re-verified against~\eqref{eq:def1} in exact \texttt{Fraction} arithmetic, and \emph{zero} rulers shorter than $\GZ(n)$ were found. Table~\ref{tab:census} summarizes the best certified witnesses; note that $n=9$ achieves the smallest ratio seen ($L=52$ vs.\ $\GZ(9)=44$, gap $+8$, unique, ratio $1.182$), and $n=12$ achieves a unique third-integral optimum of length $353/3 \approx 117.67$, strictly shorter than Notik's Proposition~2 ruler ($L=121$).
+
+\begin{table}[!htb]
+  \centering
+  \caption{Exact-certified non-integral chamber optimum census across $n = 7,\dots,20$ combining \texttt{c0} ($591{,}005$ LPs) and \texttt{c4} ($739{,}830$ LPs). Column $q_{\mathrm{mark}}$ gives the largest certified mark LCM denominator ($= |\det M|$ on the corresponding example); entries marked $\dagger$ are non-unique optimal faces (the $n=10$ example $L=123$ has $q_{\mathrm{mark}}=4$ and is non-unique; all $n \ge 11$ max-$q$ examples are unique). Values of $\GZ(n)$ are taken from \texttt{OEIS A003022}.}
+  \label{tab:census}
+  \small
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}rrrrrrrr@{}}
+    \toprule
+    $n$ & $\GZ(n)$ & Shortest $L$ ($q$) & Gap & Ratio & Shortest uniq.\ $L$ & Shortest $L \notin \ZZ$ & Max $q_{\mathrm{mark}}$ (ex.\ $L$) \\
+    \midrule
+    $7$  & $25$  & $33$ ($2$)$^\dagger$ & $+8$    & $1.320$ & $42$ (Prop.~1~\cite{Notik2026}) & None (exhaustive) & $2^\dagger$ ($33$) \\
+    $8$  & $34$  & $43$ ($2$)$^\dagger$ & $+9$    & $1.265$ & $45$ ($2$) & $91/2$ ($2$), $154/3$ ($3$) & $3$ ($154/3$) \\
+    $9$  & $44$  & $\mathbf{52}$ ($2$) & $\mathbf{+8}$ & $\mathbf{1.182}$ & $\mathbf{52}$ ($2$) & $121/2$ ($2$), $281/4$ ($4$) & $4$ ($281/4$) \\
+    $10$ & $55$  & $74$ ($2$)$^\dagger$ & $+19$   & $1.345$ & $76$ ($2$) & $157/2$ ($2$) & $4^\dagger$ ($123$) \\
+    $11$ & $72$  & $179/2$ ($2$) & $+17.5$ & $1.243$ & $179/2$ ($2$) & $179/2$ ($2$), $561/5$ ($5$) & $5$ ($561/5$) \\
+    $12$ & $85$  & $353/3$ ($3$) & $+32.67$ & $1.384$ & $353/3$ ($<121$) & $353/3$ ($3$) & $5$ ($839/5$) \\
+    $13$ & $106$ & $144$ ($2$)$^\dagger$ & $+38$ & $1.358$ & $297/2$ ($2$) & $297/2$ ($2$), $1719/7$ ($7$) & $7$ ($1719/7$) \\
+    $14$ & $127$ & $178$ ($3$) & $+51$   & $1.402$ & $178$ ($3$) & $541/3$ ($3$) & $7$ ($322$) \\
+    $15$ & $151$ & $204$ ($2$) & $+53$   & $1.351$ & $204$ ($2$) & $637/3$ ($3$), $1268/5$ ($10$) & $10$ ($1268/5$) \\
+    $16$ & $177$ & $719/3$ ($3$) & $+62.67$ & $1.354$ & $719/3$ ($3$) & $719/3$ ($3$), $2893/9$ ($9$) & $9$ ($2893/9$) \\
+    $17$ & $199$ & $287$ ($2$) & $+88$   & $1.442$ & $287$ ($2$) & $893/3$ ($3$), $4037/12$ ($12$) & $12$ ($4037/12$) \\
+    $18$ & $216$ & $926/3$ ($3$) & $+92.67$ & $1.429$ & $926/3$ ($3$) & $926/3$ ($3$), $7703/18$ ($18$) & $18$ ($7703/18$) \\
+    $19$ & $246$ & $356$ ($5$)$^\dagger$ & $+110$ & $1.447$ & $1451/4$ ($8$) & $1451/4$ ($8$), $5069/12$ ($12$) & $12$ ($5069/12$) \\
+    $20$ & $283$ & $431$ ($2$)$^\dagger$ & $+148$ & $1.523$ & $1301/3$ ($3$) & $1295/3$ ($3$), $2480/3$ ($18$) & $18$ ($2480/3$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent\textbf{Selected explicit witnesses:}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]\small
+  \item $n=9$, unique $L=52$ (ratio $1.182$): $(0, \frac{7}{2}, 8, 14, \frac{61}{2}, \frac{63}{2}, 43, 50, 52)$;
+  \item $n=9$, unique $L=281/4$ ($q=4$): $(0, \frac{17}{4}, \frac{19}{2}, 20, 39, \frac{169}{4}, \frac{223}{4}, \frac{127}{2}, \frac{281}{4})$;
+  \item $n=11$, unique $L=179/2$ (ratio $1.243$): $(0, 1, \frac{9}{2}, 16, 36, \frac{83}{2}, 59, \frac{137}{2}, 81, \frac{175}{2}, \frac{179}{2})$;
+  \item $n=11$, unique $L=561/5$ ($q=5$): $(0, \frac{17}{5}, \frac{39}{5}, \frac{98}{5}, \frac{222}{5}, \frac{256}{5}, \frac{362}{5}, \frac{432}{5}, \frac{507}{5}, \frac{551}{5}, \frac{561}{5})$;
+  \item $n=12$, unique $L=353/3$ ($<121$): $(0, \frac{8}{3}, \frac{23}{3}, 34, 40, \frac{167}{3}, \frac{178}{3}, \frac{229}{3}, \frac{284}{3}, \frac{314}{3}, \frac{317}{3}, \frac{353}{3})$;
+  \item $n=13$, unique $L=297/2$ (\texttt{c4}): $(0, \frac{5}{2}, 7, 35, \frac{105}{2}, 61, \frac{163}{2}, 97, \frac{237}{2}, 124, 137, 138, \frac{297}{2})$.
+\end{itemize}
+
+\subsection{Exact C++17 Branch-and-Bound Benchmark and Honest Wall \#1}
+
+In \texttt{rgr\_bnb\_bench.cpp} and \texttt{rgr\_ablation.cpp}, we implemented Notik's Section~3 branch-and-bound in self-contained C++17. The solver runs primal simplex on the \emph{dual} LP from the feasible all-slack basis $s = \one_k$ (zero Phase~I). Every leaf is certified by exact \texttt{\_\_int128} Bareiss elimination. On the mandatory soundness check $T = \GZ(n)+1$, every solver mode returned \texttt{ce=1} (counterexample detected) for $n = 6, 7, 8$.
+
+Table~\ref{tab:bnb} reports the reproducible single-core run compiled with Apple \texttt{clang++ -O3 -std=c++17} (arm64).\footnote{An earlier unarchived Linux GCC run finished $n=10$ in $0.217$\,s ($14{,}751$ nodes, $152\times$ vs.\ Notik). Because raw stdout is not archived, we report the reproduced arm64 run ($71\times$ at $n=10$) as our baseline. Small node differences reflect floating-point tie-breaking on degenerate pivots.}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Single-core exact-certified C++17 benchmark (\texttt{rgr\_bnb\_bench.cpp}, Apple clang~21.0.0 arm64 \texttt{-O3}) versus Notik's Table~1~\cite{Notik2026} (Python/HiGHS on Intel Core Ultra~7~155U). Every leaf uses exact \texttt{\_\_int128} Bareiss elimination.}
+  \label{tab:bnb}
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    $n$ & $T = \GZ(n)$ & Mode & Nodes & Exact Leaves & LPs & LP/s & Time & Notik~\cite{Notik2026} \\
+    \midrule
+    $6$  & $17$ & \texttt{BASE}       & $59$     & $30$    & $79$     & $440{,}214$ & $0.000$\,s & $0.03$\,s \\
+    $7$  & $25$ & \texttt{BASE}       & $527$    & $264$   & $655$    & $201{,}813$ & $0.003$\,s & $0.4$\,s \\
+    $8$  & $34$ & \texttt{BASE}       & $4{,}011$ & $2{,}006$ & $4{,}812$ & $105{,}881$ & $0.045$\,s & $3.3$\,s ($73\times$) \\
+    $9$  & $44$ & \texttt{BASE}       & $15{,}155$ & $7{,}578$ & $18{,}495$ & $65{,}420$ & $0.283$\,s & $19$\,s ($67\times$) \\
+    $10$ & $55$ & \texttt{BASE}       & $15{,}371$ & $7{,}686$ & $19{,}110$ & $41{,}141$ & $0.464$\,s & $33$\,s ($71\times$) \\
+    \midrule
+    $10$ & $55$ & \texttt{BASE+C0}    & $15{,}371$ & $7{,}686$ & $19{,}110$ & $37{,}936$ & $0.504$\,s & (\texttt{hall=0}) \\
+    $10$ & $55$ & \texttt{BASE+C0+22} & $15{,}375$ & $7{,}688$ & $19{,}115$ & $35{,}718$ & $0.535$\,s & (\texttt{rod=0}) \\
+    $10$ & $55$ & \texttt{M1\_COMP\_PACK} & $15{,}721$ & $7{,}861$ & $19{,}471$ & n/a & $0.480$\,s & (\texttt{ccuts=0}) \\
+    $10$ & $55$ & \texttt{M2\_STRONG\_K8} & $9{,}039$ & $4{,}520$ & $65{,}614$ & n/a & $1.427$\,s & ($1.74\times$ nodes, $3.0\times$ slower) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Honest Wall \#1 (logged negative results).}
+Three candidate pruning and cut upgrades produced negligible node reduction. Hall interval-overload propagation gave \texttt{hall=0} (\texttt{C0}) and hard-rod precedence closure gave \texttt{rod=0} (\texttt{C22}) on $n=6,\dots,10$. Upper-end complement packing cuts gave \texttt{ccuts=0} on $n=8,9,10$ (\texttt{M1\_COMP\_PACK} in \texttt{rgr\_ablation.cpp}), matching \texttt{M0\_BASE} node counts. The existing sub-ruler plus lower-end Lemma~2 packing LP already dominates their interval bounds. Top-$8$ strong branching (\texttt{M2\_STRONG\_K8}) reduced $n=10$ nodes by $1.74\times$ ($15{,}721 \to 9{,}039$) but raised LP solves by $3.37\times$ ($19{,}471 \to 65{,}614$), running $3.0\times$ slower in wall-clock time. Note also that our \texttt{rgr\_bnb\_bench.cpp} does not emit serialized proof files; exact verification happens online at every leaf. Closing $n = 15$ ($\GZ(15)=151$) remains compute-bound unless genuinely new multi-block cutting planes reduce tree size by more than an order of magnitude.
+
+\section{Verification, Reproducibility, and Open Problems}
+
+\paragraph{Lean 4.34.0 kernel formalization.}
+\texttt{RealGolombChamberGeometry.lean} formally proves all three theorems, chamber LP attainment, both corollaries, the Nathanson obstruction, and all $11$ certificates. The file has $4{,}894$ lines of \texttt{Init}-only Lean~4.34.0 with zero Mathlib imports, $150$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero warnings. Every theorem depends only on standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Key kernel-verified declarations include:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]\small
+  \item Theorem~1 and Corollaries: \texttt{thm1\_doubling\_uniqueOpt}, \texttt{cor1\_1\_all\_n\_ge\_7}, \texttt{cor1\_2\_all\_n\_ge\_8}.
+  \item Theorem~2 and gluing: \texttt{BlockCert.sound}, \texttt{lemma2\_gluing\_uniqueOpt}, \texttt{thm2\_exp\_denom\_7},\\ \texttt{thm2\_smooth\_2357}, \texttt{thm2\_nathanson\_dilation\_bound}.
+  \item Theorem~3 and attainment: \texttt{exists\_chamber\_min}, \texttt{lemma3\_universal\_block\_decoupling},\\ \texttt{thm3\_pruned\_ruler\_decoupling}, \texttt{thm3\_erdos\_turan\_p8q3\_nonint}.
+\end{itemize}
+
+\paragraph{Zero-dependency exact checker.}
+All analytic results, JSON certificates, CSV exports, Lean-to-JSON parity checks, negative controls, and SHA-256 digests are additionally checked independently using only the Python standard library (\texttt{fractions}, \texttt{itertools}, \texttt{json}, \texttt{math}, \texttt{pathlib}; zero floating-point arithmetic, explicit \texttt{RuntimeError} checks active under \texttt{-O}):
+\begin{center}
+  \texttt{python3 -I -O verify.py}
+\end{center}
+It verifies: (i) Theorem~\ref{thm:doubling} chains for $q=2$ ($n=7,\dots,16$) and $q=3$ ($n=8,\dots,16$, strictly fractional $L_n$); (ii) all six amplifier certificates in \texttt{certificates/amplifier\_blocks\_exact.json} (including single-gap $d_{(1)}$, full rank, $y^B > 0$, $v_{\mathrm{shift}} > 0$, all non-basic chamber rows, and gap positivity at $s_{\min}$) and byte-for-byte parity with \texttt{RealGolombChamberGeometry.lean}; (iii) the $B_8^{(3)}$ chain ($n=5,\dots,45$, denominators $3^1,\dots,3^5$); (iv) every consecutive integer size $n = 4,5,\dots,60$ ($57/57$) of the $B_{11}^{(7)}$ + doubling construction up to $7^5 = 16{,}807$; (v) all $256/256$ tuples $(a,b,c,d) \in \{0,1,2,3\}^4$ plus explicit glued rulers for $210$, $420$, and $90$; (vi) complete adjacent-row decoupling for $P_7 \concat E_{43,47}$ and $P_8^{(3)} \concat E_{53,59}$; and (vii) four explicit negative controls and \texttt{MANIFEST.sha256} integrity.
+
+\paragraph{Open problems.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Can $\limsup_{n\to\infty} \Lni(n)/\GZ(n)$ be improved strictly below~$2$ (for instance, to~$1$ via internal non-integral perturbations inside Singer chambers rather than block concatenation)?
+  \item What is the true asymptotic growth rate of $\qmax(n)^{1/n}$? Our $B_{11}^{(7)}$ block gives $\liminf \qmax(n)^{1/n} \ge 7^{1/11} \approx 1.1935$; larger prime blocks ($q \ge 11$) could raise the base further.
+  \item Does $\qmax(n) \to \infty$ already hold along \emph{quadratic-length} chambers ($L = O(n^2)$), rather than only along exponentially long chains?
+  \item Does there exist any $n$ with $\GR(n) < \GZ(n)$?
+\end{enumerate}
+
+\appendix
+\section{Printed Data for Principal Amplifier Blocks}
+
+For direct inspection without external JSON files, Table~\ref{tab:amp-vectors} prints the exact vectors $g_0$, $v_{\mathrm{shift}}$, and $y^B$ (along with the minimum-difference gap index $t_0$ and tight-row indices in the canonical difference ordering stored in \texttt{amplifier\_blocks\_exact.json}) for the two primary blocks $B_8^{(3)}$ and $B_{11}^{(7)}$.
+
+\begin{table}[h]
+  \centering
+  \caption{Exact rational vectors defining $B_8^{(3)}$ and $B_{11}^{(7)}$. Complete difference orderings $\pi_B$ for all six blocks reside in \texttt{amplifier\_blocks\_exact.json} (SHA-256 locked in \texttt{MANIFEST.sha256}).}
+  \label{tab:amp-vectors}
+  \scriptsize
+  \begin{tabular}{@{}lp{0.84\textwidth}@{}}
+    \toprule
+    \textbf{Field} & \textbf{Exact value} \\
+    \midrule
+    $B_8^{(3)}$ ($n_B=8$) & $d_{(1)} = g_2$ (pair $(1,2)$). Basis indices: $[0, 1, 2, 7, 14, 9, 16]$. Parameters: $s_{\min}=3$, $c_0=36$, $y_0=46/3$. \\
+    $g_0$ & $(2,\; 1,\; 3,\; 7,\; 6,\; 8,\; 9)$ \\
+    $v_{\mathrm{shift}}$ & $(1,\; 1,\; 1,\; 3,\; 8/3,\; 10/3,\; 10/3)$ \\
+    $y^B$ & $(46/3,\; 31/3,\; 16/3,\; 8/3,\; 4/3,\; 2/3,\; 1/3)$ \\
+    \midrule
+    $B_{11}^{(7)}$ ($n_B=11$) & $d_{(1)} = g_1$ (pair $(0,1)$). Basis indices: $[0, 1, 21, 24, 7, 12, 19, 26, 5, 9]$. Parameters: $s_{\min}=11/2$, $c_0=438/7$, $y_0=145/7$. \\
+    $g_0$ & $(1,\; 4,\; 6,\; 12,\; 24/7,\; 109/7,\; 2,\; 34/7,\; 55/7,\; 41/7)$ \\
+    $v_{\mathrm{shift}}$ & $(1,\; 1,\; 2,\; 4,\; 9/7,\; 33/7,\; 1,\; 11/7,\; 18/7,\; 11/7)$ \\
+    $y^B$ & $(145/7,\; 78/7,\; 11,\; 67/7,\; 40/7,\; 20/7,\; 6/7,\; 3/7,\; 1/7,\; 1/7)$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{thebibliography}{12}
+\small\raggedright
+\bibitem{Notik2026}
+E.~Notik, \emph{Golomb rulers with real marks: the real and integer optima agree up to ten marks}, preprint, 7~December~2026, \texttt{arXiv:2611.22656v3}, \texttt{doi:10.5281/zenodo.23843508}.
+
+\bibitem{Genkin2026}
+V.~Genkin, \emph{Real and integer Golomb ruler optima agree up to 12 marks}, preprint (2026), \texttt{doi:10.5281/zenodo.24458582}.
+
+\bibitem{ParkAra2026}
+J.~Park and Ara, \emph{The minimum length of a 13-mark real Golomb ruler is 106: a reproducible computational proof}, preprint (2026), \texttt{doi:10.5281/zenodo.24482041}.
+
+\bibitem{Kyzlasov2026}
+O.~Kyzlasov, \emph{The minimum length of a real Golomb ruler with fourteen marks}, preprint, v2, 4~December~2026, \texttt{doi:10.5281/zenodo.24817798}.
+
+\bibitem{Tusar2026}
+A.~Tu\v{s}ar, \emph{Two exhaustive searches for 14-mark real Golomb rulers: code and reproduction of the lower bound 121}, Zenodo v1.0, 28~November~2026, \texttt{doi:10.5281/zenodo.24636368}.
+
+\bibitem{MaZhang2026}
+H.~Ma and W.~Zhang, \emph{Proof of Notik's Singer-ruler conjecture with sparse certificates}, preprint (2026), \texttt{doi:10.5281/zenodo.24446067}.
+
+\bibitem{Levinstein2026}
+S.~Levinstein, \emph{Chamber uniqueness for largest-gap cuts of cyclic perfect difference sets}, preprint (2026), \texttt{doi:10.5281/zenodo.24536094}.
+
+\bibitem{Erdos1997}
+P.~Erd\H{o}s, \emph{Some unsolved problems}, in Combinatorics, Geometry and Probability (Cambridge, 1993), Cambridge Univ.\ Press (1997), 1-10.
+
+\bibitem{CillerueloRuzsa2004}
+J.~Cilleruelo and I.~Z.~Ruzsa, \emph{Real and $p$-adic Sidon sequences}, Acta Sci.\ Math.\ (Szeged) \textbf{70} (2004), 505-510.
+
+\bibitem{Nathanson2026}
+M.~B.~Nathanson, \emph{Sidon sets with $\Delta$-separated sumsets in additive number theory}, \texttt{arXiv:2608.07416} (2026).
+
+\bibitem{Singer1938}
+J.~Singer, \emph{A theorem in finite projective geometry and some applications to number theory}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{43} (1938), 377-385.
+
+\bibitem{BakerHarmanPintz2001}
+R.~C.~Baker, G.~Harman, and J.~Pintz, \emph{The difference between consecutive primes, II}, Proc.\ London Math.\ Soc.\ (3) \textbf{83} (2001), no.~3, 532-562.
+\end{thebibliography}
+
+\end{document}
