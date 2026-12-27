@@ -37,15 +37,18 @@ We separate published baselines from new contributions:
 1. **Zhang (`arXiv:2608.13599`):**
    - Prior work: proved the Goddyn-Wong sufficiency criterion for single-speed accelerations and gave the `N = 32` (`n = 31, w = 90`) counterexample to `max V < 2 N`.
      Zhang also posed Open Questions 5.1 to 5.4, with Question 5.1 checked for `N <= 45, w <= 10 N`.
-   - New here: Theorem 3 resolves Question 5.1 unconditionally for all `N >= 7` and all `w > n`.
-     Theorems 4 and 5 prove necessity for the largest runner (general `k`) and both runners (`k = 2` top-end window) toward Question 5.2.
+   - New here: Theorems 4 and 5 prove necessity for the largest runner (general `k`) and both runners (`k = 2` top-end window) toward Question 5.2.
      Theorem 6 proves the sharp `(1/2) n ln n` envelope on accelerated tight sets and an unconditional `(1/2) n ln n` lower bound on any universal `B(n)` for Question 5.4.
      C++20 scans extend Question 5.2 to `N <= 250` (`2`-speed) and `N <= 65` (`3`-speed), and Question 5.3 through `5`-speed modifications.
-2. **Yi, Gill, Kim, and Bu (`arXiv:2610.40694v3`):**
+2. **Haoqin Zhang (`10.5281/zenodo.25458894`, 20 Dec 2026):**
+   - Prior work: *Primorial thresholds in the lonely runner spectrum under one-speed replacements* predates our 26 Dec 2026 release.
+     It establishes the primorial threshold `1 + prod_{p <= 2k} p` for one-speed replacements, the exact upper-half formula, and the lower-half exception classification.
+   - Calibration here: Theorems 1 and 3 overlap directly with Haoqin Zhang's preprint, so we make no priority claim on them.
+     This package contributes the independent `Init`-only Lean 4.34.0 formalization of Theorems 1 and 3 alongside novel Theorems 2, 4, 5, and 6.
+3. **Yi, Gill, Kim, and Bu (`arXiv:2610.40694v3`):**
    - Prior work: defined barely lonely runner sets, classified `E_n` for `n <= 7`, and searched `n = 8` up to `H <= 256` (`17` sporadic sets).
      They also stated Conjecture 1.20 that every barely lonely set has a distinct Schur triple `a + b = c`.
-   - New here: Theorem 1 yields infinite families with arbitrarily large spectral gap `q - n p`.
-     Theorem 2 identifies `E_8 #1` (`[1,2,3,4,5,7,18,40]`) and `E_8 #2` (`[1,2,3,4,5,7,18,80]`) as members of the `(3, 2, 5, a)` family.
+   - New here: Theorem 2 identifies `E_8 #1` (`[1,2,3,4,5,7,18,40]`) and `E_8 #2` (`[1,2,3,4,5,7,18,80]`) as members of the `(3, 2, 5, a)` family.
      The exact census extends `n = 8` by `+65` to `H = 321` (zero new sporadic sets) and maps `n = 9..21`, certifying `45` new non-trivial sets with `0` Schur-free counterexamples.
 
 ## 3. Six Scope and Precision Controls

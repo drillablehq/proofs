@@ -11,11 +11,23 @@ The maximum loneliness `ML(V)` is the largest distance the stationary runner kee
 A speed set `V` is tight when `ML(V) = 1 / (n + 1)` and barely lonely when `ML(V) < 1 / n`.
 
 This package proves six exact theorems about barely lonely and tight runner sets.
-It resolves Open Question 5.1 of Zhang (`arXiv:2608.13599`) unconditionally for all runner counts `N >= 7`.
+It independently formalizes Open Question 5.1 of Zhang (`arXiv:2608.13599`) for all runner counts `N >= 7`.
+Prior Zenodo preprint `10.5281/zenodo.25458894` (Haoqin Zhang, 20 Dec 2026) predates our release on Theorems 1 and 3.
+Our package adds pure-kernel Lean 4 proofs for all six theorems, plus novel Theorems 2, 4, 5, and 6.
 It resolves Open Question 5.2 of Zhang for all two-speed accelerated baselines in the top-end window.
 It establishes the sharp `(1/2) n ln n` height envelope for accelerated tight sets toward Zhang Question 5.4.
 It identifies the first two sporadic octuples of Yi, Gill, Kim, and Bu (`arXiv:2610.40694v3`).
 It also certifies `45` new non-trivial barely lonely sets across `n = 9..21` (`10` to `22` runners).
+
+### Prior-Art Calibration (Zenodo Audit v1.1)
+
+A December 2026 Zenodo audit identified prior concurrent work on single-speed replacements:
+
+- **Haoqin Zhang (`10.5281/zenodo.25458894`, 20 Dec 2026):** *Primorial thresholds in the lonely runner spectrum under one-speed replacements*.
+  This preprint predates our 26 Dec 2026 release on the primorial threshold family (Theorem 1) and Question 5.1 (Theorem 3).
+  We make no priority claim over Haoqin Zhang on Theorems 1 or 3.
+  Our contribution on Theorems 1 and 3 is the standalone `Init`-only Lean 4.34.0 formalization.
+- **Uncontested in this package:** Theorem 2 (dual-modification family and `E_8 #1/#2`) and Theorems 4 and 5 (multi-runner and `k = 2` Q5.2 necessity). Theorem 6 (`(1/2) n ln n` envelope) and the `n = 8..21` exact census (`45` new sets) also remain uncontested.
 
 ## 2. Headline Results and Verification Boundary
 

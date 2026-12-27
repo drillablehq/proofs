@@ -14,7 +14,7 @@ An error-correcting code packs codewords of length `n` over an alphabet of size 
 
 Classical Delsarte linear programming bounds `A_q(n, d)` using continuous non-negativity of the MacWilliams transform. For decades, many entries in Andries Brouwer's tables for `q = 3`, `4`, and `5` stayed open with wide gaps.
 
-Integer coset-collision bounds tighten Delsarte LP because codewords must partition into integer bucket counts. Tseng and Yu (`arXiv:2612.18146`, Dec 2026) applied integer projections to binary codes (`q = 2`). Non-binary tables (`q = 3, 4, 5`) remained untouched.
+Integer coset-collision bounds tighten Delsarte LP because codewords must partition into integer bucket counts. Tseng and Yu (`arXiv:2612.18146`, Dec 2026) applied integer projections to binary codes (`q = 2`). Concurrent December 2026 Zenodo deposits by Hashimoto (`10.5281/zenodo.24912279`) and Vander Galien (`10.5281/zenodo.25161089`) also tightened non-binary Brouwer entries.
 
 ### 2. What We Proved
 We extend monomial-averaged linear-subspace coset-collision inequalities and exact rational Farkas duality to `F_3`, `F_4`, and `F_5`. This yields **35 non-trivial upper-bound improvements** across Brouwer's ternary, quaternary, and quinary tables.
@@ -91,7 +91,14 @@ Our formalization has two explicit, transparent layers inside the same `Init`-on
   - **Brouwer's Online Code Tables:** Published reference ceilings in `ternary-1.html`, `quaternary-1.html`, and `5ary-1.html` (snapshot December 2026).
   - **Tseng and Yu (`arXiv:2612.18146`, Dec 2026):** Introduced integer-projection linear programming cuts for binary (`q = 2`) codes.
   - **Kapralov (Nov 2026):** Proved `A_4(9, 7) = 18` in Brouwer's quaternary table.
-- **New Result:** Extension to non-binary alphabets (`q = 3, 4, 5`) via monomial-averaged general `F_q`-linear subspaces (`R_b`, `P_b`, `MDS`, `HEX_6_3`). This yields 35 Lean 4 kernel-certified refutation theorems plus a concrete `F_4^6` proof of `A_4(6, 3) <= 172`.
+  - **Katsutoshi Hashimoto (`10.5281/zenodo.24912279`, 7 Dec 2026):** Published exact rational SDP and cutting-plane upper bounds for non-binary codes.
+  - **Craig Vander Galien (`10.5281/zenodo.25161089`, Dec 2026; v1.8 `10.5281/zenodo.25506338`):** Published non-binary Hamming upper bounds overlapping `34` of our `35` Brouwer entries.
+- **Exact Calibration vs. Vander Galien (v1.0 and v1.1):**
+  - `PRF-006` is **strictly tighter on `14` entries**: `A_3(9,3) <= 921`, `A_3(11,3) <= 6,990`, `A_3(14,3) <= 153,430`, `A_4(7,3) <= 585`, `A_4(8,3) <= 2,251`, `A_4(10,3) <= 30,257`, `A_4(11,4) <= 30,257`, `A_4(11,5) <= 6,214`, `A_4(12,5) <= 20,773`, `A_4(12,8) <= 233`, `A_5(8,3) <= 9,588`, `A_5(8,4) <= 2,239`, `A_5(9,3) <= 43,588`, and `A_5(9,4) <= 9,581`.
+  - `PRF-006` covers **`1` entry absent from Vander Galien**: `A_3(10,4) <= 887`.
+  - `PRF-006` **ties `9` entries** (including `A_4(6,3) <= 172`, `A_3(10,3) <= 2,755`, `A_3(14,8) <= 234`, `A_3(15,9) <= 164`, `A_3(16,5) <= 77,196`, `A_3(16,9) <= 448`, `A_4(11,3) <= 108,516`, `A_4(12,4) <= 108,516`, and `A_5(7,3) <= 2,239`).
+  - **Vander Galien is tighter on `11` entries:** `A_3(12,5)<=1,545`, `A_3(15,3)<=434,718`, `A_4(8,4)<=583`, `A_4(9,3)<=8,970`, `A_4(9,4)<=2,245`, and `A_4(12,3)<=416,590`. Vander Galien is also tighter on `A_5(10,3)<=210,079`, `A_5(10,4)<=43,556`, `A_5(11,3)<=1,050,395`, `A_5(11,4)<=210,000`, and `A_5(11,5)<=43,399`.
+- **New Result:** We prove `35` pure-kernel `Init`-only Lean 4.34.0 bounds via monomial-averaged `F_q`-linear subspace cuts (`R_b`, `P_b`, `MDS`, `HEX_6_3`). This includes `14` bounds tighter than Vander Galien, `1` unique entry (`A_3(10,4)<=887`), and a concrete `F_4^6` proof of `A_4(6,3)<=172`.
 
 ### Exact Scope & Limitations (Zero Overclaim)
 1. **Hamming metric only (not Grassmannian subspace codes):** All 35 bounds are upper bounds on classical Hamming-metric `q`-ary block codes `A_q(n, d)` in `F_q^n`. Linear subspaces `W` are used solely as coset-projection test domains.
