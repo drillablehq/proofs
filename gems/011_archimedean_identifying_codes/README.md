@@ -22,7 +22,7 @@ Note on `6^3`: the automated `B_3` certificate (`17/41`) beats Cranston-Yu (2009
 
 This report compares directly against Sampaio (`arXiv:2610.32192v4`, 19 Nov 2026).
 Automated prior-art checks also surfaced concurrent 2026 computer-assisted results:
-- **TimurAutomation / Bakhodirkhodzhaev (`identifying-codes-archimedean`, GitHub):** reports `11/30` on `3.4.6.4` and `3183418181817/10000000000000` (`> 7/22`) on `3^2.4.3.4`. It also reports `3560438128069/8276688000000` (`> 89/207`) on `4.6.12` and `41094989009/98155651209` (`> 5/12`) on `6^3`.
+- **TimurAutomation / Bakhodirkhodzhaev (`identifying-codes-archimedean`, GitHub; Zenodo `10.5281/zenodo.24652309`, 13 Dec 2026):** reports `11/30` on `3.4.6.4` and `3183418181817/10000000000000` (`> 7/22`) on `3^2.4.3.4`. It also reports `3560438128069/8276688000000` (`> 89/207`) on `4.6.12` and `41094989009/98155651209` (`> 5/12`) on `6^3`.
 - **Yasuhito Tsujimura:** *Density bounds for identifying codes in the hexagonal and truncated trihexagonal grids*, reporting `[1829/4263, 45/104]` on `4.6.12` and `> 18/43` on `6^3`.
 
 We make no global priority claim over concurrent 2026 preprints or repositories.
