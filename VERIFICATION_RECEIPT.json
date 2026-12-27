@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2.0",
-  "timestamp_utc": "2026-12-27T17:25:30Z",
+  "timestamp_utc": "2026-12-27T21:07:50Z",
   "all_passed": true,
   "python_hygiene_passed": true,
-  "total_gems": 12,
-  "total_lean_theorems": 2252,
+  "total_gems": 13,
+  "total_lean_theorems": 2330,
   "gems": [
     {
       "id": "PRF-001",
@@ -617,6 +617,56 @@
         "returncode": 0,
         "elapsed_s": 51.83,
         "stdout_tail": "32x44 map (10/10 bdy, 496/496 pairs), pure C_6 vee C_6 (2x C_6 BCCs), 368==368 / 384==384, Z2xZ2 invariant, <b_AB,e27>=+4 (30/45).\n[7/8] Verifying compact 32x22 certificate e_15 and Lean-to-JSON witness parity...\n  PASS: 32x22 compact e_15 (10/10 bdy, 80/80 H1, 496/496 pairs, 27/45 Bell, 184==184 / 192==192) + exact Lean parity verified.\n[8/8] Verifying MANIFEST.sha256 cryptographic digests...\n  PASS: 11/11 files matched MANIFEST.sha256.\n\nALL 8 STANDALONE CHECKS PASSED WITH 0 ERRORS IN 51.71s!",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "PRF-013",
+      "slug": "013_nagata_higman_gap_shapes",
+      "passed": true,
+      "lean": {
+        "file": "gems/013_nagata_higman_gap_shapes/NagataHigmanGapShapes.lean",
+        "sha256": "fb611a3a9b68d51a9be9cfdb89ace0d8fe9ea897d7a4620615948ba4dc355d5b",
+        "passed": true,
+        "theorem_count": 78,
+        "warnings_count": 0,
+        "banned": {
+          "sorry": 0,
+          "admit": 0,
+          "native_decide": 0,
+          "axiom": 0
+        },
+        "axioms_used": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": {},
+        "elapsed_s": 3.52
+      },
+      "readme_binding": {
+        "readme": "gems/013_nagata_higman_gap_shapes/README.md",
+        "passed": true,
+        "matched_count": 18,
+        "missing": []
+      },
+      "ste_prose": {
+        "prose_sentences": 55,
+        "over_25_words": 0,
+        "max_allowed_over_25": 0,
+        "passed": true
+      },
+      "mailroom_ratchet": {
+        "passed": true,
+        "dashes": 0,
+        "audit_over_25w": 0
+      },
+      "verifier": {
+        "file": "gems/013_nagata_higman_gap_shapes/verify.py",
+        "sha256": "a67a2b6fb6f664cb0308762ca911896572a1d44d60c2c1f0a5f4929190dc8a47",
+        "passed": true,
+        "returncode": 0,
+        "elapsed_s": 79.11,
+        "stdout_tail": "eorems/lemmas compiled with 0 warnings, axioms=['Quot.sound', 'propext']\n=== CHECK 4: S_14 (6,3,3,1,1,1) Mod-251 Archive and Log ===\n  [PASS] 135/135 irreps, sum(f^2)=14!, max_f=69498, 0 nullities, 14/14 coset sums=0\n=== CHECK 5: c1a Two-Prime Receipt Log ===\n  [PASS] All 8 c1a control and two-prime theorem receipts verified\n=== CHECK 6: Independent 5-Suite Python Verification ===\n  [PASS] All 5 independent verification suites passed under -I -O -W error\n\nALL PACKAGE VERIFICATION CHECKS PASSED.",
         "stderr_tail": ""
       }
     }

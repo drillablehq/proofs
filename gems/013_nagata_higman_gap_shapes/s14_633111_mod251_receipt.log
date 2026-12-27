@@ -1,0 +1,134 @@
+c2_s14_633111_mod251.cpp                        0%    0     0.0KB/s   --:-- ETAc2_s14_633111_mod251.cpp                      100%   51KB 110.5KB/s   00:00    
+=== C2 EXACT MOD-251 STREAMING CLAUSEN-FFT + BIT-EXACT SGEMM ENGINE (OMP=20) ===
+[SELF-TEST] SGEMM bit-exact rank unit test PASS (n=1200: full=1200, low=733)
+[CTRL_M11_N7             ] N= 7 p=251: dim=315 (exp=315, nz=8/11, traces=ALL_EXACT) | fft=0.00s tot=0.00s
+[CTRL_M12_N10            ] N=10 p=251: dim=5256 (exp=4614, nz=24/30, traces=ALL_EXACT) | fft=0.01s tot=0.07s
+  NOTE: mod-251 extra nullity delta=642
+[CTRL_53211_N12          ] N=12 p=251: dim=517 (exp=517, nz=4/56, traces=ALL_EXACT) | fft=0.73s tot=1.69s
+[CTRL_53311_N13          ] N=13 p=251: dim=12012 (exp=0, nz=4/77, traces=ALL_EXACT) | fft=8.76s tot=17.35s
+  NOTE: mod-251 extra nullity delta=12012
+
+=== STREAMING S_14 ENGINE (N=15, lam=(6,3,3,1,1,1), p=251) ===
+[BUILD] Built Young seminormal levels S_1..S_14 (135 irreps at S_14, 101 at S_13) in 0.15s
+[PHASE 1] Coset  0/14 DONE (coset_sum=0 mod 251) | s11->s12=104.2s total=145.1s
+[PHASE 1] Coset  1/14 DONE (coset_sum=0 mod 251) | s11->s12=101.8s total=141.9s
+[PHASE 1] Coset  2/14 DONE (coset_sum=0 mod 251) | s11->s12=104.0s total=143.6s
+[PHASE 1] Coset  3/14 DONE (coset_sum=0 mod 251) | s11->s12=104.6s total=144.6s
+[PHASE 1] Coset  4/14 DONE (coset_sum=0 mod 251) | s11->s12=103.3s total=143.6s
+[PHASE 1] Coset  5/14 DONE (coset_sum=0 mod 251) | s11->s12=102.1s total=143.6s
+[PHASE 1] Coset  6/14 DONE (coset_sum=0 mod 251) | s11->s12=103.1s total=143.6s
+[PHASE 1] Coset  7/14 DONE (coset_sum=0 mod 251) | s11->s12=102.7s total=143.9s
+[PHASE 1] Coset  8/14 DONE (coset_sum=0 mod 251) | s11->s12=103.4s total=144.6s
+[PHASE 1] Coset  9/14 DONE (coset_sum=0 mod 251) | s11->s12=103.4s total=144.2s
+[PHASE 1] Coset 10/14 DONE (coset_sum=0 mod 251) | s11->s12=102.5s total=143.6s
+[PHASE 1] Coset 11/14 DONE (coset_sum=0 mod 251) | s11->s12=104.0s total=144.0s
+[PHASE 1] Coset 12/14 DONE (coset_sum=0 mod 251) | s11->s12=103.0s total=144.2s
+[PHASE 1] Coset 13/14 DONE (coset_sum=0 mod 251) | s11->s12=102.0s total=143.2s
+[PHASE 2]  15/135 f=  560 (11,2,1)                   tr= 64 (EXACT) nullity=0 | lift=0.0s lu=0.0s
+[PHASE 2]  30/135 f= 1716 (8,1,1,1,1,1,1)            tr=249 (EXACT) nullity=0 | lift=0.0s lu=0.1s
+[PHASE 2]  35/135 f= 4368 (3,2,2,2,1,1,1,1,1)        tr=125 (EXACT) nullity=0 | lift=0.1s lu=0.3s
+[PHASE 2]  36/135 f= 4368 (9,4,1)                    tr=152 (EXACT) nullity=0 | lift=0.1s lu=0.3s
+[PHASE 2]  37/135 f= 4576 (7,6,1)                    tr=212 (EXACT) nullity=0 | lift=0.1s lu=0.5s
+[PHASE 2]  38/135 f= 4576 (3,2,2,2,2,2,1)            tr=102 (EXACT) nullity=0 | lift=0.2s lu=0.4s
+[PHASE 2]  39/135 f= 4928 (5,2,1,1,1,1,1,1,1)        tr=200 (EXACT) nullity=0 | lift=0.2s lu=0.4s
+[PHASE 2]  40/135 f= 4928 (9,2,1,1,1)                tr=196 (EXACT) nullity=0 | lift=0.2s lu=0.5s
+[PHASE 2]  41/135 f= 5733 (3,3,2,1,1,1,1,1,1)        tr=119 (EXACT) nullity=0 | lift=0.3s lu=0.6s
+[PHASE 2]  42/135 f= 5733 (9,3,2)                    tr=180 (EXACT) nullity=0 | lift=0.2s lu=0.7s
+[PHASE 2]  43/135 f= 6006 (9,2,2,1)                  tr= 88 (EXACT) nullity=0 | lift=0.2s lu=0.9s
+[PHASE 2]  44/135 f= 6006 (3,2,2,2,2,1,1,1)          tr= 15 (EXACT) nullity=0 | lift=0.3s lu=0.9s
+[PHASE 2]  45/135 f= 6006 (5,5,4)                    tr= 71 (EXACT) nullity=0 | lift=0.3s lu=0.9s
+[PHASE 2]  46/135 f= 6006 (3,3,3,3,2)                tr=209 (EXACT) nullity=0 | lift=0.3s lu=0.9s
+[PHASE 2]  47/135 f= 6006 (4,3,1,1,1,1,1,1,1)        tr=122 (EXACT) nullity=0 | lift=0.3s lu=1.0s
+[PHASE 2]  48/135 f= 6006 (8,5,1)                    tr= 52 (EXACT) nullity=0 | lift=0.3s lu=1.0s
+[PHASE 2]  49/135 f= 6435 (6,6,2)                    tr=160 (EXACT) nullity=0 | lift=0.3s lu=1.0s
+[PHASE 2]  50/135 f= 6435 (3,3,2,2,2,2)              tr= 25 (EXACT) nullity=0 | lift=0.3s lu=1.0s
+[PHASE 2]  51/135 f= 7007 (6,6,1,1)                  tr=148 (EXACT) nullity=0 | lift=0.3s lu=1.2s
+[PHASE 2]  52/135 f= 7007 (4,2,2,2,2,2)              tr=221 (EXACT) nullity=0 | lift=0.4s lu=1.2s
+[PHASE 2]  53/135 f= 7007 (4,2,2,1,1,1,1,1,1)        tr=241 (EXACT) nullity=0 | lift=0.3s lu=0.9s
+[PHASE 2]  54/135 f= 7007 (8,3,3)                    tr= 81 (EXACT) nullity=0 | lift=0.3s lu=1.2s
+[PHASE 2]  55/135 f= 7007 (3,3,3,1,1,1,1,1)          tr=109 (EXACT) nullity=0 | lift=0.3s lu=1.2s
+[PHASE 2]  56/135 f= 7007 (9,3,1,1)                  tr=191 (EXACT) nullity=0 | lift=0.3s lu=1.2s
+[PHASE 2]  57/135 f= 7644 (8,2,2,2)                  tr= 80 (EXACT) nullity=0 | lift=0.4s lu=1.4s
+[PHASE 2]  58/135 f= 7644 (4,4,1,1,1,1,1,1)          tr= 13 (EXACT) nullity=0 | lift=0.4s lu=1.4s
+[PHASE 2]  59/135 f= 8085 (6,2,1,1,1,1,1,1)          tr=213 (EXACT) nullity=0 | lift=0.6s lu=1.3s
+[PHASE 2]  60/135 f= 8085 (8,2,1,1,1,1)              tr= 35 (EXACT) nullity=0 | lift=0.5s lu=1.3s
+[PHASE 2]  61/135 f= 9009 (6,4,4)                    tr=114 (EXACT) nullity=0 | lift=0.5s lu=1.6s
+[PHASE 2]  62/135 f= 9009 (3,3,3,3,1,1)              tr= 58 (EXACT) nullity=0 | lift=0.5s lu=1.6s
+[PHASE 2]  63/135 f= 9504 (7,2,1,1,1,1,1)            tr=236 (EXACT) nullity=0 | lift=0.5s lu=1.8s
+[PHASE 2]  64/135 f=12012 (8,4,2)                    tr=  8 (EXACT) nullity=0 | lift=0.9s lu=3.9s
+[PHASE 2]  65/135 f=12012 (4,4,4,2)                  tr=133 (EXACT) nullity=0 | lift=1.5s lu=3.2s
+[PHASE 2]  66/135 f=12012 (3,3,2,2,1,1,1,1)          tr= 67 (EXACT) nullity=0 | lift=1.1s lu=3.2s
+[PHASE 2]  67/135 f=12012 (4,4,3,3)                  tr= 32 (EXACT) nullity=0 | lift=1.6s lu=3.2s
+[PHASE 2]  68/135 f=13650 (4,2,2,2,1,1,1,1)          tr=171 (EXACT) nullity=0 | lift=1.7s lu=5.4s
+[PHASE 2]  69/135 f=13650 (8,4,1,1)                  tr=243 (EXACT) nullity=0 | lift=1.5s lu=5.4s
+[PHASE 2]  70/135 f=14014 (6,2,2,2,2)                tr=174 (EXACT) nullity=0 | lift=2.1s lu=5.6s
+[PHASE 2]  71/135 f=14014 (5,5,1,1,1,1)              tr=122 (EXACT) nullity=0 | lift=2.1s lu=5.6s
+[PHASE 2]  72/135 f=14014 (5,3,1,1,1,1,1,1)          tr=175 (EXACT) nullity=0 | lift=1.9s lu=5.6s
+[PHASE 2]  73/135 f=14014 (8,2,2,1,1)                tr=237 (EXACT) nullity=0 | lift=1.7s lu=5.6s
+[PHASE 2]  74/135 f=14014 (7,5,2)                    tr=181 (EXACT) nullity=0 | lift=1.3s lu=5.6s
+[PHASE 2]  75/135 f=14014 (3,3,2,2,2,1,1)            tr=172 (EXACT) nullity=0 | lift=1.6s lu=5.6s
+[PHASE 2]  76/135 f=15015 (4,4,4,1,1)                tr= 56 (EXACT) nullity=0 | lift=2.6s lu=5.6s
+[PHASE 2]  77/135 f=15015 (5,2,2,1,1,1,1,1)          tr=156 (EXACT) nullity=0 | lift=2.1s lu=5.6s
+[PHASE 2]  78/135 f=15015 (6,5,3)                    tr=120 (EXACT) nullity=0 | lift=1.6s lu=5.6s
+[PHASE 2]  79/135 f=15015 (5,3,3,3)                  tr=178 (EXACT) nullity=0 | lift=2.6s lu=5.6s
+[PHASE 2]  80/135 f=15015 (8,3,1,1,1)                tr=237 (EXACT) nullity=0 | lift=1.9s lu=5.6s
+[PHASE 2]  81/135 f=15015 (3,3,3,2,2,1)              tr=107 (EXACT) nullity=0 | lift=1.8s lu=5.6s
+[PHASE 2]  82/135 f=15444 (4,2,2,2,2,1,1)            tr=124 (EXACT) nullity=0 | lift=2.2s lu=5.8s
+[PHASE 2]  83/135 f=15444 (7,5,1,1)                  tr=194 (EXACT) nullity=0 | lift=1.9s lu=5.8s
+[PHASE 2]  84/135 f=16016 (3,3,3,2,1,1,1)            tr=191 (EXACT) nullity=0 | lift=2.2s lu=6.3s
+[PHASE 2]  85/135 f=16016 (7,4,3)                    tr= 84 (EXACT) nullity=0 | lift=1.8s lu=6.3s
+[PHASE 2]  86/135 f=20384 (7,2,2,2,1)                tr= 87 (EXACT) nullity=0 | lift=4.0s lu=11.6s
+[PHASE 2]  87/135 f=20384 (5,4,1,1,1,1,1)            tr= 47 (EXACT) nullity=0 | lift=4.2s lu=11.6s
+[PHASE 2]  88/135 f=21021 (7,2,2,1,1,1)              tr=165 (EXACT) nullity=0 | lift=4.5s lu=13.0s
+[PHASE 2]  89/135 f=21021 (5,2,2,2,2,1)              tr=168 (EXACT) nullity=0 | lift=4.5s lu=13.0s
+[PHASE 2]  90/135 f=21021 (6,5,1,1,1)                tr= 15 (EXACT) nullity=0 | lift=4.2s lu=13.0s
+[PHASE 2]  91/135 f=21021 (6,3,1,1,1,1,1)            tr=246 (EXACT) nullity=0 | lift=4.6s lu=13.0s
+[PHASE 2]  92/135 f=21021 (5,4,4,1)                  tr= 46 (EXACT) nullity=0 | lift=5.2s lu=13.0s
+[PHASE 2]  93/135 f=21021 (4,3,3,3,1)                tr=139 (EXACT) nullity=0 | lift=5.4s lu=13.0s
+[PHASE 2]  94/135 f=21450 (7,3,1,1,1,1)              tr=193 (EXACT) nullity=0 | lift=4.6s lu=16.7s
+[PHASE 2]  95/135 f=21450 (4,4,2,2,2)                tr=218 (EXACT) nullity=0 | lift=5.6s lu=16.7s
+[PHASE 2]  96/135 f=21450 (6,2,2,1,1,1,1)            tr=173 (EXACT) nullity=0 | lift=4.8s lu=16.7s
+[PHASE 2]  97/135 f=21450 (5,5,2,2)                  tr= 44 (EXACT) nullity=0 | lift=5.4s lu=16.7s
+[PHASE 2]  98/135 f=23296 (8,3,2,1)                  tr=154 (EXACT) nullity=0 | lift=5.0s lu=16.4s
+[PHASE 2]  99/135 f=23296 (4,3,2,1,1,1,1,1)          tr=117 (EXACT) nullity=0 | lift=5.6s lu=16.4s
+[PHASE 2] 100/135 f=24960 (7,4,1,1,1)                tr=113 (EXACT) nullity=0 | lift=6.3s lu=19.6s
+[PHASE 2] 101/135 f=24960 (5,2,2,2,1,1,1)            tr= 39 (EXACT) nullity=0 | lift=6.8s lu=19.6s
+[PHASE 2] 102/135 f=27027 (7,3,3,1)                  tr=189 (EXACT) nullity=0 | lift=7.5s lu=24.8s
+[PHASE 2] 103/135 f=27027 (4,3,3,1,1,1,1)            tr=122 (EXACT) nullity=0 | lift=8.1s lu=24.8s
+[PHASE 2] 104/135 f=27027 (5,5,3,1)                  tr=135 (EXACT) nullity=0 | lift=7.9s lu=24.8s
+[PHASE 2] 105/135 f=27027 (4,3,3,2,2)                tr=182 (EXACT) nullity=0 | lift=8.3s lu=24.7s
+[PHASE 2] 106/135 f=28028 (7,3,2,2)                  tr=209 (EXACT) nullity=0 | lift=8.0s lu=31.9s
+[PHASE 2] 107/135 f=28028 (4,4,2,1,1,1,1)            tr=109 (EXACT) nullity=0 | lift=8.6s lu=31.9s
+[PHASE 2] 108/135 f=28665 (6,4,1,1,1,1)              tr= 95 (EXACT) nullity=0 | lift=8.5s lu=34.2s
+[PHASE 2] 109/135 f=28665 (6,2,2,2,1,1)              tr= 74 (EXACT) nullity=0 | lift=8.7s lu=34.3s
+[PHASE 2] 110/135 f=35035 (6,3,3,2)                  tr=132 (EXACT) nullity=0 | lift=12.4s lu=57.2s
+[PHASE 2] 111/135 f=35035 (4,4,3,1,1,1)              tr= 50 (EXACT) nullity=0 | lift=12.9s lu=50.7s
+[PHASE 2] 112/135 f=35035 (5,5,2,1,1)                tr= 61 (EXACT) nullity=0 | lift=13.6s lu=56.7s
+[PHASE 2] 113/135 f=35035 (5,3,2,2,2)                tr=176 (EXACT) nullity=0 | lift=13.9s lu=57.5s
+[PHASE 2] 114/135 f=36608 (4,3,2,2,2,1)              tr=201 (EXACT) nullity=0 | lift=13.9s lu=54.2s
+[PHASE 2] 115/135 f=36608 (6,5,2,1)                  tr= 55 (EXACT) nullity=0 | lift=12.9s lu=54.2s
+[PHASE 2] 116/135 f=42042 (6,4,2,2)                  tr= 93 (EXACT) nullity=0 | lift=17.7s lu=95.5s
+[PHASE 2] 117/135 f=42042 (4,4,2,2,1,1)              tr= 54 (EXACT) nullity=0 | lift=18.5s lu=95.0s
+[PHASE 2] 118/135 f=42042 (4,3,2,2,1,1,1)            tr= 58 (EXACT) nullity=0 | lift=18.1s lu=105.3s
+[PHASE 2] 119/135 f=42042 (7,4,2,1)                  tr= 83 (EXACT) nullity=0 | lift=16.2s lu=94.9s
+[PHASE 2] 120/135 f=47775 (7,3,2,1,1)                tr= 36 (EXACT) nullity=0 | lift=21.3s lu=114.4s
+[PHASE 2] 121/135 f=47775 (5,3,2,1,1,1,1)            tr= 71 (EXACT) nullity=0 | lift=22.6s lu=111.9s
+[PHASE 2] 122/135 f=48048 (5,3,3,1,1,1)              tr=181 (EXACT) nullity=0 | lift=23.5s lu=111.8s
+[PHASE 2] 123/135 f=48048 (5,4,3,2)                  tr= 56 (EXACT) nullity=0 | lift=21.5s lu=111.5s
+[PHASE 2] 124/135 f=48048 (4,4,3,2,1)                tr=247 (EXACT) nullity=0 | lift=22.1s lu=111.5s
+[PHASE 2] 125/135 f=48048 (6,3,3,1,1)                tr=165 (EXACT) nullity=0 | lift=22.9s lu=111.4s
+[PHASE 2] 126/135 f=50050 (4,3,3,2,1,1)              tr=  8 (EXACT) nullity=0 | lift=24.2s lu=140.9s
+[PHASE 2] 127/135 f=50050 (6,4,3,1)                  tr=245 (EXACT) nullity=0 | lift=22.6s lu=141.4s
+[PHASE 2] 128/135 f=59904 (6,3,2,1,1,1)              tr=103 (EXACT) nullity=0 | lift=33.0s lu=210.6s
+[PHASE 2] 129/135 f=63063 (6,3,2,2,1)                tr= 70 (EXACT) nullity=0 | lift=35.9s lu=244.9s
+[PHASE 2] 130/135 f=63063 (5,4,2,1,1,1)              tr=110 (EXACT) nullity=0 | lift=36.6s lu=246.6s
+[PHASE 2] 131/135 f=64064 (5,3,3,2,1)                tr=193 (EXACT) nullity=0 | lift=37.4s lu=245.8s
+[PHASE 2] 132/135 f=64064 (5,4,3,1,1)                tr=153 (EXACT) nullity=0 | lift=36.7s lu=248.4s
+[PHASE 2] 133/135 f=68640 (5,4,2,2,1)                tr= 71 (EXACT) nullity=0 | lift=42.7s lu=300.1s
+[PHASE 2] 134/135 f=69498 (6,4,2,1,1)                tr=115 (EXACT) nullity=0 | lift=42.7s lu=370.3s
+[PHASE 2] 135/135 f=69498 (5,3,2,2,1,1)              tr=202 (EXACT) nullity=0 | lift=44.1s lu=366.2s
+
+====================================================================
+[FINAL S_14 RESULT] N=15 lam=(6,3,3,1,1,1) p=251: dim=0 (nz_irreps=0/135) | elapsed=7385.3s
+  ALL 135/135 IRREPS NONSINGULAR MOD 251 -> UNCONDITIONAL PROOF OVER Q THAT U_(6,3,3,1,1,1) = 0!
+====================================================================

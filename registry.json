@@ -334,6 +334,41 @@
         },
         "verdict_sha256": "5cef0908f535c91c3bf386599e282202a5797e9c92be977dcc831e9699889ce9"
       }
+    },
+    {
+      "id": "PRF-013",
+      "slug": "013_nagata_higman_gap_shapes",
+      "title": "All-Durfee-Size Positive Resolution of Goel Conjecture 11.6 and Samoilov (1, 3)",
+      "short_result": "Exact PIdeg(M_{1,3}(Lambda)) = 13 (2-prime C++ Fourier, p = 65521, 65519), all 27/27 N <= 15 Goel Conjecture 11.6 shapes settled (including U_{(6,3,3,1,1,1)} = 0 via 135/135 S_14 irreps mod 251), and analytic symplectic Jack (alpha = 1/2) witness proving the positive half for every Durfee size d >= 1 + closed-form g_{a,b} + Samoilov upper-bound re-proof",
+      "domain": "Noncommutative Algebra / PI Theory",
+      "status": "VERIFIED_PUBLIC",
+      "date_published": "2026-12-27",
+      "path": "gems/013_nagata_higman_gap_shapes",
+      "readme": "gems/013_nagata_higman_gap_shapes/README.md",
+      "audit_summary": "gems/013_nagata_higman_gap_shapes/AUDIT.md",
+      "lean_file": "gems/013_nagata_higman_gap_shapes/NagataHigmanGapShapes.lean",
+      "lean_version": "4.34.0",
+      "expected_theorems": 78,
+      "verify_script": "gems/013_nagata_higman_gap_shapes/verify.py",
+      "tags": [
+        "lean4",
+        "pi-theory",
+        "nagata-higman",
+        "samoilov-conjecture",
+        "jack-polynomials",
+        "symmetric-group"
+      ],
+      "committee_verdict": {
+        "verdict": "PASS",
+        "committee_mode": "panel",
+        "timestamp_utc": "2026-12-27T21:04:42Z",
+        "seat_verdicts": {
+          "Anthropic": "PASS",
+          "OpenAI": "PASS",
+          "Google": "PASS"
+        },
+        "verdict_sha256": "576cebea7be3d1a910d6a14b1d32256366d6620a2ab6b630f69ccd6a1d48b2ba"
+      }
     }
   ]
 }

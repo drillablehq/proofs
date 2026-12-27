@@ -1,0 +1,12 @@
+=== C1A EXACT HORNER-CLAUSEN FOURIER ENGINE (OpenMP threads=16) ===
+[CTRL_M11_N7 (exp=315)   ] N= 7 |S|= 8 p=65521: dim=315 (nz_irreps=8/11) | fft=0.00s tot=0.00s
+   nonzero alpha (nullity): (4,2):3 (4,1,1):3 (3,3):3 (3,2,1):8 (3,1,1,1):5 (2,2,2):2 (2,2,1,1):5 (2,1,1,1,1):2 
+[CTRL_M12_N10 (exp=4614) ] N=10 |S|= 7 p=65521: dim=4614 (nz_irreps=23/30) | fft=0.04s tot=0.07s
+[CONJ11.6_53211_N12_p1   ] N=12 |S|= 1 p=65521: dim=517 (nz_irreps=4/56) | fft=1.38s tot=8.40s
+   nonzero alpha (nullity): (6,1,1,1,1,1):1 (5,1,1,1,1,1,1):1 (3,1,1,1,1,1,1,1,1):1 (2,1,1,1,1,1,1,1,1,1):1 
+[CONJ11.6_53211_N12_p2   ] N=12 |S|= 1 p=65519: dim=517 (nz_irreps=4/56) | fft=1.35s tot=8.33s
+   nonzero alpha (nullity): (6,1,1,1,1,1):1 (5,1,1,1,1,1,1):1 (3,1,1,1,1,1,1,1,1):1 (2,1,1,1,1,1,1,1,1,1):1 
+[CONJ11.6_53311_N13_p1   ] N=13 |S|= 1 p=65521: dim=0 (nz_irreps=0/77) | fft=21.49s tot=111.31s
+[CONJ11.6_53311_N13_p2   ] N=13 |S|= 1 p=65519: dim=0 (nz_irreps=0/77) | fft=21.16s tot=110.81s
+[SAMOILOV_M13_N13_p1     ] N=13 |S|= 3 p=65521: dim=0 (nz_irreps=0/77) | fft=20.74s tot=110.51s
+[SAMOILOV_M13_N13_p2     ] N=13 |S|= 3 p=65519: dim=0 (nz_irreps=0/77) | fft=21.34s tot=110.50s
