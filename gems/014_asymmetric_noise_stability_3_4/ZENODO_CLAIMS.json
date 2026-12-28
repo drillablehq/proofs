@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "gem_id": "PRF-014",
+  "title": "Unconditional Asymmetric Order-3/4 Noise Stability on the Boolean Cube",
+  "abstract_summary": "Hybrid proof of asymmetric order-3/4 Boolean noise stability across [0, 1] without Proposition 2 via Lean 4 certificates and domain-wide interval arithmetic.",
+  "claims": [
+    {
+      "statement": "The 25 exact rational tiles cover every rational correlation in [0, 1] without gaps.",
+      "lean_theorem": "master_stitching_cover",
+      "certificate_file": "certificates.json"
+    },
+    {
+      "statement": "Degree-12 integer Bernstein positivity implies polynomial nonnegativity on every exact rational subinterval.",
+      "lean_theorem": "bernstein12_partition_nonneg",
+      "certificate_file": null
+    },
+    {
+      "statement": "The factored very-low AM-GM polynomial and all eight Regime-1 LP majorants are nonnegative on [0, 119/100] with 2 < (119/100)^4.",
+      "lean_theorem": "alpha_3_4_master_certificates",
+      "certificate_file": "certificates.json"
+    },
+    {
+      "statement": "The Proposition 1 coupled endpoint concavity, quadratic closure step, and Double-Contact Transfer linear combination hold over exact rationals.",
+      "lean_theorem": "prop1_quadratic_closure_step",
+      "certificate_file": null
+    },
+    {
+      "statement": "All 19 Proposition 1 bands pass exact rational gate and Chebyshev normalization checks in Lean. Interval arithmetic certifies continuous-p bases, closure, 3D pair inequalities, and DC(3/4).",
+      "lean_theorem": "alpha_3_4_master_certificates",
+      "certificate_file": "verify.py"
+    }
+  ],
+  "prior_art_dois": [
+    "10.5281/zenodo.25201944",
+    "10.5281/zenodo.25247813",
+    "10.5281/zenodo.25376552"
+  ],
+  "keywords": [
+    "boolean-functions",
+    "noise-stability",
+    "tsallis-entropy",
+    "li-medard-conjecture",
+    "reverse-hypercontractivity",
+    "lean4",
+    "interval-arithmetic"
+  ]
+}

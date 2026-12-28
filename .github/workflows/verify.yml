@@ -52,7 +52,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python verifier dependencies
-        run: python3 -m pip install --upgrade pip numpy sympy
+        run: python3 -m pip install --upgrade pip numpy sympy mpmath
 
       - name: Install Lean 4.34.0 via elan
         run: |

@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2.0",
-  "timestamp_utc": "2026-12-27T21:07:50Z",
+  "timestamp_utc": "2026-12-28T02:49:41Z",
   "all_passed": true,
   "python_hygiene_passed": true,
-  "total_gems": 13,
-  "total_lean_theorems": 2330,
+  "total_gems": 14,
+  "total_lean_theorems": 2467,
   "gems": [
     {
       "id": "PRF-001",
@@ -294,7 +294,7 @@
         "missing": []
       },
       "ste_prose": {
-        "prose_sentences": 50,
+        "prose_sentences": 58,
         "over_25_words": 0,
         "max_allowed_over_25": 0,
         "passed": true
@@ -447,7 +447,7 @@
         "missing": []
       },
       "ste_prose": {
-        "prose_sentences": 56,
+        "prose_sentences": 66,
         "over_25_words": 0,
         "max_allowed_over_25": 0,
         "passed": true
@@ -489,7 +489,7 @@
           "propext"
         ],
         "disallowed_axioms": {},
-        "elapsed_s": 22.5
+        "elapsed_s": 105.91
       },
       "readme_binding": {
         "readme": "gems/010_real_golomb_rulers/README.md",
@@ -498,7 +498,7 @@
         "missing": []
       },
       "ste_prose": {
-        "prose_sentences": 56,
+        "prose_sentences": 68,
         "over_25_words": 0,
         "max_allowed_over_25": 0,
         "passed": true
@@ -510,10 +510,10 @@
       },
       "verifier": {
         "file": "gems/010_real_golomb_rulers/verify.py",
-        "sha256": "b889fc9c2b72d940e191a901e24c864f5109118a67d0c68e0b2581d667d2e17d",
+        "sha256": "967cc2e553fe63f761f6c5229d11d0d55ecf6f10a1b65a89327f0602c765680a",
         "passed": true,
         "returncode": 0,
-        "elapsed_s": 0.63,
+        "elapsed_s": 2.23,
         "stdout_tail": "+ 57/57 consecutive sizes n=4..60 (up to 7^5 = 16,807)\n  [PASS] Suite 4: Theorem 2(2) 256/256 smooth tuples + exact Def 1 rulers for 210, 420, 90\n  [PASS] Suite 5: Theorem 3 (10/10 PrunedSinger receipts + P7/P8^(3) || Erdos-Turan decoupling)\n  [PASS] Suite 6: All 9 notable witnesses verified + 100% CSV export parity\n  [PASS] Suite 7: All 4 explicit negative controls rejected as expected\n  [PASS] Suite 8: MANIFEST.sha256 verified (15 files)\nALL 8 VERIFICATION SUITES PASSED (0 errors, 0 floats).",
         "stderr_tail": ""
       }
@@ -667,6 +667,56 @@
         "returncode": 0,
         "elapsed_s": 79.11,
         "stdout_tail": "eorems/lemmas compiled with 0 warnings, axioms=['Quot.sound', 'propext']\n=== CHECK 4: S_14 (6,3,3,1,1,1) Mod-251 Archive and Log ===\n  [PASS] 135/135 irreps, sum(f^2)=14!, max_f=69498, 0 nullities, 14/14 coset sums=0\n=== CHECK 5: c1a Two-Prime Receipt Log ===\n  [PASS] All 8 c1a control and two-prime theorem receipts verified\n=== CHECK 6: Independent 5-Suite Python Verification ===\n  [PASS] All 5 independent verification suites passed under -I -O -W error\n\nALL PACKAGE VERIFICATION CHECKS PASSED.",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "PRF-014",
+      "slug": "014_asymmetric_noise_stability_3_4",
+      "passed": true,
+      "lean": {
+        "file": "gems/014_asymmetric_noise_stability_3_4/AlphaStability34.lean",
+        "sha256": "d776aefc3d1a004bc8394c8b3dec48bc58994a63bd9ab6f570e6b20c1f971a89",
+        "passed": true,
+        "theorem_count": 137,
+        "warnings_count": 0,
+        "banned": {
+          "sorry": 0,
+          "admit": 0,
+          "native_decide": 0,
+          "axiom": 0
+        },
+        "axioms_used": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": {},
+        "elapsed_s": 8.3
+      },
+      "readme_binding": {
+        "readme": "gems/014_asymmetric_noise_stability_3_4/README.md",
+        "passed": true,
+        "matched_count": 17,
+        "missing": []
+      },
+      "ste_prose": {
+        "prose_sentences": 73,
+        "over_25_words": 0,
+        "max_allowed_over_25": 0,
+        "passed": true
+      },
+      "mailroom_ratchet": {
+        "passed": true,
+        "dashes": 0,
+        "audit_over_25w": 0
+      },
+      "verifier": {
+        "file": "gems/014_asymmetric_noise_stability_3_4/verify.py",
+        "sha256": "92d6c5bd8c3493f08b88f0285e7d8c65e0ec548f1ee3c5e184a98b37a3e31301",
+        "passed": true,
+        "returncode": 0,
+        "elapsed_s": 55.66,
+        "stdout_tail": "=4,   20f): iv_base>=+0.04808 iv_clos>=+0.00170( 174b) iv_pair>=1.77e-06( 3780b) | ZERO_TRANSFER\n  TOTAL Prop-1 interval enclosures: 21847 closure boxes, 195105 pair boxes, 66409 DC(3/4) boxes.\n[4/4] Negative control + MANIFEST.sha256 + AlphaStability34.lean parity & hygiene...\n  PASS: Negative control OK + MANIFEST.sha256 (12 files) + AlphaStability34.lean SHA-256 parity & hygiene OK.\n\nALL INDEPENDENT CHECKS PASSED 100% in 55.45s (Unconditional Asymmetric alpha = 3/4 across all rho in [0, 1]).",
         "stderr_tail": ""
       }
     }

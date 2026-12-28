@@ -1,0 +1,279 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfauthor={Drillable},
+  pdftitle={Unconditional Asymmetric Order-3/4 Noise Stability on the Boolean Cube},
+  pdfcreator={Drillable},
+  pdfproducer={Drillable}
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\pbar}{\bar{p}}
+
+\title{\textbf{Unconditional Asymmetric Order-$3/4$ Noise Stability\\on the Boolean Cube}}
+
+\author{Drillable (AI-Assisted Research Report)\\[3pt]
+\small\textit{Exact rational certification, interval-arithmetic verification, and Lean 4 formalization.}}
+
+\date{December 28, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $f : \{-1, 1\}^n \to \{0, 1\}$ be a balanced Boolean indicator ($\E[f] = 1/2$), and let $T_\rho$ denote the Bonami-Beckner noise operator at correlation $\rho \in [0, 1]$ with flip probability $p = (1-\rho)/2$.
+We give a hybrid computer-assisted proof that for every dimension $n \ge 1$ and every correlation $\rho \in [0, 1]$, dictators minimize the asymmetric noise stability functional of order $\alpha = 3/4$:
+\[
+\E\big[(T_\rho f)^{3/4}\big] \ge M_{3/4}(\rho) := \frac{1}{2}\left(\left(\frac{1+\rho}{2}\right)^{3/4} + \left(\frac{1-\rho}{2}\right)^{3/4}\right).
+\]
+This lowers the certified asymmetric exponent from Lei Yu's conditional $\alpha = 7/8$ (\texttt{arXiv:2611.00868v1}) to $\alpha = 3/4$ unconditionally, meaning completely independent of OpenAI's unpublished Proposition~2.
+Every base case uses only exhaustively verified finite monotone functions of size $h \le 6$.
+Combined with Yu's cited upward Tsallis exponent transfer, the theorem implies $\E[(T_\rho f)^\alpha] \ge M_\alpha(\rho)$ for all $\alpha \in [3/4, 1)$, Li and M\'edard Conjecture~2 ($\E[(T_\rho f)^\alpha] \le M_\alpha(\rho)$) for all $\alpha \in (1, 2)$, and balanced one-sided Shannon stability.
+
+The proof partitions $[0, 1]$ into $25$ overlapping exact rational tiles across five regimes: endpoints $\{0, 1\}$, Regime~1 on $(0, 93/200]$ (local reverse hypercontractivity at $\delta = 27/100$, a $(s-1)^4$-factored weighted AM-GM bound on $(0, 2/25]$, and four exact rational LP rows with $\gamma = -1$ certified by eight degree-$12$ integer Bernstein majorants), and $19$ Proposition~1 induction bands covering $[58/125, 1)$ via three rational $F_{1/2}$-based kernels (\texttt{G\_quad}, \texttt{G\_mid}, \texttt{G\_asym}) with Double-Contact Transfer \texttt{DC(3/4)} plus one bare-kernel band (\texttt{G\_bare75}) on $[124/125, 1)$ requiring zero transfer.
+Verification separates three explicit layers: (i)~cited classical analytic reductions in this paper (coordinate sorting, reverse hypercontractivity, Proposition~1 kernel induction, and upward Tsallis transfer); (ii)~an \texttt{Init}-only Lean~4.34.0 rational certificate kernel (\texttt{AlphaStability34.lean}, $1{,}958$ lines, $137$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, axioms \texttt{[propext, Quot.sound]}) checking the rational field, degree-$12$ Bernstein soundness, all nine Regime-1 scalar majorants, the $25$-tile cover, three algebraic lemmas, and all $19$ band gate and profile normalizations; and (iii)~a standalone zero-grid-sampling interval verifier (\texttt{verify.py}, $95.7\text{ s}$) certifying Regime~1 in \texttt{mpmath.iv} (\texttt{dps=30}) and certifying continuous-$p$ exhaustive bases, $2$D closure ($21{,}847$ boxes), domain-wide $3$D pointwise pair inequalities ($195{,}105$ boxes), coupled $\sqrt{\kappa}$ chords, and $2$D \texttt{DC(3/4)} transfer ($66{,}409$ boxes) via outward-rounded IEEE-754 interval arithmetic.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $X = (X_1, \dots, X_n)$ be uniformly distributed on $\{-1, 1\}^n$.
+For correlation $\rho \in [0, 1]$, obtain $Y \in \{-1, 1\}^n$ by independently flipping each coordinate of $X$ with probability $p = (1-\rho)/2$, and write $\pbar = 1 - p = (1+\rho)/2$.
+The Bonami-Beckner noise operator acts on a Boolean indicator $f : \{-1, 1\}^n \to \{0, 1\}$ by $T_\rho f(x) = \E[f(Y) \mid X = x]$.
+An indicator $f$ is balanced if $\E[f] = 1/2$, and a signed coordinate indicator $d(x) = (1 \pm x_i)/2$ is a dictator.
+For any dictator $d$, $T_\rho d$ takes values $p$ and $\pbar$ with equal probability, giving asymmetric $\alpha$-stability
+\[
+M_\alpha(\rho) := \frac{p^\alpha + \pbar^\alpha}{2}.
+\]
+
+Li and M\'edard~\cite{LiMedard2021} introduced the asymmetric (one-sided) $\alpha$-stability problem and conjectured that dictators maximize $\E[(T_\rho f)^\alpha]$ for all $\alpha \in (1, 2)$ and $\rho \in [0, 1]$ (Conjecture~2), strengthening the Courtade-Kumar mutual-information conjecture~\cite{CourtadeKumar2014} in the balanced setting.
+Yu~\cite{Yu2023PhiStability,Yu2024LocalOptimality} unified these questions under the asymmetric $\alpha$-Tsallis functional $H_\alpha(t) = (t^\alpha - t)/(\alpha - 1)$ and posed the critical conjecture that dictators minimize $\E[(T_\rho f)^\alpha]$ for every $\alpha \in [1/2, 1)$.
+
+\paragraph{Prior and concurrent work.}
+Five recent works define the exact frontier around this problem:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Lei Yu} (\texttt{arXiv:2611.00868v1}, Oct 31, 2026)~\cite{Yu2026Order78} proved that dictators minimize $\E[(T_\rho f)^{7/8}]$ for all $\rho \in [0, 1]$, \emph{assuming Proposition~2}, and derived the upward exponent transfer (Proposition~1) yielding all $\alpha \in [7/8, 1) \cup (1, 2)$ and balanced Shannon stability.
+  \item \textbf{OpenAI} (manuscript, Sep 24, 2026)~\cite{OpenAI2026Hellinger}, cited as `[10]` in~\cite{Yu2026Order78}, is the source of the asymmetric Hellinger kernel Proposition~2 assumed in Yu's Theorem~1.
+  \item \textbf{Jun Chen, Shun Watanabe, and Lei Yu} (\texttt{arXiv:2612.13118v1}, Dec 8, 2026)~\cite{ChenWatanabeYu2026OrderHalf} proved the \emph{symmetric} order-$1/2$ stability conjecture across all $\rho \in [0, 1]$ and formulated the common scalar-to-product kernel induction criterion (Proposition~1) following Bobkov's local-to-product philosophy~\cite{Bobkov1997}.
+  \item \textbf{Fangge Cui} (\texttt{10.5281/zenodo.25201944}, Dec 14, 2026; \texttt{10.5281/zenodo.25247813}, Dec 15, 2026)~\cite{Cui2026Order7,Cui2026Order9} proved one-sided balanced noise stability for real orders $b \in [2, 7]$ and $b \in [2, 9]$ via computer-assisted bounds.
+  \item \textbf{Josh Roberts} (\texttt{10.5281/zenodo.25376552}, Dec 18, 2026)~\cite{Roberts2026TsallisHalfLean} formalized the \emph{symmetric} arbitrary-mean order-$1/2$ Tsallis inequality in Lean~4.36.
+\end{enumerate}
+None of the concurrent Zenodo preprints treat the asymmetric $\alpha < 1$ regime, which cannot be deduced from symmetric stability because $\E[(T_\rho f)^\alpha + (1 - T_\rho f)^\alpha]$ discards one-sided skewness.
+
+\paragraph{Main result.}
+We establish an unconditional proof of asymmetric $3/4$-stability across the entire interval $\rho \in [0, 1]$ without invoking Proposition~2 of~\cite{OpenAI2026Hellinger,Yu2026Order78}.
+
+\begin{theorem}[Unconditional Asymmetric $3/4$-Stability]
+\label{thm:main}
+For every $n \ge 1$, every balanced Boolean indicator $f : \{-1, 1\}^n \to \{0, 1\}$, and every $\rho \in [0, 1]$,
+\begin{equation}
+\label{eq:main}
+\E\big[(T_\rho f)^{3/4}\big] \ge M_{3/4}(\rho) = \frac{1}{2}\left(\left(\frac{1+\rho}{2}\right)^{3/4} + \left(\frac{1-\rho}{2}\right)^{3/4}\right).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Unconditional Tsallis Range and Li-M\'edard Conjecture~2]
+\label{cor:transfer}
+Combining Theorem~\ref{thm:main} with the upward Tsallis exponent transfer~\cite[Proposition~1]{Yu2026Order78}, every balanced Boolean indicator $f : \{-1, 1\}^n \to \{0, 1\}$ and every $\rho \in [0, 1]$ satisfy unconditionally:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $\E[(T_\rho f)^\alpha] \ge M_\alpha(\rho)$ for every $\alpha \in [3/4, 1)$;
+  \item $\E[(T_\rho f)^\alpha] \le M_\alpha(\rho)$ for every $\alpha \in (1, 2)$ (Li and M\'edard Conjecture~2~\cite{LiMedard2021});
+  \item $\E[T_\rho f \log T_\rho f] \le \frac{1}{2}(p \log p + \pbar \log \pbar)$ (balanced one-sided Shannon stability).
+\end{enumerate}
+\end{corollary}
+
+\section{Five-Regime Partition of $[0, 1]$}
+\label{sec:partition}
+
+At the endpoints $\rho = 0$ and $\rho = 1$, $T_0 f \equiv 1/2$ and $T_1 f = f$, so every balanced indicator attains equality in~\eqref{eq:main}.
+For $\rho \in (0, 1)$, we cover $[0, 1]$ with $25$ exact rational tiles whose strict overlaps are machine-checked in Lean (\texttt{master\_stitching\_cover}):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Regime 1 (Local + Very-Low Nonlocal, $(0, 2/25]$):} Local reverse hypercontractivity at $\delta = 27/100$ plus an exact $(s-1)^4$-factored AM-GM majorant with weights $(11/16, 5/16)$.
+  \item \textbf{Regime 1 (Nonlocal LP, $[2/25, 93/200]$):} Local reverse hypercontractivity at $\delta = 27/100$ paired with four exact rational LP rows using reverse hypercontractivity at $\gamma = -1$ and eight degree-$12$ integer Bernstein polynomials on $s \in [0, 119/100]$.
+  \item \textbf{Regime 2a ($[58/125, 14/25] = [0.464, 0.560]$):} Five Proposition~1 bands (\texttt{R2a\_0} to \texttt{R2a\_4}) with kernel \texttt{G\_quad}, $h \in \{5, 6\}$, and Double-Contact Transfer \texttt{DC(3/4)}.
+  \item \textbf{Regime 2b ($[139/250, 479/500] = [0.556, 0.958]$):} Nine Proposition~1 bands (\texttt{R2b\_1} to \texttt{R2b\_9}) with kernel \texttt{G\_mid}, $h \in \{4, 5\}$, and \texttt{DC(3/4)}.
+  \item \textbf{Regime 3a ($[239/250, 2481/2500] = [0.956, 0.9924]$):} Four Proposition~1 bands (\texttt{R3a\_0} to \texttt{R3a\_2b}) with asymmetric kernel \texttt{G\_asym}, $h = 5$, and \texttt{DC(3/4)}.
+  \item \textbf{Regime 3b ($[124/125, 1)$):} One Proposition~1 band (\texttt{R3b\_1}) on the bare kernel $G_{3/4}(t) = (1-t)^{3/4} - (1-t)$. It uses $h = 4$, a degree-$10$ Chebyshev profile, and zero transfer step.
+\end{itemize}
+
+\section{Regime 1: Low-Correlation Proof on $(0, 93/200]$}
+\label{sec:regime1}
+
+Let $g = 2f - 1 \in \{-1, 1\}$ be a balanced sign function ($\E[g] = 0$), let $U = T_\rho g \in [-1, 1]$ so $2 T_\rho f = 1 + U$, and let $\delta(g) = \min_{i, \sigma} \Pr(g(X) \ne \sigma X_i) = (1 - \max_i |\hat{g}(\{i\})|)/2$ be the Hamming distance to the closest signed dictator.
+We split at $\delta_0 = 27/100$.
+
+\subsection{Local Case ($\delta(g) \le 27/100$)}
+By reverse hypercontractivity~\cite{MosselOleszkiewiczSen2012} and the local comparison of~\cite{Yu2024LocalOptimality,Yu2026Order78}, every balanced $f$ with $\delta(g) \le \delta_0 = 27/100$ satisfies $\E[(T_\rho f)^{3/4}] \ge L_\rho(\delta_0)$ with exponent $\beta(\rho) = 1 - \rho^2/4$, where
+\[
+L_\rho(\delta) := \frac{1}{2}\Big(\big(\delta + (1 - 2\delta)\pbar^{\beta(\rho)}\big)^{3/(4\beta(\rho))} + \big(\delta + (1 - 2\delta)p^{\beta(\rho)}\big)^{3/(4\beta(\rho))}\Big).
+\]
+Set $D(\rho) = L_\rho(27/100) - M_{3/4}(\rho)$.
+Because $D$ is even with $D(0) = D'(0) = 0$, $D(\rho)/\rho^2 \ge \frac{1}{2}\inf_{t \in [0, 1/200]} D''(t)$ for all $\rho \in (0, 1/200]$.
+Evaluating the exact symbolic second derivative in \texttt{mpmath.iv} (\texttt{dps=30}) over $16$ subintervals of $[0, 1/200]$ certifies $D''(t)/2 \ge +1.995 \times 10^{-3} > 0$.
+On $[1/200, 93/200]$, adaptive \texttt{mpmath.iv} mean-value enclosures certify $D(\rho)/\rho^2 \ge +4.193 \times 10^{-6} > 0$.
+
+\subsection{Very-Low Nonlocal Case ($\delta(g) > 27/100$, $\rho \in (0, 2/25]$)}
+Write $\Phi_{3/4}(u) = 1 + \frac{3}{4} u - (1 + u)^{3/4}$ for $u \in [-1, 1]$ and $\psi(\rho) = 1 - \frac{1}{2}((1+\rho)^{3/4} + (1-\rho)^{3/4})$.
+Then $\E[(T_\rho f)^{3/4}] - M_{3/4}(\rho) = 2^{-3/4}(\psi(\rho) - \E[\Phi_{3/4}(U)])$.
+Applying weighted AM-GM with weights $(11/16, 5/16)$ to $(1+u)^{-5/4} \le \frac{11}{16} + \frac{5}{16}(1+u)^{-4}$ and integrating twice from $0$ yields
+\[
+\Phi_{3/4}(u) \le \frac{33}{512} u^2 + \frac{5}{512}\big((1+u)^{-2} - 1 + 2u\big) \qquad \forall u \in (-1, 1].
+\]
+Substituting $1 + u = s^4$ ($s \in [0, 2^{1/4}] \subset [0, 119/100]$, certified in Lean via \texttt{exact\_s\_hi\_bound}: $2 < (119/100)^4$), multiplying by $s^8$, and factoring out $(s-1)^4$ leaves a degree-$12$ polynomial whose exact Bernstein coefficients on $[0, 119/100]$ are all non-negative (machine-checked in Lean as \texttt{very\_low\_amgm\_nonneg}).
+For $\delta(g) > 27/100$, level-$1$ Fourier mass obeys $W_1(g) \le 1 - 4\delta(1-\delta) < 3/4$, hence $\E[U^2] \le \frac{3}{4}\rho^2 + \frac{1}{4}\rho^4$.
+Reverse hypercontractivity at $\gamma = -2$ ($\beta_{-2} = 1 - 3\rho^2 > 0$ on $(0, 2/25]$) bounds $\E[(1+U)^{-2} - 1] \le 2^{6\rho^2/(1-3\rho^2)} - 1$.
+Dividing by $\rho^2$, \texttt{mpmath.iv} certifies at $\rho = 2/25$ that the upper bound is at most $0.090419 < 3/32 = 0.093750 \le \psi(\rho)/\rho^2$.
+
+\subsection{Nonlocal LP Rows ($\delta(g) > 27/100$, $\rho \in [2/25, 93/200]$)}
+For $\varepsilon \in \{-1, +1\}$ (representing the sign of $g(X)$), we bound $\Phi_{3/4}(u)$ by the degree-$12$ scalar majorant
+\[
+\Phi_{3/4}(u) \le a u^2 + (\nu - b\varepsilon) u + \eta_{-1}((1+u)^{-1} - 1) + C_\varepsilon
+\]
+with exact rational parameters $(a, b, \nu, \eta_{-1}, C_-, C_+)$ satisfying $a\rho_{\mathrm{hi}}^2 \le b \le a\rho_{\mathrm{lo}}$.
+Setting $1 + u = s^4$ and multiplying by $s^4$ yields the degree-$12$ polynomial
+\[
+P_\varepsilon(s) = \eta_{-1} + (a - \ell_\varepsilon - \eta_{-1} + C_\varepsilon - 1) s^4 + s^7 + (-2a + \ell_\varepsilon) s^8 + a s^{12}, \qquad \ell_\varepsilon = \nu - b\varepsilon - \tfrac{3}{4}.
+\]
+Lean proves \texttt{bernstein12\_partition\_nonneg} and verifies $P_\varepsilon(s) \ge 0$ for every rational $s \in [0, 119/100]$ across all four rows (Table~\ref{tab:r1}), plus $a\rho_{\mathrm{hi}}^2 \le b \le a\rho_{\mathrm{lo}}$.
+Combining $W_1(g) < 3/4$ with reverse hypercontractivity at $\gamma = -1$ ($\beta_{-1} = 1 - 2\rho^2 > 0$) gives
+\[
+\E[\Phi_{3/4}(U)] \le \frac{3}{4}(a\rho^2 - b\rho) + \eta_{-1}\big(2^{1/(1-2\rho^2) - 1} - 1\big) + \frac{C_- + C_+}{2}.
+\]
+On every row, \texttt{mpmath.iv} mean-value enclosures over $160$ subintervals certify $\Delta(\rho) := \psi(\rho) - \text{RHS} > 0$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Exact rational Regime-1 LP rows covering $[2/25, 93/200]$ ($\gamma = -1$, degree-$12$ Bernstein in Lean, $\Delta(\rho) > 0$ in \texttt{mpmath.iv}).}
+\label{tab:r1}
+\begin{tabular}{@{}lcccccccr@{}}
+\toprule
+Row & $[\rho_{\mathrm{lo}}, \rho_{\mathrm{hi}}]$ & $a$ & $b$ & $\nu$ & $\eta_{-1}$ & $C_-$ & $C_+$ & $\min \Delta_{\mathrm{iv}}$ \\
+\midrule
+1 & $[2/25, 6/25]$ & $2811/20000$ & $41/5000$ & $57/12500$ & $539/100000$ & $7/25000$ & $19/50000$ & $+3.95 \times 10^{-5}$ \\
+2 & $[6/25, 9/25]$ & $423/3125$ & $441/25000$ & $149/50000$ & $187/25000$ & $99/100000$ & $7/3125$ & $+4.81 \times 10^{-4}$ \\
+3 & $[9/25, 43/100]$ & $779/5000$ & $3671/100000$ & $-21/2000$ & $13/2500$ & $183/100000$ & $893/100000$ & $+4.01 \times 10^{-4}$ \\
+4 & $[43/100, 93/200]$ & $16661/100000$ & $443/10000$ & $-1519/100000$ & $419/100000$ & $223/100000$ & $1159/100000$ & $+2.11 \times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Regimes 2a to 3b: Finite-Base Kernel Induction and Double-Contact Transfer}
+\label{sec:prop1}
+
+For $\rho \in [58/125, 1)$, coordinate sorting~\cite[Eq.~(11)]{Yu2026Order78} reduces any concave kernel $G : [0, 1] \to \R_{\ge 0}$ to increasing Boolean functions $f$.
+Set $c(p) = \frac{1}{2}(G(p) + G(1-p))$ and $Y_p(f) = \E[G(T_p f)]/c(p)$.
+By Proposition~1 of Chen, Watanabe, and Yu~\cite{ChenWatanabeYu2026OrderHalf}, $Y_p(f) \ge B(2\E[f]-1)$ holds for every increasing $f$ in every dimension $n \ge 1$ whenever:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Pair inequality:} $D_p(S + \eta D_p) \ge \kappa c(p)^2 W^2$ for all $0 \le u \le v \le 1$, where $z = v-u$, $D_p = \frac{1}{2}(G(u+pz) + G(v-pz) - G(u) - G(v))$, $S = \phi G(v) + (1-\phi) G(u)$, and $W = z - (G(v)-G(u))/d$.
+  \item \textbf{Gate and profile normalization:} $B(0) = 1$, $B(\pm 1) = 0$, $B(m) > 0$ on $(-1, 1)$, and the exact quadratic gate $(1 - \max(\phi, 1-\phi)/\eta)^2 \eta > k_{\max}^2 \max(\kappa_{\mathrm{lo}}, \kappa_{\mathrm{hi}})$ holds.
+  \item \textbf{Exhaustive finite base:} $Y_p(f) \ge B(2\E[f]-1)$ for every monotone $(h-1)$-bit function $f$ and all $p \in [p_{\mathrm{lo}}, p_{\mathrm{hi}}]$.
+  \item \textbf{Quadratic closure:} For all $m \in [-1, 1]$ and $0 \le x \le b_h(m)$, $1 - k C(m,x) > 0$ and
+  \[
+  A(m, x)\big(B(m) + (2\phi - 1) x C(m, x) + (\eta - 1) x^2 A(m, x)\big) \le \kappa (1 - k C(m, x))^2
+  \]
+  at both coupled endpoints $(k_{\min}, \kappa_{\mathrm{lo}})$ and $(k_{\max}, \kappa_{\mathrm{hi}})$, where $A(m,x) = \frac{2B(m)-B(m+x)-B(m-x)}{2x^2}$ and $C(m,x) = \frac{B(m+x)-B(m-x)}{2x}$.
+\end{enumerate}
+At balance ($\E[f] = 1/2$, $m = 0$), $B(0) = 1$ yields $\E[G(T_p f)] \ge c(p)$ unconditionally.
+
+\paragraph{Four explicit kernels.}
+Set $F(t) := \sqrt{t} + \sqrt{1-t} - 1$ on $[0, 1]$ (evaluated cancellation-free near endpoints).
+Across the $19$ bands (Table~\ref{tab:bands}), we use:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \texttt{G\_quad} (Regime~2a, $5$ bands, $h \le 6$): $G(t) = F(t)\frac{2t + F(t)L(F(t))}{1 + F(t)L(F(t))}$ with $L(F) = \frac{131}{100} - \frac{7}{20}F + \frac{31}{50}F^2$.
+  \item \texttt{G\_mid} (Regime~2b, $9$ bands, $h \le 5$): same form with $L(F) = \frac{259}{200} - \frac{3}{20}F$.
+  \item \texttt{G\_asym} (Regime~3a, $4$ bands, $h = 5$): $G(t) = F(t)\frac{2t + \frac{1}{2}t(1-t) + F(t)L(F(t))}{1 + F(t)L(F(t))}$ with $L(F) = \frac{3}{2} - \frac{4}{5}F + \frac{3}{5}F^2$.
+  \item \texttt{G\_bare75} (Regime~3b, $1$ band, $h = 4$): bare asymmetric kernel $G_{3/4}(t) = (1-t)^{3/4} - (1-t)$, requiring zero transfer step because $\E[G_{3/4}(T_p f)] \ge c(p)$ is equivalent to~\eqref{eq:main} directly.
+\end{itemize}
+Every profile has the exact rational Chebyshev form $B(m) = (1 - m^2)\big(1 + \sum_{k=1}^{d} \frac{n_k}{100000}(T_k(m) - T_k(0))\big)$ ($d = 16$ on Regimes~2a to 3a, $d = 10$ on Regime~3b).
+
+\paragraph{Double-Contact Transfer \texttt{DC(3/4)}.}
+On all $18$ bands using $F_{1/2}$-based kernels, write $H(t) = 4((1-t)^{3/4} - (1-t))$.
+For each $p \in [p_{\mathrm{lo}}, p_{\mathrm{hi}}]$ ($\rho = 1 - 2p$), define $A(t) = \frac{1}{2}(G(t)+G(1-t))$, $K(t) = \frac{1}{2}(G(t)-G(1-t))$, and choose the unique scalars $(c_\rho, d_\rho, \ell_\rho, e_\rho)$ making the residual
+\[
+E(t; p) := H(t) - \big(\theta_1(p) G(t) + \theta_2(p) G(1-t) + \ell_\rho t + e_\rho\big), \qquad \theta_{1,2}(p) = \tfrac{1}{2}(c_\rho \pm d_\rho)
+\]
+satisfy double contact $E(p; p) = E_t(p; p) = 0$ and $E(1-p; p) = E_t(1-p; p) = 0$.
+Suppose $\theta_1(p) > 0$, $\theta_2(p) > 0$, and $E(t; p) \ge 0$ for all $t \in [0, 1]$.
+Applying $\E[G(T_p f)] \ge c(p)$ to $f$ and $1 - f$ yields $\E[H(T_p f)] \ge \frac{1}{2}(H(p) + H(1-p))$ (\texttt{dc\_transfer\_step} in Lean), proving~\eqref{eq:main}.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{All $19$ Proposition~1 bands covering $[58/125, 1)$ with domain-wide interval box counts from \texttt{verify.py} (zero grid sampling).}
+\label{tab:bands}
+\begin{tabular}{@{}lllccccrr@{}}
+\toprule
+Band & Kernel & $[\rho_{\mathrm{lo}}, \rho_{\mathrm{hi}}]$ & $h$ & Base funcs & $\min\text{base}_{\mathrm{iv}}$ & Clos. boxes & Pair boxes & \texttt{DC(3/4)} boxes \\
+\midrule
+\texttt{R2a\_0} & \texttt{G\_quad} & $[58/125, 59/125]$ & 6 & 7,581 & $+0.00265$ & 1,455 & 42,395 (a) & 3,374 \\
+\texttt{R2a\_1} & \texttt{G\_quad} & $[47/100, 12/25]$ & 6 & 7,581 & $+0.00130$ & 1,387 & union (a) & 3,903 \\
+\texttt{R2a\_2} & \texttt{G\_quad} & $[237/500, 62/125]$ & 6 & 7,581 & $+0.00001$ & 1,423 & union (a) & 7,174 \\
+\texttt{R2a\_3} & \texttt{G\_quad} & $[247/500, 131/250]$ & 5 & 168 & $+0.00489$ & 2,374 & 22,249 (b) & 7,584 \\
+\texttt{R2a\_4} & \texttt{G\_quad} & $[13/25, 14/25]$ & 5 & 168 & $+0.00565$ & 1,733 & union (b) & 7,565 \\
+\texttt{R2b\_1} & \texttt{G\_mid} & $[139/250, 151/250]$ & 5 & 168 & $+0.00592$ & 1,646 & 13,667 & 5,669 \\
+\texttt{R2b\_2} & \texttt{G\_mid} & $[3/5, 82/125]$ & 4 & 20 & $+0.00859$ & 2,228 & 9,627 & 4,609 \\
+\texttt{R2b\_3} & \texttt{G\_mid} & $[163/250, 71/100]$ & 4 & 20 & $+0.00907$ & 1,433 & 9,252 & 3,372 \\
+\texttt{R2b\_4} & \texttt{G\_mid} & $[353/500, 191/250]$ & 4 & 20 & $+0.00961$ & 897 & 14,483 & 2,415 \\
+\texttt{R2b\_5} & \texttt{G\_mid} & $[19/25, 102/125]$ & 4 & 20 & $+0.00944$ & 826 & 6,371 & 1,841 \\
+\texttt{R2b\_6} & \texttt{G\_mid} & $[203/250, 108/125]$ & 4 & 20 & $+0.00979$ & 721 & 8,517 & 1,601 \\
+\texttt{R2b\_7} & \texttt{G\_mid} & $[43/50, 113/125]$ & 4 & 20 & $+0.00515$ & 1,039 & 5,115 & 1,609 \\
+\texttt{R2b\_8} & \texttt{G\_mid} & $[9/10, 117/125]$ & 4 & 20 & $+0.00010$ & 1,042 & 6,946 & 1,980 \\
+\texttt{R2b\_9} & \texttt{G\_mid} & $[467/500, 479/500]$ & 5 & 168 & $+0.00002$ & 1,163 & 4,055 & 2,053 \\
+\texttt{R3a\_0} & \texttt{G\_asym} & $[239/250, 243/250]$ & 5 & 168 & $+0.00569$ & 435 & 14,723 & 2,693 \\
+\texttt{R3a\_1} & \texttt{G\_asym} & $[97/100, 491/500]$ & 5 & 168 & $+0.00052$ & 448 & 14,050 & 2,831 \\
+\texttt{R3a\_2a} & \texttt{G\_asym} & $[981/1000, 2469/2500]$ & 5 & 168 & $+0.00475$ & 558 & 8,160 & 2,640 \\
+\texttt{R3a\_2b} & \texttt{G\_asym} & $[987/1000, 2481/2500]$ & 5 & 168 & $+0.00067$ & 865 & 11,715 & 3,496 \\
+\texttt{R3b\_1} & \texttt{G\_bare75} & $[124/125, 1)$ & 4 & 20 & $+0.04808$ & 174 & 3,780 & 0 \\
+\bottomrule
+\multicolumn{9}{@{}l@{}}{\scriptsize (a) \texttt{R2a\_0..2} share $(\phi,\eta,\mu)$ over union $p \in [63/250, 67/250]$. (b) \texttt{R2a\_3..4} over $p \in [11/50, 253/1000]$.}
+\end{tabular}
+\end{table}
+
+\section{Formal Verification Architecture and Honest Trust Boundary}
+\label{sec:verification}
+
+The public bundle separates three explicit verification layers with zero grid sampling anywhere:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Lean 4.34.0 pure-kernel rational core (\texttt{AlphaStability34.lean}):} Contains $1{,}958$ lines and $137$ theorems in pure \texttt{Init} (zero Mathlib). Compiles with zero \texttt{sorry}, zero \texttt{native\_decide}, zero warnings, and axioms strictly \texttt{[propext, Quot.sound]}. Proves rational arithmetic \texttt{Q}, degree-$12$ Bernstein soundness (\texttt{bernstein12\_partition\_nonneg}), $2 < (119/100)^4$, universal positivity of all nine Regime-1 scalar majorants, the $25$-tile cover (\texttt{master\_stitching\_cover}), the three rational algebraic lemmas (\texttt{coupled\_endpoint\_concavity}, \texttt{prop1\_quadratic\_closure\_step}, \texttt{dc\_transfer\_step}), and exact gate and Chebyshev normalizations across all $19$ bands. Pinned to \texttt{certificates.json} via \texttt{certificatesJsonSha256}. Lean does not formalize Boolean functions, the noise operator, dimension induction, or upward Tsallis transfer.
+  \item \textbf{100\% domain-wide rigorous interval verification (\texttt{verify.py}):} Runs under \texttt{python3 -O} (every check uses explicit \texttt{require} raising \texttt{RuntimeError}) in $95.7\text{ s}$ with two fail-closed negative controls and zero grid sampling:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \textbf{Regime~1 (\texttt{mpmath.iv}, \texttt{dps=30}):} Exact $D''([0, 1/200])/2 \ge +1.995 \times 10^{-3}$, adaptive mean-value local reverse hypercontractivity on $[1/200, 93/200]$, very-low AM-GM on $(0, 2/25]$, and $\Delta(\rho) > 0$ on all four LP rows.
+    \item \textbf{Continuous-$p$ exhaustive base (Stage~3C):} Outward-rounded IEEE-754 interval arithmetic (exclusively $\{+, -, *, /, \sqrt{\cdot}\}$, padded by $1\text{ ULP}$ via \texttt{nextafter}) across all $p \in [p_{\mathrm{lo}}, p_{\mathrm{hi}}]$ for all $18$ $F_{1/2}$ bands ($20$ / $168$ / $7{,}581$ functions), plus $r = p^{1/4}$-factored \texttt{mpmath.iv} on $(0, 1/250]$ for \texttt{R3b\_1}.
+    \item \textbf{2D closure (Stage~3D, $21{,}847$ boxes):} Outward-rounded IEEE-754 centered-form interval proof over every piecewise-linear trapezoid of $[-1, 1] \times [0, b_h(m)]$ using Chebyshev truncated-series Taylor shifts (eliminating $x = 0$ division and power-basis wrapping).
+    \item \textbf{Domain-wide 3D pointwise pair inequality and coupled chord (Stage~3E, $195{,}105$ boxes):} For all $18$ $F_{1/2}$ bands, covers $100\%$ of $0 \le u < v \le 1$ and $p \in [p_{\mathrm{lo}}, p_{\mathrm{hi}}]$ using the $3$-chart divided-difference normalization of~\cite[App.~B.1 to B.2]{ChenWatanabeYu2026OrderHalf}. Exact dyadic overlaps ($b \le 25/32$, $l, a \le 5/8$) and $3$-variable dual centered-form enclosures (\texttt{D3}) discharge every box. For \texttt{R3b\_1} (\texttt{G\_bare75}), setting $1-u = b^4$ and $1-v = a^4 b^4$ yields a concave quadratic $Q(b) = (D_p(S+\eta D_p) - \kappa c(p)^2 W^2)/b^6$ in $b \in [0, 1]$. Since $Q''(b) \le 0$ identically, $3$D reduces to endpoints $b \in \{0, 1\}$, certified over $100\%$ of $(a, \tau)$ ($\tau = p^{1/4} \le 2515/10000$) via two cancellation-free charts ($3{,}780$ boxes). Stage~3E also certifies $k(p) \in [k_{\min}, k_{\max}]$ and $\sqrt{\kappa(p)}$ strictly above the coupled chord across $[p_{\mathrm{lo}}, p_{\mathrm{hi}}]$.
+    \item \textbf{2D \texttt{DC(3/4)} transfer (Stage~3F, $66{,}409$ boxes):} Outward-rounded IEEE-754 interval proof of $\theta_1 > 0$, $\theta_2 > 0$, $E'' > 0$ on both double-contact neighborhoods, and $E > 0$ on all three exterior regions using smooth reparameterizations $t$, $u = \sqrt{t}$, and $w = (1-t)^{1/4}$ (evaluating $(1-t)^{3/4}$ purely via iterated IEEE-754 square roots).
+  \end{itemize}
+  \item \textbf{Proactive audit fixes:} Domain-wide interval auditing caught three real sub-grid defect classes in the initial certificates. First, \texttt{R2a\_0} had a $-0.000617$ closure violation at the $b_6$ kink vertex $(25/32, 5/32)$, fixed via exact vertex constraints in \texttt{polish\_certificates.py}. Second, \texttt{R2b\_8} had a $-1.40 \times 10^{-5}$ coupled-chord overshoot, fixed by tightening $\kappa_{\mathrm{lo}}$ and $\kappa_{\mathrm{hi}}$. Third, \texttt{R2b\_2} to \texttt{R2b\_9} had $-5.7 \times 10^{-5}$ to $-2.07 \times 10^{-4}$ violations at the $b \to 0$ corner where $\phi > 1/2$ shifts the infimum below $a = 1$. Lowering $\phi$ by $1/100$ on those bands, tightening \texttt{R2b\_4} $\mu$ to $261/1250$, re-polishing, and re-verifying in Lean and \texttt{verify.py} resolved every defect.
+  \item \textbf{Honest trust boundary:} All continuous-domain analytic inequalities are certified by rigorous outward-rounded interval arithmetic in \texttt{verify.py} rather than inside the Lean kernel, and classical analytic reductions (coordinate sorting, reverse hypercontractivity, Proposition~1 induction, and Yu's upward Tsallis transfer) are cited from the literature rather than formalized in Lean. The asymmetric critical exponent $\alpha = 1/2$ remains open.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
